@@ -96,8 +96,7 @@ export function defaultCurrency(): Currency {
 export const BILLING_ROUTE = "/dashboard/account/membership";
 
 // --- Concierge ---------------------------------------------------------------
-// TODO(HANDOFF): replace with the real staffed WhatsApp business number before launch.
-const WHATSAPP_CONCIERGE_NUMBER = "2340000000000";
+const WHATSAPP_CONCIERGE_NUMBER = "2348034848008";
 
 export function conciergeWhatsappUrl(email?: string): string {
   const message =
