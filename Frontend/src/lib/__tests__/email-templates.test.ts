@@ -30,6 +30,30 @@ describe("render primitives", () => {
   });
 });
 
+describe("account welcome", () => {
+  it("gives verified new users the code, Lagos cutoff, and redemption link in both formats", () => {
+    const mail = render({
+      kind: "account_welcome",
+      siteUrl: SITE,
+      coupon: { code: "WELCOME7", expiresAt: "2026-12-03T17:00:00Z" },
+    });
+    for (const content of [mail.html, mail.text]) {
+      expect(content).toContain("WELCOME7");
+      expect(content).toContain("3 December 2026");
+      expect(content).toContain("6:00 PM WAT");
+      expect(content).toContain("/dashboard/account/membership");
+      expect(content).toContain("7 days");
+    }
+  });
+
+  it("welcomes new users without advertising a coupon when no offer is available", () => {
+    const mail = render({ kind: "account_welcome", siteUrl: SITE });
+    expect(mail.subject).toBe("Welcome to Cresciva");
+    expect(mail.text).toContain(`${SITE}/dashboard`);
+    expect(mail.html + mail.text).not.toMatch(/WELCOME7|redeem|7 days/i);
+  });
+});
+
 describe("contactAck", () => {
   it("renders subject, HTML and a plain-text alternative", () => {
     const mail = contactAck({ siteUrl: SITE, name: "Amara Okafor", message: "Hello there team" });

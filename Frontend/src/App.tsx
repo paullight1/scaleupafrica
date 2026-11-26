@@ -6,6 +6,7 @@ import { MotionConfig } from "framer-motion";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@shared/hooks/useAuth";
+import { AccountWelcomeEmail } from "@/components/auth/AccountWelcomeEmail";
 import { SiteLayout } from "@/components/common/SiteLayout";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { RequireAuth } from "@/components/common/RequireAuth";
@@ -47,6 +48,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <AccountWelcomeEmail />
           <ScrollToTop />
           <Suspense fallback={<LoadingState className="min-h-[60vh]" label="Loading…" />}>
           <Routes>

@@ -77,3 +77,7 @@ verify_jwt = false
 # Hourly deterministic checks use the existing dedicated scheduler secret.
 [functions.free-grant-maintenance]
 verify_jwt = false
+
+# The handler validates the session with Supabase Auth before claiming a send.
+[functions.account-welcome]
+verify_jwt = false

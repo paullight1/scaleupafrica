@@ -25,6 +25,12 @@ Keep pure template/config/render helpers free of `Deno.*` and `npm:` imports so 
 
 The repository includes contact acknowledgements/team notifications, newsletter welcome messages, resource delivery, payment receipts and Funding Intelligence notification templates. Funding notifications are queued/delivered by the scheduler-only `funding-notifications` function and re-check member preferences/trust before send.
 
+## Account welcome
+
+A verified new account gets one Resend welcome email when it first opens the Cresciva app with an authenticated session. This includes email and Google signups. Apply the `account_welcome_email` migration and deploy the `account-welcome` Edge Function before releasing the frontend.
+
+The email includes `WELCOME7` and the Lagos redemption cutoff while the coupon is active, unexpired, and available to multiple accounts. The Membership page handles redemption. If the offer is unavailable, the email links to the dashboard.
+
 ## Marketing campaigns (Brevo)
 
 `supabase/functions/_shared/brevo/` owns the provider adapter, retries/timeouts, response redaction, contact synchronization, campaign operations and webhook normalization. The integration consists of:

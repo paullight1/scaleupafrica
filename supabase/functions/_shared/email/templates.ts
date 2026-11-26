@@ -371,6 +371,42 @@ export function fundingAlert(ctx: FundingAlertCtx): RenderedEmail {
   };
 }
 
+// --- Account welcome ---------------------------------------------------------
+
+export interface AccountWelcomeCtx extends BaseCtx {
+  coupon?: { code: string; expiresAt: string };
+}
+
+export function accountWelcome({ siteUrl, coupon }: AccountWelcomeCtx): RenderedEmail {
+  const title = "Welcome to Cresciva";
+  const intro = "Your Cresciva account is ready. Explore founder resources, create a business profile, and find funding opportunities.";
+  const url = coupon ? `${siteUrl}/dashboard/account/membership` : `${siteUrl}/dashboard`;
+  const action = coupon ? "Redeem your guest pass" : "Open your dashboard";
+  let offer = "";
+
+  if (coupon) {
+    const expiresAt = new Date(coupon.expiresAt);
+    const timeZone = "Africa/Lagos";
+    const day = expiresAt.toLocaleDateString("en-GB", {
+      timeZone, day: "numeric", month: "long", year: "numeric",
+    });
+    const time = expiresAt.toLocaleTimeString("en-US", {
+      timeZone, hour: "numeric", minute: "2-digit", hour12: true,
+    });
+    offer = `Use code ${coupon.code} before ${time} WAT on ${day} for 7 days of free membership from the day you redeem it. Sign in and enter the code under Membership. No card required and no automatic charge.`;
+  }
+
+  return {
+    subject: coupon ? `${title} · Your 7-day guest pass` : title,
+    html: layout(h1(title) + p(intro) + (offer ? p(offer) : "") + button(action, url), {
+      siteUrl,
+      preheader: coupon ? "Your code for 7 days of free Cresciva membership is inside." : intro,
+      footerNote: "You received this email because you created a Cresciva account.",
+    }),
+    text: [title, intro, offer, `${action}: ${url}`].filter(Boolean).join("\n\n") + textFooter({ siteUrl }),
+  };
+}
+
 // --- catalogue ---------------------------------------------------------------
 
 /**
@@ -381,6 +417,7 @@ export function fundingAlert(ctx: FundingAlertCtx): RenderedEmail {
 export type EmailPayload =
   | ({ kind: "contact_ack" } & ContactAckCtx)
   | ({ kind: "contact_notify" } & ContactNotifyCtx)
+  | ({ kind: "account_welcome" } & AccountWelcomeCtx)
   | ({ kind: "newsletter_welcome" } & NewsletterWelcomeCtx)
   | ({ kind: "resource_delivery" } & ResourceDeliveryCtx)
   | ({ kind: "payment_receipt" } & PaymentReceiptCtx)
@@ -394,6 +431,8 @@ export function render(payload: EmailPayload): RenderedEmail {
       return contactAck(payload);
     case "contact_notify":
       return contactNotify(payload);
+    case "account_welcome":
+      return accountWelcome(payload);
     case "newsletter_welcome":
       return newsletterWelcome(payload);
     case "resource_delivery":
