@@ -19,13 +19,12 @@ import { FundingPaywall } from "@/components/funding/FundingPaywall";
 import { WorkspaceIllustration } from "@/components/dashboard/WorkspaceIllustration";
 import { DASHBOARD_FUNDING, DASHBOARD_PROFILE } from "@/lib/dashboard/routes";
 
-function SummaryLink({ label, value, icon: Icon, to }: { label: string; value: string; icon: LucideIcon; to: string }) {
+function SummaryLink({ label, value, icon: Icon, to, tone }: { label: string; value: string; icon: LucideIcon; to: string; tone: string }) {
   return (
-    <Link to={to} className="group flex min-w-0 flex-col gap-1 px-3 py-3.5 first:rounded-bl-xl last:rounded-br-xl hover:bg-surface-subtle focus-visible:z-10 sm:px-6">
-      <span className="flex items-center gap-2 font-display text-xl font-semibold tabular-nums text-ink-strong sm:text-2xl">
-        <Icon className="hidden h-4 w-4 text-muted-foreground sm:block" aria-hidden="true" />{value}
-      </span>
-      <span className="text-xs font-medium leading-snug text-muted-foreground group-hover:underline sm:text-sm">{label}</span>
+    <Link to={to} className={`group flex min-w-0 flex-col items-start rounded-xl border border-black/5 p-3 transition-shadow hover:shadow-soft sm:p-5 ${tone}`}>
+      <Icon aria-hidden="true" className="mb-2 h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+      <span className="break-all font-display text-2xl font-semibold leading-tight tabular-nums tracking-tight sm:text-3xl">{value}</span>
+      <span className="mt-1 text-xs font-medium leading-tight group-hover:underline sm:text-sm">{label}</span>
     </Link>
   );
 }
@@ -56,8 +55,8 @@ export function DashboardHome() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <section aria-labelledby="member-greeting" className="rounded-xl border border-border bg-card shadow-soft">
-        <div className="relative isolate grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-x-2 overflow-hidden rounded-t-xl bg-navy p-5 sm:grid-cols-[minmax(0,1fr)_30%] sm:px-8 sm:py-7">
+      <section aria-labelledby="member-greeting" className="space-y-3">
+        <div className="relative isolate grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-x-2 overflow-hidden rounded-2xl bg-navy p-5 sm:grid-cols-[minmax(0,1fr)_30%] sm:px-8 sm:py-7">
           <div className="min-w-0">
             {profile?.business_name && <p className="mb-2 break-words text-sm font-medium text-white/75">{profile.business_name}</p>}
             <h1 id="member-greeting" className="break-words font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl xl:text-4xl">
@@ -78,10 +77,10 @@ export function DashboardHome() {
             </p>
           ) : null}
         </div>
-        <div className="grid grid-cols-3 divide-x divide-border" aria-label="Your business summary">
-          <SummaryLink label="Profile views" value={profileKnown ? (profile?.view_count ?? 0).toLocaleString() : "—"} icon={Eye} to={DASHBOARD_PROFILE} />
-          <SummaryLink label="Profile complete" value={profileKnown ? `${completeness.percent}%` : "—"} icon={Store} to={DASHBOARD_PROFILE} />
-          <SummaryLink label="Bookmarks" value={savedCount?.toLocaleString() ?? "—"} icon={Bookmark} to={active ? `${DASHBOARD_FUNDING}#saved-opportunities` : DASHBOARD_FUNDING} />
+        <div className="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Your business summary">
+          <SummaryLink tone="bg-[#e8effb] text-[#233e69]" label="Profile views" value={profileKnown ? (profile?.view_count ?? 0).toLocaleString() : "—"} icon={Eye} to={DASHBOARD_PROFILE} />
+          <SummaryLink tone="bg-[#e5f2e8] text-[#244e38]" label="Profile complete" value={profileKnown ? `${completeness.percent}%` : "—"} icon={Store} to={DASHBOARD_PROFILE} />
+          <SummaryLink tone="bg-[#fff0e3] text-[#753e23]" label="Bookmarks" value={savedCount?.toLocaleString() ?? "—"} icon={Bookmark} to={active ? `${DASHBOARD_FUNDING}#saved-opportunities` : DASHBOARD_FUNDING} />
         </div>
       </section>
 

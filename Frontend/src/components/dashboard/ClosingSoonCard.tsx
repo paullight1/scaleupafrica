@@ -1,3 +1,4 @@
+import { OpportunityIcon } from "@/components/funding/OpportunityIcon";
 import { Link } from "react-router-dom";
 import { CalendarClock, ArrowRight, ExternalLink } from "lucide-react";
 import { sanitizeUrl } from "@/lib/url";
@@ -45,6 +46,7 @@ export function ClosingSoonCard({
           const source = sanitizeUrl(o.source_url);
           return (
             <li key={o.id} className="flex items-start justify-between gap-3 py-3.5">
+              <OpportunityIcon title={o.title} type={o.type} tags={o.tags} />
               <div className="min-w-0 flex-1">
                 <p className="break-words font-semibold leading-snug text-ink-strong">
                   {source ? <a href={source} target="_blank" rel="noopener noreferrer" className="hover:underline">{o.title} <ExternalLink className="inline h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" /></a> : o.title}

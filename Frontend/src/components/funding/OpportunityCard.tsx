@@ -1,3 +1,4 @@
+import { OpportunityIcon } from "./OpportunityIcon";
 import { useId } from "react";
 import { Button } from "@shared/components/ui/button";
 import { trackEvent } from "@shared/lib/analytics";
@@ -178,10 +179,17 @@ export function OpportunityCard({
   };
 
   return (
-    <article className="rounded-xl border border-border bg-card p-6 shadow-soft transition-colors hover:border-primary/40">
+    <article className="rounded-xl border border-border bg-card p-4 shadow-soft sm:p-6 transition-colors hover:border-primary/40">
       <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <div className="mb-2 flex flex-wrap items-center gap-2">
+          <div className="mb-3 flex items-start gap-3">
+            <OpportunityIcon title={o.title} type={o.type} tags={o.tags} />
+            <div className="min-w-0">
+              <h3 className="mb-1 break-words font-display text-xl font-bold text-ink-strong">{o.title}</h3>
+              <p className="break-words text-sm text-muted-foreground">by {o.funder}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             {typeof matchScore === "number" && <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary-dark">{matchScore}% match</span>}
             {eligibilityStatus ? <EligibilityPill status={eligibilityStatus} /> : null}
             <StatusPill status={resolvedStatus} />
@@ -199,24 +207,46 @@ export function OpportunityCard({
             {o.type && <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">{o.type}</span>}
             {o.travel_component && <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary-dark"><Plane className="h-3 w-3" aria-hidden="true" /> Travel</span>}
           </div>
-          <h3 className="mb-1 break-words font-display text-xl font-bold text-ink-strong">{o.title}</h3>
-          <p className="break-words text-sm text-muted-foreground">by {o.funder}</p>
         </div>
         {o.amount && <span className="max-w-full break-words rounded-xl bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark sm:max-w-[40%] sm:shrink-0">{o.amount}</span>}
       </div>
 
+      {o.summary && <p className="mb-4 text-sm text-foreground/80">{o.summary}</p>}
+
+      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        {o.opens_at && <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" aria-hidden="true" /> Opens: {formatDate(o.opens_at)}</span>}
+        {confirmedDeadline && <span className="inline-flex items-center gap-1 font-semibold text-foreground"><Calendar className="h-3 w-3" aria-hidden="true" /> Confirmed deadline: {confirmedDeadline}</span>}
+        {resolvedDeadlineStatus === "rolling" && <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" aria-hidden="true" /> No fixed deadline · rolling intake</span>}
+        {o.eligibility && <span>Eligibility: {o.eligibility}</span>}
+      </div>
+
+      {(o.url || canApplyNow) && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {canApplyNow && resolvedApplicationUrl && (
+            <Button asChild variant="default" size="sm" className="min-h-11">
+              <a href={resolvedApplicationUrl} target="_blank" rel="noopener noreferrer nofollow" onClick={trackApplyClick}>Apply on official site <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
+            </Button>
+          )}
+          {o.url && (
+            <Button asChild variant={canApplyNow ? "outline" : "default"} size="sm" className="min-h-11">
+              <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" onClick={trackSourceClick}>{resolvedVerification === "verified" ? "Official source" : "View source listing"} <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
+            </Button>
+          )}
+        </div>
+      )}
+
       {matchReasons.length > 0 && (
-        <div className="mb-4 rounded-lg border border-primary/20 bg-primary/5 p-3">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-primary-dark">Why it matches</p>
-          <ul className="space-y-1 text-sm text-foreground/80">
+        <details className="group mb-3 rounded-lg border border-border px-3">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink-strong">Why it matches<ChevronDown className="h-4 w-4 group-open:rotate-180" aria-hidden="true" /></summary>
+          <ul className="space-y-1 pb-3 text-sm text-foreground/80">
             {matchReasons.slice(0, 3).map((reason) => <li key={reason} className="flex gap-2"><span aria-hidden="true">✓</span><span>{reason}</span></li>)}
           </ul>
-        </div>
+        </details>
       )}
 
       {missingInformation.length > 0 && (
         <div className="mb-4 rounded-lg border border-warning/40 bg-warning/10 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-foreground">Eligibility information needed</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-foreground">{eligibilityStatus === "eligible" ? "Improve your match" : "Eligibility information needed"}</p>
           <ul className="mt-1 space-y-1 text-sm text-foreground/80">{missingInformation.slice(0, 3).map((item) => <li key={item}>• {item}</li>)}</ul>
         </div>
       )}
@@ -227,15 +257,6 @@ export function OpportunityCard({
           <ul className="mt-1 space-y-1 text-sm text-foreground/80">{eligibilityBlockers.slice(0, 3).map((item) => <li key={item}>• {item}</li>)}</ul>
         </div>
       )}
-
-      {o.summary && <p className="mb-4 text-sm text-foreground/80">{o.summary}</p>}
-
-      <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        {o.opens_at && <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" aria-hidden="true" /> Opens: {formatDate(o.opens_at)}</span>}
-        {confirmedDeadline && <span className="inline-flex items-center gap-1 font-semibold text-foreground"><Calendar className="h-3 w-3" aria-hidden="true" /> Confirmed deadline: {confirmedDeadline}</span>}
-        {resolvedDeadlineStatus === "rolling" && <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" aria-hidden="true" /> No fixed deadline · rolling intake</span>}
-        {o.eligibility && <span>Eligibility: {o.eligibility}</span>}
-      </div>
 
       {o.tags.length > 0 && <div className="mb-4 flex flex-wrap gap-2">{o.tags.map((t) => <span key={t} className="rounded-full bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">{t}</span>)}</div>}
 
@@ -253,16 +274,6 @@ export function OpportunityCard({
         <Button variant="outline" size="sm" onClick={handleToggle} aria-expanded={open} aria-controls={detailsId}>
           {open ? <><ChevronUp className="mr-1 h-4 w-4" aria-hidden="true" /> Show less</> : <><ChevronDown className="mr-1 h-4 w-4" aria-hidden="true" /> Learn more</>}
         </Button>
-        {canApplyNow && resolvedApplicationUrl && (
-          <Button asChild variant="default" size="sm">
-            <a href={resolvedApplicationUrl} target="_blank" rel="noopener noreferrer nofollow" onClick={trackApplyClick}>Apply on official site <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
-          </Button>
-        )}
-        {o.url && (
-          <Button asChild variant={canApplyNow ? "outline" : "default"} size="sm">
-            <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" onClick={trackSourceClick}>{resolvedVerification === "verified" ? "Official source" : "View source listing"} <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
-          </Button>
-        )}
       </div>
 
       {onMemberStateChange && opportunityId ? (

@@ -1,0 +1,16 @@
+/* Reserve the same space for the dock, sticky editor controls and the final footer links. */
+@media (max-width: 1023.98px) {
+  html:has(.member-dock) {
+    --member-dock-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(var(--member-dock-height) + 1rem);
+  }
+  .member-dock {
+    height: var(--member-dock-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body:has(.member-dock) [data-sonner-toaster][data-y-position="bottom"] {
+    bottom: calc(var(--member-dock-height) + .5rem);
+  }
+  body:has(.member-dock) [aria-label="Cookie consent"] { bottom: var(--member-dock-height); }
+  body:has(.member-dock) #main ~ footer { padding-bottom: var(--member-dock-height); }
+}

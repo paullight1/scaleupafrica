@@ -1,3 +1,4 @@
+import { OpportunityIcon } from "@/components/funding/OpportunityIcon";
 import { Link } from "react-router-dom";
 import { Lock, Compass } from "lucide-react";
 import { Button } from "@shared/components/ui/button";
@@ -52,6 +53,7 @@ export function FundingTeaserPanel({
           {items.map((o) => {
             return (
               <li key={o.id} className="flex items-start gap-3 px-4 py-4 sm:px-6">
+                <OpportunityIcon title={o.title} type={o.type} />
                 <div className="min-w-0 flex-1">
                   <p className="break-words font-display text-base font-semibold text-ink-strong">
                     {o.title}
