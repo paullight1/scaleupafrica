@@ -169,7 +169,7 @@ const Directory = () => {
         jsonLd={directoryJsonLd}
       />
 
-      <header className="bg-navy px-6 py-16 text-white">
+      <header className="bg-navy px-4 py-10 text-white sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-3 font-display text-4xl font-bold text-white md:text-5xl">
             The Pan-African <span className="text-primary">SME Directory</span>
@@ -179,14 +179,14 @@ const Directory = () => {
             suppliers, discover partners, and connect for cross-border trade.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 aria-label="Search the directory"
-                placeholder="Search by name, sector, keyword…"
-                className="h-12 bg-card pl-12 pr-24 text-foreground"
+                placeholder="Search businesses…"
+                className="h-12 bg-card pl-12 pr-16 text-foreground sm:pr-32"
               />
               {(facetsQuery.data?.countries.length || facetsQuery.data?.sectors.length) ? (
                 <div className="absolute right-2 top-1/2 -translate-y-1/2">
@@ -209,9 +209,9 @@ const Directory = () => {
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-10">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         {isLoading ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <CardSkeleton key={i} lines={3} />
             ))}
@@ -238,7 +238,7 @@ const Directory = () => {
           />
         ) : (
           <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
               {rows.map((p) => (
                 <DirectoryCard key={p.id} profile={p} />
               ))}
