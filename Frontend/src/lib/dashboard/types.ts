@@ -24,6 +24,7 @@ export type FundingOpportunity = GeneratedFundingOpportunity & {
 };
 
 export interface TeaserOpportunity {
+  thumbnailUrl?: string | null;
   id: string;
   title: string;
   funder: string;

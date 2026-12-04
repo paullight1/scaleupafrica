@@ -45,10 +45,10 @@ export function OpportunityRow({
   };
 
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-primary/40">
+    <div className="flex items-start gap-3 rounded-xl bg-card p-4 ">
       <div className="min-w-0 flex-1">
         <div className="mb-2 flex items-start gap-3">
-          <OpportunityIcon title={o.title} type={o.type} tags={o.tags} />
+          <OpportunityIcon id={o.id} imageUrl={o.details?.thumbnail_url} title={o.title} type={o.type} tags={o.tags} />
           <div className="min-w-0">
             <h3 className="break-words font-display text-base font-semibold text-ink-strong">{o.title}</h3>
             <p className="mt-1 break-words text-sm text-muted-foreground">{o.funder}</p>

@@ -47,6 +47,11 @@ describe('free grant discovery', () => {
   ]) expect(parseGrantFeed(feed(item(title, undefined, body)), source, now)).toEqual([]);
   expect(parseGrantFeed(feed(item('Research collaboration in Africa', undefined, 'Call for proposals: grant funding is available to African research teams.')), source, now)).toHaveLength(1);
  });
+ it('keeps publisher-hosted artwork and ignores off-site or non-image enclosures', () => {
+  const xml = item('Africa grant').replace('</item>', `<enclosure url="https://external.example/track.jpg"/><media:content url="/audio.mp3"/><media:thumbnail url="/grant.webp"/></item>`);
+  const [row] = parseGrantFeed(feed(xml), source, now);
+  expect(row.details.thumbnail_url).toBe(new URL('/grant.webp', source.url).href);
+ });
  it('rejects invalid payloads and never executes or renders source markup', () => {
   expect(() => parseGrantFeed('<html>Cloudflare challenge</html>', source, now)).toThrow();
   expect(() => parseGrantFeed('<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss/>', source, now)).toThrow();

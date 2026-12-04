@@ -29,11 +29,11 @@ export function FundingPaywall({ userEmail }: FundingPaywallProps) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="rounded-xl border border-border bg-card p-8 shadow-elevated md:p-10">
+      <div className="rounded-2xl bg-card p-5 sm:p-8 md:p-10">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-navy text-white">
           <Lock className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 className="mb-3 text-center font-display text-2xl font-bold text-ink-strong">Members only</h1>
+        <h2 className="mb-3 text-center font-display text-2xl font-bold text-ink-strong">Members only</h2>
         <p className="mx-auto mb-6 max-w-xl text-center text-muted-foreground">
           Funding opportunities are a benefit for active members. Before you subscribe, please read and accept the
           notice below.
@@ -41,7 +41,7 @@ export function FundingPaywall({ userEmail }: FundingPaywallProps) {
 
         <div className="mb-6"><CouponRedeemCard /></div>
 
-        <div className="mb-6 space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-5">
+        <div className="mb-6 space-y-3 rounded-xl bg-primary/5 p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden="true" />
             <div className="space-y-2 text-sm text-foreground/80">

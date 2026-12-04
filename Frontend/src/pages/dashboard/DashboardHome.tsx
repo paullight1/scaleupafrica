@@ -21,7 +21,7 @@ import { DASHBOARD_FUNDING, DASHBOARD_PROFILE } from "@/lib/dashboard/routes";
 
 function SummaryLink({ label, value, icon: Icon, to, tone }: { label: string; value: string; icon: LucideIcon; to: string; tone: string }) {
   return (
-    <Link to={to} className={`group flex min-w-0 flex-col items-start rounded-xl border border-black/5 p-3 transition-shadow hover:shadow-soft sm:p-5 ${tone}`}>
+    <Link to={to} className={`group flex min-w-0 flex-col items-start rounded-xl p-3 transition-shadow hover:shadow-soft sm:p-5 ${tone}`}>
       <Icon aria-hidden="true" className="mb-2 h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
       <span className="break-all font-display text-2xl font-semibold leading-tight tabular-nums tracking-tight sm:text-3xl">{value}</span>
       <span className="mt-1 text-xs font-medium leading-tight group-hover:underline sm:text-sm">{label}</span>

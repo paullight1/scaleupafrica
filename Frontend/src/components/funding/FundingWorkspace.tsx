@@ -260,6 +260,7 @@ export function FundingWorkspace() {
                   <OpportunityCard
                     opportunity={item}
                     opportunityId={item.id}
+                    imageUrl={item.details.thumbnail_url}
                     open={openKeys.has(item.id)}
                     onToggle={() => toggle(item.id)}
                     lastVerifiedAt={item.lastVerifiedAt}

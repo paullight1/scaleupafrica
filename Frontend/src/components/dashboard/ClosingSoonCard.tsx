@@ -29,9 +29,9 @@ export function ClosingSoonCard({
   return (
     <section
       aria-labelledby="closing-soon-heading"
-      className="rounded-xl border border-border bg-card shadow-soft"
+      className="rounded-xl bg-card"
     >
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3.5 sm:px-6">
+      <div className="flex items-center gap-2 px-4 py-3.5 sm:px-6">
         <CalendarClock className="h-4 w-4 text-primary-dark" aria-hidden="true" />
         <h2
           id="closing-soon-heading"
@@ -41,12 +41,12 @@ export function ClosingSoonCard({
         </h2>
       </div>
 
-      <ul className="divide-y divide-border px-4 sm:px-6">
+      <ul className="px-4 sm:px-6">
         {urgent.map(({ item: o, days }) => {
           const source = sanitizeUrl(o.source_url);
           return (
             <li key={o.id} className="flex items-start justify-between gap-3 py-3.5">
-              <OpportunityIcon title={o.title} type={o.type} tags={o.tags} />
+              <OpportunityIcon id={o.id} imageUrl={o.details?.thumbnail_url} title={o.title} type={o.type} tags={o.tags} />
               <div className="min-w-0 flex-1">
                 <p className="break-words font-semibold leading-snug text-ink-strong">
                   {source ? <a href={source} target="_blank" rel="noopener noreferrer" className="hover:underline">{o.title} <ExternalLink className="inline h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" /></a> : o.title}
@@ -70,7 +70,7 @@ export function ClosingSoonCard({
 
       <Link
         to={DASHBOARD_FUNDING}
-        className="flex min-h-11 items-center gap-1.5 rounded-b-xl border-t border-border bg-surface-subtle px-4 py-2 text-sm sm:px-6 font-semibold text-navy hover:text-navy-light dark:text-primary"
+        className="flex min-h-11 items-center gap-1.5 rounded-b-xl bg-surface-subtle px-4 py-2 text-sm sm:px-6 font-semibold text-navy hover:text-navy-light dark:text-primary"
       >
         Open the funding radar
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

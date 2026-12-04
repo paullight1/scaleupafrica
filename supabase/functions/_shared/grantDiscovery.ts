@@ -40,7 +40,7 @@ export interface GrantDiscoveryRow {
   source_retrieved_at: string; source: string; status: 'published'; featured: false;
   verification_status: 'unverified'; application_status: 'unknown'; deadline_status: 'unknown';
   last_verified_at: null; tags: string[]; country_focus: string[];
-  details: { discovery_importer: string; publisher: string; published_at: string; feed_url: string };
+  details: { discovery_importer: string; publisher: string; published_at: string; feed_url: string; thumbnail_url?: string };
 }
 
 /** Only accepts bounded RSS 2.0. Does not expand XML entities or render HTML. */
@@ -76,6 +76,7 @@ export function parseGrantFeed(xml: string, source: GrantFeed, now = new Date())
     if (!FUNDING.test(text) || !APPLICATION_CALL.test(text) || EXCLUDED.test(title) || ROUNDUP.test(title)) continue;
     if (!source.africaFocused && !AFRICA.test(text) && !GLOBAL.test(text)) continue;
     const type = /\baccelerator|incubat(?:or|ion)\b/i.test(title) ? 'accelerator' : /\bprize|awards?|competition|challenge\b/i.test(title) ? 'competition' : /\bgrants?|funding|fund|seed capital\b/i.test(title) ? 'grant' : 'other';
+    const thumbnail = publisherThumbnail(item, origin);
     seen.add(url);
     rows.push({
       title, funder: `See ${source.name} listing`, type,
@@ -84,10 +85,24 @@ export function parseGrantFeed(xml: string, source: GrantFeed, now = new Date())
       source_retrieved_at: now.toISOString(), source: 'manual', status: 'published', featured: false,
       verification_status: 'unverified', application_status: 'unknown', deadline_status: 'unknown', last_verified_at: null,
       tags: ['funding', type, 'discovery'], country_focus: [],
-      details: { discovery_importer: DISCOVERY_IMPORTER, publisher: source.name, published_at: publishedAt.toISOString(), feed_url: source.url },
+      details: { discovery_importer: DISCOVERY_IMPORTER, publisher: source.name, published_at: publishedAt.toISOString(), feed_url: source.url, ...(thumbnail ? { thumbnail_url: thumbnail } : {}) },
     });
   }
   return rows;
+}
+
+/** Use only media supplied by the publisher, on the same HTTPS origin as its RSS feed. */
+function publisherThumbnail(item: string, origin: string): string | null {
+  for (const tag of item.match(/<(?:media:thumbnail|media:content|enclosure|img)\b[^>]{0,4000}>/gi) ?? []) {
+    const raw = /\s(?:url|src)=["']([^"']{1,2048})["']/i.exec(tag)?.[1];
+    if (!raw) continue;
+    try {
+      const url = new URL(raw.replace(/&amp;/g, '&'), origin);
+      if (url.origin === origin && url.protocol === 'https:' && !url.username && !url.password
+        && /\.(?:png|jpeg|jpg|webp|avif)$/i.test(url.pathname)) return url.href;
+    } catch { /* Ignore malformed media and try the next candidate. */ }
+  }
+  return null;
 }
 
 function field(item: string, tag: string): string {

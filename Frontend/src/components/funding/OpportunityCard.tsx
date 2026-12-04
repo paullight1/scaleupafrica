@@ -29,6 +29,7 @@ export type CardApplicationStatus = "open"|"closing_soon"|"rolling"|"upcoming"|"
 interface OpportunityCardProps {
   opportunity: Opportunity;
   opportunityId?: string;
+  imageUrl?: unknown;
   open: boolean;
   onToggle: () => void;
   sample?: boolean;
@@ -92,6 +93,7 @@ function memberStateLabel(state: MemberOpportunityStateName): string {
 export function OpportunityCard({
   opportunity: o,
   opportunityId,
+  imageUrl,
   open,
   onToggle,
   sample,
@@ -183,7 +185,7 @@ export function OpportunityCard({
       <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
         <div className="min-w-0">
           <div className="mb-3 flex items-start gap-3">
-            <OpportunityIcon title={o.title} type={o.type} tags={o.tags} />
+            <OpportunityIcon id={opportunityId} imageUrl={imageUrl} title={o.title} type={o.type} tags={o.tags} />
             <div className="min-w-0">
               <h3 className="mb-1 break-words font-display text-xl font-bold text-ink-strong">{o.title}</h3>
               <p className="break-words text-sm text-muted-foreground">by {o.funder}</p>

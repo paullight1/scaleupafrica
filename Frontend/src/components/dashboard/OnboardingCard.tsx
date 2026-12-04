@@ -24,7 +24,7 @@ export function OnboardingCard({ state }: { state: OnboardingState }) {
   return (
     <section
       aria-labelledby="onboarding-heading"
-      className="rounded-xl border border-border bg-card p-6 shadow-soft"
+      className="space-y-1 rounded-2xl bg-card p-4 sm:p-6"
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="onboarding-heading" className="font-display text-lg font-semibold text-ink-strong">
@@ -49,7 +49,7 @@ export function OnboardingCard({ state }: { state: OnboardingState }) {
         />
       </div>
 
-      <ul className="mt-5 space-y-1">
+      <ul className="mt-4 space-y-1">
         {steps.map((step) => {
           const isNext = step.key === next.key;
 
@@ -87,7 +87,7 @@ export function OnboardingCard({ state }: { state: OnboardingState }) {
                 </span>
               ) : (
                 <span
-                  className="h-5 w-5 shrink-0 rounded-full border border-border"
+                  className="mx-1.5 h-2 w-2 shrink-0 rounded-full bg-muted-foreground/40"
                   aria-hidden="true"
                 />
               )}

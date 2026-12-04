@@ -145,9 +145,9 @@ export function useFundingTeaser(enabled: boolean): UseQueryResult<FundingTeaser
       };
       const { data, error } = await client.rpc("funding_teaser", { _limit: 3 });
       if (error) throw error;
-      const rows = (data ?? []) as Array<{ id: string; title: string; funder: string; type: string | null; deadline: string | null; total_published: number | string }>;
+      const rows = (data ?? []) as Array<{ id: string; title: string; funder: string; type: string | null; deadline: string | null; thumbnail_url?: string | null; total_published: number | string }>;
       return {
-        items: rows.map((r) => ({ id: r.id, title: r.title, funder: r.funder, type: r.type, deadline: r.deadline })),
+        items: rows.map((r) => ({ id: r.id, title: r.title, funder: r.funder, type: r.type, deadline: r.deadline, thumbnailUrl: r.thumbnail_url })),
         totalPublished: rows.length ? Number(rows[0].total_published) : 0,
       };
     },

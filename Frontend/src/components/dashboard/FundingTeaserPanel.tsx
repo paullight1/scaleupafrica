@@ -1,8 +1,7 @@
 import { OpportunityIcon } from "@/components/funding/OpportunityIcon";
 import { Link } from "react-router-dom";
-import { Lock, Compass } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@shared/components/ui/button";
-import { Badge } from "@shared/components/ui/badge";
 import { DASHBOARD_ACCOUNT_BILLING } from "@/lib/dashboard/routes";
 import type { FundingTeaser } from "@/lib/dashboard/types";
 
@@ -21,9 +20,11 @@ import type { FundingTeaser } from "@/lib/dashboard/types";
 export function FundingTeaserPanel({
   teaser,
   heading = "Funding preview",
+  membershipHref = DASHBOARD_ACCOUNT_BILLING,
 }: {
   teaser: FundingTeaser;
   heading?: string;
+  membershipHref?: string;
 }) {
   const { items, totalPublished } = teaser;
   const remaining = Math.max(totalPublished - items.length, 0);
@@ -31,13 +32,13 @@ export function FundingTeaserPanel({
   return (
     <section
       aria-labelledby="teaser-heading"
-      className="overflow-hidden rounded-xl border border-border bg-card shadow-soft"
+      className="space-y-4"
     >
-      <div className="flex items-center gap-2 border-b border-border px-6 py-4">
-        <Compass className="h-4 w-4 text-primary-dark" aria-hidden="true" />
-        <h2 id="teaser-heading" className="font-display text-lg font-semibold text-ink-strong">
+      <div className="flex items-baseline justify-between gap-3 px-1">
+        <h2 id="teaser-heading" className="font-display text-xl font-semibold tracking-tight text-ink-strong">
           {heading}
         </h2>
+        {items.length > 0 && <span className="text-xs font-medium tabular-nums text-muted-foreground">{items.length} of {totalPublished.toLocaleString()}</span>}
       </div>
 
       {items.length === 0 ? (
@@ -49,25 +50,15 @@ export function FundingTeaserPanel({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-border">
+        <ul className="grid gap-3">
           {items.map((o) => {
             return (
-              <li key={o.id} className="flex items-start gap-3 px-4 py-4 sm:px-6">
-                <OpportunityIcon title={o.title} type={o.type} />
+              <li key={o.id} className="flex items-start gap-4 rounded-2xl bg-card p-4 sm:items-center sm:gap-5 sm:p-5">
+                <OpportunityIcon id={o.id} title={o.title} type={o.type} imageUrl={o.thumbnailUrl} large />
                 <div className="min-w-0 flex-1">
-                  <p className="break-words font-display text-base font-semibold text-ink-strong">
-                    {o.title}
-                  </p>
-                  <p className="mt-1 break-words text-sm text-muted-foreground">{o.funder}</p>
+                  <p className="mb-1 text-xs font-medium text-muted-foreground">{o.funder.replace(/^See (.+) listing$/, "$1")}</p>
+                  <h3 className="break-words font-display text-base font-semibold leading-snug text-ink-strong">{o.title}</h3>
                   {o.deadline && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Listed deadline: {o.deadline}</p>}
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {o.type && (
-                    <Badge variant="secondary" className="hidden capitalize sm:inline-flex">
-                      {o.type}
-                    </Badge>
-                  )}
-                  <Lock className="h-4 w-4 text-muted-foreground" aria-label="Members only" />
                 </div>
               </li>
             );
@@ -75,15 +66,14 @@ export function FundingTeaserPanel({
         </ul>
       )}
 
-      <div className="border-t border-border bg-surface-subtle px-6 py-5 text-center">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-secondary/50 px-4 py-3">
         {remaining > 0 && (
-          <p className="mb-3 text-sm font-medium text-foreground">
-            +{remaining} more {remaining === 1 ? "opportunity" : "opportunities"} — with amounts,
-            eligibility and the funder's own link.
+          <p className="text-sm font-medium text-foreground">
+            +{remaining} more {remaining === 1 ? "opportunity" : "opportunities"} with membership.
           </p>
         )}
-        <Button asChild>
-          <Link to={DASHBOARD_ACCOUNT_BILLING}>See membership</Link>
+        <Button asChild variant="link" className="min-h-11 px-0 text-navy dark:text-white">
+          <Link to={membershipHref}>See membership<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Button>
       </div>
     </section>
