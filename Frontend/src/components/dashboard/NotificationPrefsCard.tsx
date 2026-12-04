@@ -33,7 +33,7 @@ export function NotificationPrefsCard() {
   if (isPending) return <CardSkeleton lines={3} />;
   if (isError) {
     return (
-      <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
+      <div className="rounded-2xl bg-card p-5 sm:p-6">
         <ErrorState
           compact
           title="Couldn't load your preferences"
@@ -45,7 +45,7 @@ export function NotificationPrefsCard() {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
+    <div className="rounded-2xl bg-card p-5 sm:p-6">
       <h2 className="font-display text-lg font-semibold text-ink-strong">Email notifications</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         We'll use these when email alerts launch.

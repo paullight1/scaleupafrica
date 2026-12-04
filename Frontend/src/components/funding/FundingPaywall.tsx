@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@shared/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@shared/components/ui/dialog";
 import { Checkbox } from "@shared/components/ui/checkbox";
-import { Lock, AlertTriangle, ShieldAlert } from "lucide-react";
+import { ArrowRight, AlertTriangle, ShieldAlert } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { usePaystackCheckout } from "@/lib/paystack";
 import { isPlanCode, type PlanCode } from "@/lib/billing";
@@ -21,6 +22,17 @@ interface FundingPaywallProps {
  * this surface instead of mixing invented examples with live listings.
  */
 export function FundingPaywall({ userEmail }: FundingPaywallProps) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild><Button variant="link" className="min-h-11 px-1">See membership <ArrowRight aria-hidden="true" /></Button></DialogTrigger>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-2xl border-0 p-5 sm:p-7">
+        <MembershipNotice userEmail={userEmail} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function MembershipNotice({ userEmail }: FundingPaywallProps) {
   const [acknowledged, setAcknowledged] = useState(false);
   const [params] = useSearchParams();
   const { startCheckout, isPending } = usePaystackCheckout();
@@ -28,16 +40,9 @@ export function FundingPaywall({ userEmail }: FundingPaywallProps) {
   const planCode: PlanCode = isPlanCode(requestedPlan) ? requestedPlan : "annual";
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="rounded-2xl bg-card p-5 sm:p-8 md:p-10">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-navy text-white">
-          <Lock className="h-8 w-8" aria-hidden="true" />
-        </div>
-        <h2 className="mb-3 text-center font-display text-2xl font-bold text-ink-strong">Members only</h2>
-        <p className="mx-auto mb-6 max-w-xl text-center text-muted-foreground">
-          Funding opportunities are a benefit for active members. Before you subscribe, please read and accept the
-          notice below.
-        </p>
+    <div>
+        <DialogTitle className="pr-7 font-display text-2xl">Funding membership</DialogTitle>
+        <DialogDescription className="mt-2 mb-4">Redeem a guest pass or review the notice to continue to checkout.</DialogDescription>
 
         <div className="mb-6"><CouponRedeemCard /></div>
 
@@ -46,22 +51,17 @@ export function FundingPaywall({ userEmail }: FundingPaywallProps) {
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-primary-dark" aria-hidden="true" />
             <div className="space-y-2 text-sm text-foreground/80">
               <p>
-                <strong>Please note:</strong> a given search may not always surface opportunities you are eligible
-                for, or that are open right now. Most reputable grants and fellowships run on an{" "}
-                <strong>annual cycle</strong> — if this year's deadline has passed, the same opportunity typically
-                reopens next year, so bookmark those that fit you.
+                Check eligibility, deadlines and current availability on the funder’s own site.
               </p>
               <p className="flex items-start gap-2">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary-dark" aria-hidden="true" />
                 <span>
-                  <strong>Fraud warning:</strong> opportunities are curated to be real and verifiable, but always do
-                  further research. <strong>Never pay a fee to apply for or receive a grant</strong> — that is a
-                  strong signal it is fraudulent.
+                  <strong>Fraud warning:</strong> <strong>Never pay a fee to apply for or receive a grant</strong>.
                 </span>
               </p>
             </div>
           </div>
-          <label className="flex cursor-pointer items-start gap-3 border-t border-primary/30 pt-3">
+          <label className="flex cursor-pointer items-start gap-3 pt-2">
             <Checkbox
               checked={acknowledged}
               onCheckedChange={(v) => setAcknowledged(v === true)}
@@ -81,13 +81,12 @@ export function FundingPaywall({ userEmail }: FundingPaywallProps) {
             disabled={!acknowledged || isPending}
             onClick={() => startCheckout({ plan_code: planCode, next: "/dashboard/funding?plan=" + planCode })}
           >
-            {isPending ? "Starting checkout…" : "See membership"}
+            {isPending ? "Starting checkout…" : "Continue to checkout"}
           </Button>
         </div>
         {userEmail && (
           <p className="mt-6 text-center text-xs text-muted-foreground">Signed in as {userEmail}</p>
         )}
-      </div>
     </div>
   );
 }

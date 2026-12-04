@@ -53,7 +53,7 @@ export function PaymentHistory() {
   });
 
   return (
-    <section aria-labelledby="history-heading" className="rounded-xl border border-border bg-card p-6 shadow-soft md:p-8">
+    <section aria-labelledby="history-heading" className="rounded-2xl bg-card p-5 sm:p-6 md:p-8">
       <h2 id="history-heading" className="font-display text-xl font-bold text-ink-strong">
         Payment history
       </h2>

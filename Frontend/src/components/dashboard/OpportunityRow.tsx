@@ -1,8 +1,8 @@
+import { Link } from "react-router-dom";
 import { OpportunityIcon } from "@/components/funding/OpportunityIcon";
-import { Bookmark, BookmarkCheck, CalendarClock, ExternalLink } from "lucide-react";
+import { Bookmark, BookmarkCheck, Banknote, CalendarClock, ExternalLink } from "lucide-react";
 import { cn } from "@shared/lib/utils";
 import { trackEvent } from "@shared/lib/analytics";
-import { Badge } from "@shared/components/ui/badge";
 import { sanitizeUrl } from "@/lib/url";
 import { isNewThisWeek } from "@/lib/dashboard/feed";
 import type { FundingOpportunity } from "@/lib/dashboard/types";
@@ -45,91 +45,69 @@ export function OpportunityRow({
   };
 
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-card p-4 ">
-      <div className="min-w-0 flex-1">
-        <div className="mb-2 flex items-start gap-3">
-          <OpportunityIcon id={o.id} imageUrl={o.details?.thumbnail_url} title={o.title} type={o.type} tags={o.tags} />
-          <div className="min-w-0">
-            <h3 className="break-words font-display text-base font-semibold text-ink-strong">{o.title}</h3>
-            <p className="mt-1 break-words text-sm text-muted-foreground">{o.funder}</p>
+    <article className="flex min-w-0 flex-col gap-3 rounded-2xl bg-card p-4 shadow-soft sm:p-5">
+      <div className="flex items-center gap-3">
+        <OpportunityIcon id={o.id} imageUrl={o.details?.thumbnail_url} title={o.title} type={o.type} tags={o.tags} />
+        <div className="min-w-0 flex-1">
+          {o.funder && <p className="line-clamp-2 break-words text-sm font-medium leading-snug text-ink-strong">{o.funder}</p>}
+          <div className="flex flex-wrap items-center gap-x-2 text-xs leading-relaxed text-muted-foreground">
+            {o.type && <span className="capitalize">{o.type}</span>}
+            {isNew && <span className="font-medium text-ink-strong">New this week</span>}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {typeof matchScore === "number" && (
-            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-ink-strong">
-              {matchScore}% match
-            </span>
+        <button
+          type="button"
+          onClick={onToggleSave}
+          disabled={savePending}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${o.title} from saved` : `Save ${o.title}`}
+          className={cn(
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "disabled:opacity-50",
+            saved
+              ? "bg-primary/10 text-ink-strong"
+              : "text-muted-foreground hover:bg-secondary hover:text-foreground",
           )}
-          {o.type && (
-            <Badge variant="secondary" className="capitalize">
-              {o.type}
-            </Badge>
-          )}
-          {isNew && (
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-ink-strong">
-              New
-            </span>
-          )}
-          {typeof confidenceScore === "number" && confidenceScore < 60 && (
-            <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium text-foreground">
-              Source needs recheck
-            </span>
-          )}
-        </div>
-
-
-        {matchReasons.length > 0 && (
-          <ul className="mt-2 space-y-1 text-xs text-foreground/75" aria-label="Why this matches">
-            {matchReasons.slice(0, 2).map((reason) => (
-              <li key={reason} className="flex gap-1.5">
-                <span aria-hidden="true">✓</span>
-                <span>{reason}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          {o.amount && <span className="font-medium text-foreground">{o.amount}</span>}
-          {deadline && (
-            <span className="inline-flex items-center gap-1">
-              <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-              Listed deadline: {deadline}
-            </span>
-          )}
-          {sourceUrl && (
-            <a
-              href={sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              onClick={trackSourceClick}
-              className="inline-flex items-center gap-1 font-medium text-navy underline underline-offset-2 hover:text-navy-light dark:text-primary"
-            >
-              {officialUrl ? "Funder source" : "Source listing"}
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
-        </div>
+        >
+          <BookmarkIcon className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
-
-      <button
-        type="button"
-        onClick={onToggleSave}
-        disabled={savePending}
-        aria-pressed={saved}
-        aria-label={saved ? `Remove ${o.title} from saved` : `Save ${o.title}`}
-        className={cn(
-          "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:opacity-50",
-          saved
-            ? "bg-primary/10 text-ink-strong"
-            : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-        )}
-      >
-        <BookmarkIcon className="h-5 w-5" aria-hidden="true" />
-      </button>
-    </div>
+      <h3 className="break-words font-display text-lg font-semibold leading-snug tracking-tight text-ink-strong">
+        <Link to={`/dashboard/funding/${encodeURIComponent(o.id)}`} className="rounded-sm hover:underline focus-visible:ring-2 focus-visible:ring-ring">{o.title}</Link>
+      </h3>
+      {(o.amount || deadline) && (
+        <dl className="space-y-2 rounded-xl bg-surface-subtle px-3 py-2.5 text-sm leading-snug">
+          {o.amount && (
+            <div className="flex items-start gap-2">
+              <dt><Banknote aria-hidden="true" className="mt-0.5 size-4 text-muted-foreground" /><span className="sr-only">Funding amount</span></dt>
+              <dd className="break-words font-medium text-ink-strong">{o.amount}</dd>
+            </div>
+          )}
+          {deadline && (
+            <div className="flex items-start gap-2">
+              <dt><CalendarClock aria-hidden="true" className="mt-0.5 size-4 text-muted-foreground" /><span className="sr-only">Deadline</span></dt>
+              <dd className="break-words text-foreground">Listed deadline · {deadline}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {(typeof matchScore === "number" || matchReasons.length > 0) && (
+        <div className="space-y-1 text-sm">
+          {typeof matchScore === "number" && <p className="font-semibold text-ink-strong">{matchScore}% profile match</p>}
+          {matchReasons.length > 0 && <ul className="space-y-1 text-muted-foreground" aria-label="Why this matches">
+            {matchReasons.slice(0, 2).map(reason => <li key={reason}>{reason}</li>)}
+          </ul>}
+        </div>
+      )}
+      {typeof confidenceScore === "number" && confidenceScore < 60 && <p className="text-xs text-muted-foreground">Source needs recheck</p>}
+      {sourceUrl && (
+        <a href={sourceUrl} target="_blank" rel="noopener noreferrer nofollow" onClick={trackSourceClick}
+          className="-mb-1 mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-md text-sm font-semibold text-navy hover:underline focus-visible:ring-2 focus-visible:ring-ring dark:text-primary">
+          {officialUrl ? "Funder source" : "Source listing"} <ExternalLink className="size-3.5" aria-hidden="true" />
+        </a>
+      )}
+    </article>
   );
 }
 

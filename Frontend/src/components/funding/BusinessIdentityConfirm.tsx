@@ -70,7 +70,7 @@ function CandidateCard({
 export function BusinessIdentityConfirm({ result, onConfirm, onEdit, onReject, busy = false }: BusinessIdentityConfirmProps) {
   if (result.state === "not_found") {
     return (
-      <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+      <div className="rounded-xl bg-card p-5 shadow-soft">
         <h2 className="font-display text-lg font-semibold text-ink-strong">We couldn't confidently identify your organisation</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Add your website or enter the details manually. Cresciva will not guess which organisation is yours.
@@ -82,7 +82,7 @@ export function BusinessIdentityConfirm({ result, onConfirm, onEdit, onReject, b
 
   if (result.state === "failed") {
     return (
-      <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+      <div className="rounded-xl bg-card p-5 shadow-soft">
         <h2 className="font-display text-lg font-semibold text-ink-strong">Organisation research is unavailable</h2>
         <p className="mt-2 text-sm text-muted-foreground">Your current profile is unchanged. You can continue manually and try research again later.</p>
         <Button className="mt-4" variant="outline" onClick={onEdit}>Enter details manually</Button>
@@ -92,7 +92,7 @@ export function BusinessIdentityConfirm({ result, onConfirm, onEdit, onReject, b
 
   if (result.state === "ambiguous") {
     return (
-      <div className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-soft">
+      <div className="space-y-4 rounded-xl bg-card p-5 shadow-soft">
         <div>
           <h2 className="font-display text-lg font-semibold text-ink-strong">Choose the organisation that is yours</h2>
           <p className="mt-1 text-sm text-muted-foreground">We found more than one plausible identity, so Cresciva needs your confirmation.</p>
@@ -117,7 +117,7 @@ export function BusinessIdentityConfirm({ result, onConfirm, onEdit, onReject, b
   if (!candidate) return null;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+    <div className="rounded-xl bg-card p-5 shadow-soft">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Possible organisation match</p>

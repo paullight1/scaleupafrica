@@ -68,7 +68,7 @@ describe("Funding gate", () => {
     sub.status = "error";
     renderPage();
     expect(screen.getByText(/couldn't confirm your membership/i)).toBeInTheDocument();
-    expect(screen.queryByText(/members only/i)).toBeNull();
+    expect(screen.queryByRole("button", { name: "See membership" })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: /try again/i }));
     expect(sub.refetch).toHaveBeenCalled();
@@ -77,7 +77,9 @@ describe("Funding gate", () => {
   it("inactive subscription shows the paywall, no workspace", () => {
     sub.status = "inactive";
     renderPage();
-    expect(screen.getByText(/members only/i)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "See membership" }));
+    expect(screen.getByRole("dialog", { name: "Funding membership" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Redeem coupon" })).toBeInTheDocument();
     expect(screen.queryByTestId("funding-workspace")).toBeNull();
   });
@@ -87,7 +89,9 @@ describe("Funding gate", () => {
     teaser.isError = true;
     renderPage();
 
-    expect(screen.getByText(/members only/i)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "See membership" }));
+    expect(screen.getByRole("dialog", { name: "Funding membership" })).toBeInTheDocument();
     expect(screen.queryByText(/couldn't load this week's funding/i)).toBeNull();
   });
 
@@ -95,7 +99,7 @@ describe("Funding gate", () => {
     sub.status = "active";
     renderPage();
     expect(screen.getByTestId("funding-workspace")).toBeInTheDocument();
-    expect(screen.queryByText(/members only/i)).toBeNull();
+    expect(screen.queryByRole("button", { name: "See membership" })).toBeNull();
   });
 
   it("shows a non-member real opportunity titles and the locked remainder", () => {

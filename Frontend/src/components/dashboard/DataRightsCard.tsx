@@ -47,7 +47,7 @@ export function DataRightsCard() {
   };
 
   return (
-    <div className="space-y-6 rounded-xl border border-border bg-card p-5">
+    <div className="space-y-6 rounded-2xl bg-card p-5">
       <div>
         <h3 className="font-display font-semibold text-ink-strong">Your data</h3>
         <p className="mt-1 text-sm text-muted-foreground">

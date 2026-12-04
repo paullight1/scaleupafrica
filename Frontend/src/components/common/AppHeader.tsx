@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, ShieldCheck, LayoutDashboard, UserRound, Compass, LogOut, Settings } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Bell, Menu, ShieldCheck, LayoutDashboard, UserRound, Compass, LogOut, Settings } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@shared/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@shared/components/ui/sheet";
@@ -9,6 +9,7 @@ import { useRole } from "@shared/hooks/useRole";
 import { UserMenu } from "@/components/common/UserMenu";
 import { authPathWithNext, DEFAULT_AUTHED_ROUTE } from "@shared/lib/routes";
 import { adminUrl } from "@shared/lib/crossApp";
+import { DASHBOARD_NOTIFICATIONS } from "@/lib/dashboard/routes";
 import { mapAuthError } from "@/lib/authErrors";
 
 const navLinks = [
@@ -67,50 +68,62 @@ export function AppHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          {isStaff && (
-            // Real document navigation — /admin is the other bundle, not a route here.
-            <a
-              href={adminUrl()}
-              className="flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white"
+        <div className="flex items-center gap-1 lg:gap-3">
+          {user && /^\/dashboard(?:\/|$)/.test(location.pathname) && (
+            <NavLink
+              to={DASHBOARD_NOTIFICATIONS}
+              aria-label="Notifications"
+              title="Notifications"
+              className="inline-flex size-11 items-center justify-center rounded-full text-white/90 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:bg-white/15"
             >
-              <ShieldCheck className="h-4 w-4" /> Admin
-            </a>
+              <Bell size={20} aria-hidden="true" />
+            </NavLink>
           )}
+          <div className="hidden items-center gap-3 lg:flex">
+            {isStaff && (
+              // Real document navigation — /admin is the other bundle, not a route here.
+              <a
+                href={adminUrl()}
+                className="flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              >
+                <ShieldCheck className="h-4 w-4" /> Admin
+              </a>
+            )}
 
-          {loading ? (
-            <div className="h-8 w-8 rounded-full bg-white/10" aria-hidden="true" />
-          ) : user ? (
-            <>
-              {showDashboard && (
-                <Button asChild variant="default" size="sm">
-                  <Link to="/dashboard">My dashboard</Link>
+            {loading ? (
+              <div className="h-8 w-8 rounded-full bg-white/10" aria-hidden="true" />
+            ) : user ? (
+              <>
+                {showDashboard && (
+                  <Button asChild variant="default" size="sm">
+                    <Link to="/dashboard">My dashboard</Link>
+                  </Button>
+                )}
+                <UserMenu />
+              </>
+            ) : (
+              <>
+                <Button asChild variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
+                  <Link to={signInHref}>Sign in</Link>
                 </Button>
-              )}
-              <UserMenu />
-            </>
-          ) : (
-            <>
-              <Button asChild variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
-                <Link to={signInHref}>Sign in</Link>
-              </Button>
-              <Button asChild variant="default" size="sm">
-                <Link to="/auth/signup?next=/dashboard/profile/edit">Get started</Link>
-              </Button>
-            </>
-          )}
-        </div>
+                <Button asChild variant="default" size="sm">
+                  <Link to="/auth/signup?next=/dashboard/profile/edit">Get started</Link>
+                </Button>
+              </>
+            )}
+          </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          className="rounded-lg p-2 text-white outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
-        >
-          <Menu className="h-6 w-6" />
-        </button>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className="rounded-lg p-2 text-white outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>
@@ -173,7 +186,7 @@ export function AppHeader() {
                       <Compass className="h-4 w-4" /> Funding
                     </Link>
                     <Link
-                      to="/dashboard/account/membership"
+                      to="/dashboard/account"
                       className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-white"
                     >
                       <Settings className="h-4 w-4" /> Account

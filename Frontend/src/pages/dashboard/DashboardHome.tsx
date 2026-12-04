@@ -80,7 +80,7 @@ export function DashboardHome() {
         <div className="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Your business summary">
           <SummaryLink tone="bg-[#e8effb] text-[#233e69]" label="Profile views" value={profileKnown ? (profile?.view_count ?? 0).toLocaleString() : "—"} icon={Eye} to={DASHBOARD_PROFILE} />
           <SummaryLink tone="bg-[#e5f2e8] text-[#244e38]" label="Profile complete" value={profileKnown ? `${completeness.percent}%` : "—"} icon={Store} to={DASHBOARD_PROFILE} />
-          <SummaryLink tone="bg-[#fff0e3] text-[#753e23]" label="Bookmarks" value={savedCount?.toLocaleString() ?? "—"} icon={Bookmark} to={active ? `${DASHBOARD_FUNDING}#saved-opportunities` : DASHBOARD_FUNDING} />
+          <SummaryLink tone="bg-[#fff0e3] text-[#753e23]" label="Bookmarks" value={savedCount?.toLocaleString() ?? "—"} icon={Bookmark} to={active ? "/dashboard/account/bookmarks" : DASHBOARD_FUNDING} />
         </div>
       </section>
 
@@ -93,7 +93,7 @@ export function DashboardHome() {
       ) : !active ? (
         teaserQ.isPending ? <CardSkeleton lines={4} /> : teaserQ.isError || !teaserQ.data ? (
           <FundingPaywall userEmail={user?.email ?? undefined} />
-        ) : <FundingTeaserPanel teaser={teaserQ.data} />
+        ) : <FundingTeaserPanel teaser={teaserQ.data} userEmail={user?.email} />
       ) : feedQ.isPending ? <CardSkeleton lines={4} /> : feedQ.isError ? (
         <ErrorState compact title="Couldn't load opportunities" onRetry={() => feedQ.refetch()} />
       ) : (

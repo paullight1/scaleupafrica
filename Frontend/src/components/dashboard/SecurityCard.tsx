@@ -55,8 +55,8 @@ export function SecurityCard() {
   }
 
   return (
-    <div id="security" className="rounded-xl border border-border bg-card p-6 shadow-soft">
-      <h2 className="font-display text-lg font-semibold text-ink-strong">Security</h2>
+    <div id="security" className="rounded-2xl bg-card p-5 sm:p-6">
+      <h2 className="font-display text-lg font-semibold text-ink-strong">Change password</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Signed in as <span className="font-medium text-foreground">{user?.email}</span>.
       </p>

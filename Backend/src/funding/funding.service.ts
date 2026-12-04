@@ -229,7 +229,7 @@ export class FundingService {
       .from(fundingOpportunities)
       .where(eq(fundingOpportunities.status, "published"))
       .orderBy(desc(fundingOpportunities.featured), desc(fundingOpportunities.lastVerifiedAt))
-      .limit(100);
+      .limit(1000);
     const statusById = await this.loadStatusById(rows.map((row) => row.id));
 
     return rows.map((r) => {

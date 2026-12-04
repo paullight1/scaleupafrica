@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LayoutDashboard, UserRound, Compass, ShieldCheck, LogOut } from "lucide-react";
+import { LayoutDashboard, UserRound, Compass, Settings, ShieldCheck, LogOut } from "lucide-react";
 import { useAuth } from "@shared/hooks/useAuth";
 import { useRole } from "@shared/hooks/useRole";
 import { mapAuthError } from "@/lib/authErrors";
@@ -86,6 +86,11 @@ export function UserMenu() {
         <DropdownMenuItem asChild>
           <Link to="/dashboard/funding">
             <Compass className="mr-2 h-4 w-4" /> Funding
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/dashboard/account">
+            <Settings className="mr-2 h-4 w-4" /> Account settings
           </Link>
         </DropdownMenuItem>
         {isStaff && (

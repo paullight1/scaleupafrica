@@ -19,7 +19,7 @@ export default function Dashboard() {
     <>
       <SEO title="Dashboard" description="Your Cresciva dashboard." noindex />
 
-      <div className="bg-surface-subtle">
+      <div className="min-h-[calc(100dvh-4rem)] bg-surface-subtle pb-[var(--member-dock-height,0px)]">
         <div className="mx-auto grid max-w-7xl items-start gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:grid-cols-[184px_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:py-8">
           <DashboardNav />
 
@@ -27,7 +27,7 @@ export default function Dashboard() {
             <Suspense fallback={<LoadingState className="min-h-[40vh]" label="Loading…" />}>
               <Routes>
                 <Route index element={<DashboardHome />} />
-                <Route path="funding" element={<DashboardFunding />} />
+                <Route path="funding/:opportunityId?" element={<DashboardFunding />} />
                 <Route path="profile" element={<DashboardProfile />} />
                 <Route path="profile/edit" element={<DashboardProfileEdit />} />
                 <Route path="account/*" element={<DashboardAccount />} />

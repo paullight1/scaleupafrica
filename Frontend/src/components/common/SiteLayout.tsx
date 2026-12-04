@@ -16,16 +16,19 @@ import { AppFooter } from "@/components/common/AppFooter";
 export function SiteLayout() {
   const { pathname } = useLocation();
 
+  // Keep the Funding Radar list mounted while its routed detail page is open.
+  const boundaryKey = /^\/dashboard\/funding(?:\/|$)/.test(pathname) ? "/dashboard/funding" : pathname;
+
   return (
     <>
       <SkipLink />
       <AppHeader />
       <main id="main" tabIndex={-1} className="min-h-[60vh] outline-none">
-        <ErrorBoundary key={pathname}>
+        <ErrorBoundary key={boundaryKey}>
           <Outlet />
         </ErrorBoundary>
       </main>
-      <AppFooter />
+      {!/^\/dashboard(?:\/|$)/.test(pathname) && <AppFooter />}
     </>
   );
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FundingWorkspace } from "./FundingWorkspace";
 import type { Opportunity } from "@/lib/fundingSchema";
@@ -32,9 +32,6 @@ vi.mock("@/components/funding/BusinessEnrichmentPanel", () => ({
 }));
 vi.mock("@/components/funding/FundingProfilePrompt", () => ({
   FundingProfilePrompt: () => <div>Funding profile prompt</div>,
-}));
-vi.mock("@/components/funding/FundingNotificationPreferences", () => ({
-  FundingNotificationPreferences: () => <div>Funding alert preferences</div>,
 }));
 vi.mock("@/components/funding/FundingSearch", () => ({ FundingSearch: () => <div>Funding search</div> }));
 vi.mock("@/components/funding/OpportunityCard", () => ({
@@ -97,6 +94,11 @@ const profile: FundingProfile = {
   application_readiness: "ready",
 };
 
+function chooseView(name: RegExp) {
+  fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+  fireEvent.click(screen.getByRole("tab", { name }));
+}
+
 describe("FundingWorkspace paid surfaces", () => {
   beforeEach(() => {
     analytics.trackEvent.mockReset();
@@ -116,13 +118,14 @@ describe("FundingWorkspace paid surfaces", () => {
     };
   });
 
-  it("shows only verified fresh eligible open records in the default primary view", () => {
+  it("shows only verified fresh eligible open records when filtering to Open for you", () => {
     state.feed = [
       item("open"),
       item("closed", { applicationStatus: "closed", storedApplicationStatus: "closed" }),
       item("ai", { verificationStatus: "unverified", verification_status: "unverified", discovery_source: "ai_assisted", applicationStatus: "unknown", storedApplicationStatus: "unknown" }),
     ];
     render(<FundingWorkspace />);
+    chooseView(/Open for you/);
     expect(screen.getByText("Opportunity open")).toBeInTheDocument();
     expect(screen.getByText("primary-apply")).toBeInTheDocument();
     expect(screen.queryByText("Opportunity closed")).toBeNull();
@@ -137,7 +140,7 @@ describe("FundingWorkspace paid surfaces", () => {
       { opportunityId: "dismissed", state: "dismissed", updatedAt: "2026-08-24" },
     ];
     render(<FundingWorkspace />);
-    fireEvent.click(screen.getByRole("tab", { name: /My tracker 2/i }));
+    chooseView(/My tracker 2/i);
     expect(screen.getByText("Opportunity closed").parentElement).toHaveTextContent("not-primary");
     expect(screen.getByText("Opportunity saved")).toBeInTheDocument();
     expect(screen.queryByText("Opportunity other")).not.toBeInTheDocument();
@@ -163,6 +166,7 @@ describe("FundingWorkspace paid surfaces", () => {
   it("renders the exact truthful zero state instead of padding primary recommendations", () => {
     state.feed = [item("closed", { applicationStatus: "closed", storedApplicationStatus: "closed" })];
     render(<FundingWorkspace />);
+    chooseView(/Open for you/);
     expect(screen.getByText("No verified open matches right now")).toBeInTheDocument();
     expect(screen.getByText(/Check the Watchlist for upcoming calls/i)).toBeInTheDocument();
   });
@@ -170,6 +174,7 @@ describe("FundingWorkspace paid surfaces", () => {
   it("leads members from an empty primary view to imported grants without enabling Apply", () => {
     state.feed = [item("discovered-grant", { verificationStatus: "unverified", verification_status: "unverified", applicationStatus: "unknown", storedApplicationStatus: "unknown" })];
     render(<FundingWorkspace />);
+    chooseView(/Open for you/);
     fireEvent.click(screen.getByRole("button", { name: /Explore 1 opportunity/i }));
     expect(screen.getByText("Opportunity discovered-grant")).toBeInTheDocument();
     expect(screen.getByText("not-primary")).toBeInTheDocument();
@@ -179,7 +184,7 @@ describe("FundingWorkspace paid surfaces", () => {
   it("keeps AI discovery in Explore", () => {
     state.feed = [item("ai", { verificationStatus: "unverified", verification_status: "unverified", discovery_source: "ai_assisted", applicationStatus: "unknown", storedApplicationStatus: "unknown" })];
     render(<FundingWorkspace />);
-    fireEvent.click(screen.getByRole("tab", { name: /Explore 1/i }));
+    chooseView(/Explore 1/i);
     expect(screen.getByText("Opportunity ai")).toBeInTheDocument();
     expect(screen.getByText("not-primary")).toBeInTheDocument();
   });
@@ -190,16 +195,59 @@ describe("FundingWorkspace paid surfaces", () => {
     state.feed = [item("open")];
     render(<FundingWorkspace />);
     expect(screen.getByText("Tell Cresciva your organisation")).toBeInTheDocument();
-    expect(screen.getByText(/Confirm your organisation or enter your business details/i)).toBeInTheDocument();
-    expect(screen.queryByText("Opportunity open")).toBeNull();
+    expect(screen.getByText("Opportunity open")).toBeVisible();
+    expect(screen.getByText("not-primary")).toBeVisible();
   });
 
-  it("mounts profile and funding-alert controls without turning the unit test into a Supabase integration test", () => {
+  it("keeps profile controls in the feed and alert settings in Notifications", () => {
     state.feed = [item("open")];
     render(<FundingWorkspace />);
     expect(screen.getByText("Funding profile prompt")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("Funding alerts"));
-    expect(screen.getByText("Funding alert preferences")).toBeInTheDocument();
+    expect(screen.queryByText("Funding alerts")).toBeNull();
+  });
+
+  it("combines search terms with funding type and clears an empty search", () => {
+    state.profile = null;
+    state.identity = null;
+    state.feed = [item("grant"), item("loan", { type: "Loan" })];
+    render(<FundingWorkspace />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Nigeria climate" } });
+    fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+    fireEvent.change(screen.getByLabelText("Funding type"), { target: { value: "Loan" } });
+    expect(screen.queryByText("Opportunity grant")).toBeNull();
+    expect(screen.getByText("Opportunity loan")).toBeVisible();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "unfindable" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear filter" }));
+    expect(screen.getByText("Opportunity grant")).toBeVisible();
+  });
+
+  it("appends subsequent batches on scroll and resets the list when searching", () => {
+    let intersect: () => void = () => { throw new Error("Missing scroll observer"); };
+    class ScrollObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        intersect = () => callback([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", ScrollObserver);
+    try {
+      state.feed = Array.from({ length: 26 }, (_, index) => item(String(index + 1)));
+      render(<FundingWorkspace />);
+      expect(screen.getByRole("heading", { name: /^All opportunities$/ })).toBeVisible();
+      expect(screen.queryByText("Opportunity 13")).toBeNull();
+      act(intersect);
+      expect(screen.getByText("Opportunity 24")).toBeVisible();
+      expect(screen.queryByText("Opportunity 25")).toBeNull();
+      act(intersect);
+      expect(screen.getByText("Opportunity 26")).toBeVisible();
+      fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Opportunity 26" } });
+      expect(screen.queryByText("Opportunity 1")).toBeNull();
+      fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+      expect(screen.queryByText("Opportunity 26")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("emits one bounded impression per visible opportunity and surface", () => {
@@ -211,7 +259,7 @@ describe("FundingWorkspace paid surfaces", () => {
         entityType: "funding_opportunity",
         entityId: "open",
         metadata: expect.objectContaining({
-          surface: "open_for_you",
+          surface: "all",
           verification_status: "verified",
           application_status: "open",
           primary_apply_eligible: true,

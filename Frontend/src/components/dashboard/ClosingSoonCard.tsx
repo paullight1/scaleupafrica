@@ -1,7 +1,6 @@
 import { OpportunityIcon } from "@/components/funding/OpportunityIcon";
 import { Link } from "react-router-dom";
-import { CalendarClock, ArrowRight, ExternalLink } from "lucide-react";
-import { sanitizeUrl } from "@/lib/url";
+import { CalendarClock, ArrowRight } from "lucide-react";
 import { cn } from "@shared/lib/utils";
 import { verifiedUpcomingDeadlines } from "@/lib/dashboard/deadline";
 import { DASHBOARD_FUNDING } from "@/lib/dashboard/routes";
@@ -43,13 +42,12 @@ export function ClosingSoonCard({
 
       <ul className="px-4 sm:px-6">
         {urgent.map(({ item: o, days }) => {
-          const source = sanitizeUrl(o.source_url);
           return (
             <li key={o.id} className="flex items-start justify-between gap-3 py-3.5">
               <OpportunityIcon id={o.id} imageUrl={o.details?.thumbnail_url} title={o.title} type={o.type} tags={o.tags} />
               <div className="min-w-0 flex-1">
                 <p className="break-words font-semibold leading-snug text-ink-strong">
-                  {source ? <a href={source} target="_blank" rel="noopener noreferrer" className="hover:underline">{o.title} <ExternalLink className="inline h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" /></a> : o.title}
+                  <Link to={`/dashboard/funding/${encodeURIComponent(o.id)}`} className="hover:underline">{o.title}</Link>
                 </p>
                 <p className="mt-1 break-words text-sm leading-relaxed text-muted-foreground">{o.funder}{o.deadline && <> · {o.deadline}</>}</p>
               </div>

@@ -1,34 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { PartyPopper, Eye, ExternalLink } from "lucide-react";
+import { ArrowLeft, Eye, ExternalLink, PartyPopper, Pencil, Store } from "lucide-react";
 import { PageHeader } from "@shared/components/common/PageHeader";
-import { EmptyState } from "@shared/components/common/EmptyState";
+import { useAuth } from "@shared/hooks/useAuth";
 import { ErrorState } from "@shared/components/common/ErrorState";
 import { CardSkeleton } from "@shared/components/common/LoadingState";
 import { Button } from "@shared/components/ui/button";
 import { useMyProfile } from "@/hooks/queries/dashboard";
 import { computeCompleteness } from "@/lib/dashboard/profileCompleteness";
 import { publicProfilePath } from "@/lib/dashboard/profileUrl";
-import { PROFILE_SECTIONS, DASHBOARD_PROFILE_EDIT } from "@/lib/dashboard/routes";
+import { PROFILE_SECTIONS, DASHBOARD_PROFILE_EDIT, DASHBOARD_ACCOUNT } from "@/lib/dashboard/routes";
 import { ProfileSectionRow } from "@/components/dashboard/ProfileSectionRow";
 import { ShareLinkCard } from "@/components/dashboard/ShareLinkCard";
 import { VisibilityCard } from "@/components/dashboard/VisibilityCard";
 
-/**
- * Profile — "am I findable?".
- *
- * The four disconnected cards this replaces (completeness / preview / share /
- * visibility) each described the profile from a different angle, and none of
- * them let you change it: every fix bounced out to /directory/create with a
- * fragile #anchor. Now the page is the profile's structure — one row per
- * editable section, each showing its own gaps and linking into exactly that
- * part of the form.
- */
 export function DashboardProfile() {
   useEffect(() => {
     document.title = "My profile — Cresciva";
   }, []);
 
+  const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const [justPublished] = useState(() => params.get("published") === "1");
 
@@ -45,7 +36,10 @@ export function DashboardProfile() {
   }, []);
 
   const header = (
-    <PageHeader title="My profile" subtitle="Your public profile in the directory." />
+    <header>
+      <Link to={DASHBOARD_ACCOUNT} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground"><ArrowLeft size={16} /> Menu</Link>
+      <PageHeader title="My profile" />
+    </header>
   );
 
   if (isPending) {
@@ -71,15 +65,23 @@ export function DashboardProfile() {
   }
 
   if (!profile) {
+    const business = user?.user_metadata?.business_name;
+    const founder = user?.user_metadata?.full_name;
+    const hasBusiness = typeof business === "string" && business.trim().length > 0;
     return (
-      <div className="space-y-8">
+      <div className="space-y-4">
         {header}
-        <EmptyState
-          variant="firstRun"
-          title="Your profile isn't live yet"
-          description="A complete profile is how partners, customers and funders find you. It takes about three minutes."
-          action={{ label: "Create your profile", to: DASHBOARD_PROFILE_EDIT }}
-        />
+        <section className="rounded-2xl bg-card p-5 sm:p-7">
+          <div className="flex items-center gap-3">
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary-dark"><Store aria-hidden="true" /></span>
+            <div className="min-w-0">
+              <h2 className="break-words font-display text-xl font-semibold">{hasBusiness ? business : "Your business profile"}</h2>
+              {typeof founder === "string" && founder.trim() && <p className="break-words text-sm text-muted-foreground">Founder · {founder}</p>}
+            </div>
+          </div>
+          <p className="mt-5 max-w-prose text-sm text-muted-foreground">{hasBusiness ? "These are your signup details. Complete your business profile to publish it in the directory." : "Add your business name, location and what you offer to create your directory listing."}</p>
+          <Button asChild className="mt-4 min-h-11"><Link to={DASHBOARD_PROFILE_EDIT}><Pencil aria-hidden="true" />{hasBusiness ? "Complete business profile" : "Create business profile"}</Link></Button>
+        </section>
       </div>
     );
   }
@@ -108,25 +110,32 @@ export function DashboardProfile() {
       )}
 
 
-      <div className="flex flex-wrap items-center justify-between gap-5 rounded-xl border border-border bg-card p-5 shadow-soft sm:p-6">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col items-start gap-4 rounded-2xl bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="w-full min-w-0 flex-1">
           <h2 className="mb-2 break-words font-display text-xl font-semibold text-ink-strong">{profile.business_name}</h2>
-          <p className="font-display text-2xl font-semibold text-ink-strong tabular-nums">
+          {profile.logo_url && <img src={profile.logo_url} alt="" className="mb-3 size-14 rounded-xl object-contain" />}
+          <p className="text-sm text-muted-foreground">{[profile.sector, profile.country].filter(Boolean).join(" · ")}</p>
+          {profile.founder_name && <p className="mt-1 text-sm">Founder · {profile.founder_name}</p>}
+          {profile.short_description && <p className="mt-3 max-w-prose break-words">{profile.short_description}</p>}
+          <p className="mt-4 font-display text-2xl font-semibold text-ink-strong tabular-nums">
             {completeness.percent}%
             <span className="ml-2 text-sm font-normal text-muted-foreground">complete</span>
           </p>
           <div aria-hidden="true" className="my-3 h-1.5 max-w-sm overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-primary" style={{ width: `${completeness.percent}%` }} /></div>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Eye className="h-4 w-4" aria-hidden="true" />
-            {profile.view_count} {profile.view_count === 1 ? "view" : "views"} since you published
+            {profile.view_count} {profile.view_count === 1 ? "view" : "views"} in total
           </p>
         </div>
+        <div className="flex flex-wrap gap-2">
+        <Button asChild><Link to={DASHBOARD_PROFILE_EDIT}><Pencil aria-hidden="true" />Edit business profile</Link></Button>
         {profile.status === "active" && <Button asChild variant="outline">
           <Link to={publicProfilePath(profile)}>
             View public page
             <ExternalLink className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>}
+        </div>
       </div>
 
       <section aria-labelledby="sections-heading">

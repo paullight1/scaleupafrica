@@ -4,6 +4,7 @@ import {
   recommendFundingOpportunity,
   recommendFundingOpportunities,
   scoreOpportunity,
+  starterFundingOpportunities,
 } from "../matchOpportunities";
 import type { FundingOpportunity, Profile } from "../types";
 
@@ -126,6 +127,46 @@ describe("recommendFundingOpportunities", () => {
     const ranked = recommendFundingOpportunities(profile(), [generic, strong], NOW);
     expect(ranked.map((x) => x.opportunity.id)).toEqual(["strong", "generic"]);
     expect(ranked[0].matchScore).toBeGreaterThan(ranked[1].matchScore);
+  });
+
+  it("changes matches when the member changes operating countries, organisation type or founding year", () => {
+    const grant = opp({ country_focus: ["Kenya"], details: { entity_types: ["nonprofit"], min_company_age_years: 3 } });
+    const member = profile({ operating_countries: ["Kenya"], organisation_type: "nonprofit", founding_year: 2015 });
+    expect(recommendFundingOpportunities(member, [grant], NOW)[0].eligibilityStatus).toBe("eligible");
+    for (const change of [{ operating_countries: [] }, { organisation_type: "company" }, { founding_year: 2025 }]) {
+      expect(recommendFundingOpportunities({ ...member, ...change }, [grant], NOW)).toEqual([]);
+    }
+  });
+
+  it("reorders the same feed when the member edits their sector and keywords", () => {
+    const arts = opp({ id: "arts", title: "Arts award", summary: "Visual arts and film", tags: ["film"], details: {}, eligibility: "" });
+    const farm = opp({ id: "farm" });
+    const feed = [arts, farm];
+    expect(recommendFundingOpportunities(profile(), feed, NOW)[0].opportunity.id).toBe("farm");
+    const filmmaker = profile({ sector: "Arts", keywords: ["film"], short_description: "", long_description: "" });
+    expect(recommendFundingOpportunities(filmmaker, feed, NOW)[0].opportunity.id).toBe("arts");
+  });
+
+  it("omits closed, paused and expired calls even when they fit the member", () => {
+    const feed = [
+      opp({ id: "closed", application_status: "closed" }),
+      opp({ id: "paused", application_status: "paused" }),
+      opp({ id: "expired", deadline_status: "confirmed", deadline_at: "2026-08-20T15:00:00Z" }),
+      opp({ id: "unknown", application_status: "unknown" }),
+    ];
+    const results = recommendFundingOpportunities(profile(), feed, NOW);
+    expect(results.map(result => result.opportunity.id)).toEqual(["unknown"]);
+    expect(results[0].primaryApplyEligible).toBe(false);
+  });
+
+  it("shows new members source-verified current calls first and skips expired listings", () => {
+    const candidates = [
+      opp({ id: "listing", verification_status: "unverified" }),
+      opp({ id: "closed", application_status: "closed" }),
+      opp({ id: "verified" }),
+      opp({ id: "open", application_status: "open", status_checked_at: NOW.toISOString() }),
+    ];
+    expect(starterFundingOpportunities(candidates, NOW).map(item => item.id)).toEqual(["open", "verified", "listing"]);
   });
 
   it("preserves the legacy plain-row adapter order", () => {

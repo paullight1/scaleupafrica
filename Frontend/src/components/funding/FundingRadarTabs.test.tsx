@@ -49,7 +49,7 @@ describe("FundingRadarTabs", () => {
   it("moves focus and selection from the keyboard", () => {
     const onChange = vi.fn();
     render(<FundingRadarTabs items={items} active="open_for_you" onChange={onChange} />);
-    const first = screen.getByRole("tab", { name: /Open for you/ });
+    const first = screen.getByRole("tab", { name: /All listings/ });
     fireEvent.keyDown(first, { key: "ArrowLeft" });
     const last = screen.getByRole("tab", { name: /My tracker/ });
     expect(last).toHaveFocus();

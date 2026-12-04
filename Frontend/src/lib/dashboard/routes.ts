@@ -24,7 +24,7 @@ export const PROFILE_SECTIONS = ["identity", "story", "matching", "contact"] as 
 export type ProfileSection = (typeof PROFILE_SECTIONS)[number];
 
 /** The three steps a first-time user is walked through. Contact comes later. */
-export const WIZARD_STEPS: ProfileSection[] = ["identity", "story", "matching"];
+export const WIZARD_STEPS = ["identity", "story", "matching"] as const satisfies readonly ProfileSection[];
 
 export const SECTION_META: Record<
   ProfileSection,

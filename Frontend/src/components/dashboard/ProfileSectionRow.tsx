@@ -26,7 +26,7 @@ export function ProfileSectionRow({
     <li>
       <Link
         to={editProfileHref(section)}
-        className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 shadow-soft transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex items-center gap-4 rounded-xl bg-card p-4 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {complete ? (
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success/10 text-success-strong">

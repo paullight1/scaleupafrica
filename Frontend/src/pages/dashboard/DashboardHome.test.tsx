@@ -39,7 +39,7 @@ describe("DashboardHome funding fallback", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { name: /members only/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "See membership" })).toBeInTheDocument();
     expect(screen.queryByText(/couldn't load this week's funding/i)).not.toBeInTheDocument();
   });
 });

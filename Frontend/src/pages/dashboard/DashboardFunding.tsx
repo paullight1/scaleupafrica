@@ -1,12 +1,11 @@
+import { useParams } from "react-router-dom";
 import { useEffect } from "react";
-import { Bookmark, ChevronDown, ShieldCheck } from "lucide-react";
 import { useAuth } from "@shared/hooks/useAuth";
 import { useSubscription } from "@/lib/subscription";
 import { ErrorState } from "@shared/components/common/ErrorState";
 import { OpportunityCardSkeletonList } from "@/components/funding/OpportunityCardSkeleton";
 import { FundingPaywall } from "@/components/funding/FundingPaywall";
 import { FundingWorkspace } from "@/components/funding/FundingWorkspace";
-import { SavedOpportunities } from "@/components/dashboard/SavedOpportunities";
 import { FundingTeaserPanel } from "@/components/dashboard/FundingTeaserPanel";
 import { useFundingTeaser } from "@/hooks/queries/dashboard";
 
@@ -23,9 +22,10 @@ import { useFundingTeaser } from "@/hooks/queries/dashboard";
  * "members only".
  */
 export function DashboardFunding() {
+  const { opportunityId } = useParams();
   useEffect(() => {
-    document.title = "Funding — Cresciva";
-  }, []);
+    if (!opportunityId) document.title = "Funding — Cresciva";
+  }, [opportunityId]);
 
   const { user } = useAuth();
   const { status, refetch } = useSubscription();
@@ -33,7 +33,7 @@ export function DashboardFunding() {
 
   return (
     <div className="space-y-5 sm:space-y-7">
-      <header className="relative isolate overflow-hidden rounded-2xl bg-navy px-5 py-6 text-white sm:px-8 sm:py-8">
+      {(!opportunityId || status !== "active") && <header className="relative isolate overflow-hidden rounded-2xl bg-navy px-5 py-6 text-white sm:px-8 sm:py-8">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 180 160" className="pointer-events-none absolute -right-6 -top-3 -z-10 h-40 w-44 opacity-70 sm:right-2 sm:h-48 sm:w-56">
           <g fill="none" stroke="white" strokeOpacity=".16">
             <circle cx="125" cy="76" r="25" /><circle cx="125" cy="76" r="49" /><circle cx="125" cy="76" r="73" />
@@ -43,10 +43,9 @@ export function DashboardFunding() {
           <path d="m125 76-50-52" stroke="#ff9856" strokeWidth="1.5" />
           <g fill="#ff9856"><circle cx="91" cy="41" r="4" /><circle cx="147" cy="102" r="3" /><circle cx="64" cy="115" r="2" /></g>
         </svg>
-        <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Funding radar</h1>
+        <h1 className="font-display text-white text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Funding radar</h1>
         <p className="mt-2 max-w-[75%] text-sm leading-relaxed text-white/80">Find funding for your business and track your applications.</p>
-        {status === "active" && <a className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-white/10 px-3 text-sm font-medium text-white hover:bg-white/20" href="#saved-opportunities"><Bookmark className="h-4 w-4" aria-hidden="true" />Dashboard bookmarks</a>}
-      </header>
+      </header>}
 
       {status === "loading" && <OpportunityCardSkeletonList count={3} />}
 
@@ -66,24 +65,14 @@ export function DashboardFunding() {
           {teaserQ.isPending ? (
             <OpportunityCardSkeletonList count={3} />
           ) : teaserQ.isError || !teaserQ.data ? (
-            null
+            <div className="space-y-3"><ErrorState compact title="Couldn’t load the funding preview" onRetry={() => teaserQ.refetch()} /><FundingPaywall userEmail={user?.email} /></div>
           ) : (
-            <FundingTeaserPanel teaser={teaserQ.data} membershipHref="#funding-membership" />
+            <FundingTeaserPanel teaser={teaserQ.data} userEmail={user?.email} />
           )}
-          <section id="funding-membership" className="scroll-mt-20"><FundingPaywall userEmail={user?.email ?? undefined} /></section>
         </>
       )}
 
-      {status === "active" && (
-        <>
-          <FundingWorkspace />
-          <SavedOpportunities />
-        </>
-      )}
-      <details className="group px-1 text-sm text-muted-foreground">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-ink-strong"><ShieldCheck className="h-4 w-4 text-primary-dark" aria-hidden="true" />Applying safely<ChevronDown className="h-4 w-4 group-open:rotate-180" aria-hidden="true" /></summary>
-        <p className="max-w-prose pb-2 leading-relaxed">Check the deadline and application instructions on the funder’s own site. Never pay a fee to receive a grant.</p>
-      </details>
+      {status === "active" && <FundingWorkspace opportunityId={opportunityId} />}
     </div>
   );
 }

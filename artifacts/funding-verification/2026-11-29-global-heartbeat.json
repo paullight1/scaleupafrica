@@ -1,0 +1,1838 @@
+{
+  "reviewed_on": "2026-11-29",
+  "heartbeat_utc": "2026-11-29T06:28:04.307Z",
+  "project": "fqragjhmunphhdnmvpgs",
+  "cost": "Free public sources and existing Supabase access",
+  "coverage": {
+    "queries": [
+      "site:org grant open call December 2026 Egypt Tunisia Morocco artists culture Africa applications 2027",
+      "appel à projets ouvert décembre 2026 subventions culture Tunisie Maroc Afrique francophone organisme candidature",
+      "edital candidaturas dezembro 2026 subvenções agricultura conservação Angola Moçambique São Tomé projetos locais",
+      "site:org rolling apply emergency grants Africa women artists independent small teams foundation",
+      "site:gov December 2026 grant call submissions Zambia Namibia Malawi civil society applications",
+      "site:org grants applications open December 2026 Kenya Tanzania Uganda agriculture journalists funding official",
+      "site:org \"applications are open\" \"January 2027\" African researchers grant official apply",
+      "appel à candidatures décembre 2026 subventions éducation santé Cameroun RDC officiel",
+      "Maroc Wallonie Bruxelles appel projets culturels 2027 15 décembre 2026 financement formulaire WBI",
+      "site:org rolling basis grants Africa journalists apply emergency grant press freedom",
+      "site:org 15 janvier 2027 appel projets subvention Afrique culture francophonie",
+      "site:aycf.org Africa Youth Climate Fund GAYO 15 January 2027 application deadline",
+      "site:worldwildlife.org 2027 Uganda human wildlife conflict fellowship December 15 EFN",
+      "site:fatefoundation.org 2027 YEIP programme application funding grant Nigeria"
+    ],
+    "languages": [
+      "English",
+      "French",
+      "Portuguese"
+    ],
+    "regions": [
+      "North Africa",
+      "West Africa",
+      "East Africa",
+      "Central Africa",
+      "Southern Africa"
+    ],
+    "sectors": [
+      "arts and culture",
+      "youth and climate",
+      "conservation and agriculture",
+      "civil society and research"
+    ]
+  },
+  "screened": [
+    {
+      "programme": "Morocco–Wallonie-Bruxelles Cultural Project Grants",
+      "decision": "published",
+      "evidence": "Official co-funder call, rules and application form verified. Joint Morocco–Wallonie-Bruxelles file and two official inboxes required."
+    },
+    {
+      "programme": "Africa Youth Climate Fund first call",
+      "decision": "promoted RSS",
+      "evidence": "Official page linked the branded Good Grants tenant. Browser rendered live start link and exact 23:59 GMT+3. Existing publisher URL and metadata retained."
+    },
+    {
+      "programme": "ANIMED IN-SITU Médina de Tunis",
+      "decision": "exclude",
+      "evidence": "Funder describes up to €3,000 in honouraria with production and logistics support."
+    },
+    {
+      "programme": "WWF Uganda Human–Wildlife Conflict",
+      "decision": "exclude",
+      "evidence": "Explicit master’s fellowship supporting tuition, living and research costs. Kept out of the project-grant feed."
+    },
+    {
+      "programme": "FAO Mt. Elgon GEF-7 FOLUR direct grants",
+      "decision": "exclude",
+      "evidence": "Official application window ended 9 November."
+    },
+    {
+      "programme": "Kenya Catalytic Jobs Fund",
+      "decision": "hold",
+      "evidence": "Official page directs submissions by 2 December. RFP accepts conditional review through 18 December. Current deadline and application track still unresolved."
+    },
+    {
+      "programme": "COMAC Afrique research calls",
+      "decision": "hold",
+      "evidence": "Specific official application route and organiser independently unconfirmed."
+    },
+    {
+      "programme": "Institut français AOCA",
+      "decision": "hold",
+      "evidence": "December date in regulations conflicts with programme page advertising closure in October."
+    },
+    {
+      "programme": "Tunisia/Morocco Darkoum residency",
+      "decision": "exclude",
+      "evidence": "Artist residency. No verified direct grant instrument."
+    },
+    {
+      "programme": "Winter University 2027 Marrakech",
+      "decision": "exclude",
+      "evidence": "November 15 cutoff passed and support covers event costs."
+    },
+    {
+      "programme": "DDISA microgrants",
+      "decision": "exclude",
+      "evidence": "Limited rolling benefits for active cohort, public application is closed."
+    },
+    {
+      "programme": "Leeway Community Care Fund",
+      "decision": "exclude",
+      "evidence": "Programme season ends 15 October and grants are geographically limited."
+    },
+    {
+      "programme": "RFLD West African Feminist Fund",
+      "decision": "hold",
+      "evidence": "Official programme overview and future portfolio expansion. No independent confirmed intake for this programme."
+    },
+    {
+      "programme": "AICAD Uganda research proposals",
+      "decision": "hold",
+      "evidence": "Current original call and working submission route unconfirmed."
+    },
+    {
+      "programme": "EGPAF DRC December call",
+      "decision": "exclude",
+      "evidence": "Supplier prequalification, rather than grants."
+    },
+    {
+      "programme": "STIAS Iso Lomso fellowship",
+      "decision": "exclude RSS",
+      "evidence": "Residential fellowship. No standalone non-repayable grant established."
+    },
+    {
+      "programme": "FATE Foundation YEIP 2027",
+      "decision": "hold RSS",
+      "evidence": "Official incubator programme exists. No independently verified non-repayable grant and cycle-specific disbursement terms."
+    },
+    {
+      "programme": "RCDIJ Africa Fund",
+      "decision": "hold",
+      "evidence": "Search snapshot cites rolling intake. Previously checked live source rendered unrelated gambling content. Working legitimate route unverified."
+    },
+    {
+      "programme": "Fondation de l’Innovation pour la démocratie digital platform",
+      "decision": "exclude",
+      "evidence": "Technical procurement with a contract, outside grant scope."
+    },
+    {
+      "programme": "Fiscal Transparency Innovation Fund 2026",
+      "decision": "hold RSS",
+      "evidence": "Current African eligibility and submission route not independently verified."
+    }
+  ],
+  "published_count_before": 183,
+  "published_count_after": 184,
+  "official_source_rows_probed": 59,
+  "url_probes": {
+    "https://acts-net.org/opportunities/advancing-sdg-outcomes-through-the-utilization-of-lacuna-funds-open-datasets/": {
+      "http": 200,
+      "effective_url": "https://acts-net.org/opportunities/advancing-sdg-outcomes-through-the-utilization-of-lacuna-funds-open-datasets/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 128867,
+      "sha256": "6aa15b5d015a312301b6dff8b5fa83b583c6554a4c7aa67dfae7bb46700b3638",
+      "curl_exit": 0
+    },
+    "https://aecf.submittable.com": {
+      "http": 200,
+      "effective_url": "https://aecf.submittable.com/submit",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 31149,
+      "sha256": "33a695d1a53eb9fc0989356b83c076f4729677c331be5d51ce06f62857e8c7d5",
+      "curl_exit": 0
+    },
+    "https://ai4dafrica.submittable.com/submit": {
+      "http": 200,
+      "effective_url": "https://ai4dafrica.submittable.com/submit",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 16506,
+      "sha256": "1517187787b5eee301dd102498c00787572e57c37061b4199e9d36d566b3e527",
+      "curl_exit": 0
+    },
+    "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/": {
+      "http": 200,
+      "effective_url": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 89782,
+      "sha256": "f41650ae7b3538577a56d5f258ff3799554341d5134dd8bf11209a2f5c6353d1",
+      "curl_exit": 0
+    },
+    "https://airtable.com/app1hoO0l2ZhVjEg1/pagpVsxKOoTSbdk2G/form": {
+      "http": 200,
+      "effective_url": "https://airtable.com/app1hoO0l2ZhVjEg1/pagpVsxKOoTSbdk2G/form",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 314166,
+      "sha256": "c5f8f47a8587e5d8b419f88d377c85abbffea474cdbbb01987f98aa7609f4301",
+      "curl_exit": 0
+    },
+    "https://apply.codesria.org/grants-subventions/": {
+      "http": 200,
+      "effective_url": "https://apply.codesria.org/auth/?next=/grants-subventions/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 26442,
+      "sha256": "d311e50994588db96a70c1cef4d92050c21fa1b4590929f0697b4c6d27762c7f",
+      "curl_exit": 0
+    },
+    "https://apply.ruffordsmallgrants.org/": {
+      "http": 200,
+      "effective_url": "https://apply.ruffordsmallgrants.org/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7863,
+      "sha256": "3dbff822f12899a432098664edad927c5101ddeb8d81f895b21fce3276b471fa",
+      "curl_exit": 0
+    },
+    "https://apply.ruffordsmallgrants.org/apply/": {
+      "http": 200,
+      "effective_url": "https://apply.ruffordsmallgrants.org/apply/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 11472,
+      "sha256": "0e0625c2d6fa82e48ccd934f23c29c8ef3db2929d673242d0f24cf06524543dd",
+      "curl_exit": 0
+    },
+    "https://apply.younoodle.com/showcase/competition/edges_of_possibility_2027": {
+      "http": 200,
+      "effective_url": "https://apply.younoodle.com/showcase/competition/edges_of_possibility_2027",
+      "content_type": "text/html",
+      "bytes": 9740,
+      "sha256": "3bbf4f80ad82b02ffdf107392646e2c15bc6446872a61921440f0191aa8df543",
+      "curl_exit": 0
+    },
+    "https://bbgm-apply.yourcausegrants.com/apply/programs/afa38443-4f9b-41de-9d80-b14f36899241": {
+      "http": 200,
+      "effective_url": "https://bbgm-apply.yourcausegrants.com/apply/programs/afa38443-4f9b-41de-9d80-b14f36899241",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 5241,
+      "sha256": "3c9630f04744cc83d4b194addbd95a047b70307d8952157be93d63c1ec002f38",
+      "curl_exit": 0
+    },
+    "https://cega.berkeley.edu/article/2026-research-grant-competition-request-for-proposals-2/": {
+      "http": 200,
+      "effective_url": "https://cega.berkeley.edu/article/2026-research-grant-competition-request-for-proposals-2/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 68903,
+      "sha256": "bb747e484c68c18c4f6fce1355e25503d30ce34a1a59d71f6a69a494081325f7",
+      "curl_exit": 0
+    },
+    "https://cega.submittable.com/submit": {
+      "http": 200,
+      "effective_url": "https://cega.submittable.com/submit",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 33161,
+      "sha256": "1897dc130edbfcae50666ace7b65c62f3b4f43d63531288352bfa137582a7002",
+      "curl_exit": 0
+    },
+    "https://cfhfoundation.grantsmanagement08.com/?page_id=6": {
+      "http": 200,
+      "effective_url": "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 15043,
+      "sha256": "644db8afbe5585f4332dd354874799266f82b100530f58032b35e51060615985",
+      "curl_exit": 0
+    },
+    "https://cieif.org/guidelines-for-grant-applicants/": {
+      "http": 200,
+      "effective_url": "https://cieif.org/guidelines-for-grant-applicants/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 95614,
+      "sha256": "02bc898fede6023f9ffe0af1fa78554538fe604de108a46d131c4a5e8fce6a80",
+      "curl_exit": 0
+    },
+    "https://citiesdeliver.rockefellerfoundation.org/": {
+      "http": 200,
+      "effective_url": "https://citiesdeliver.rockefellerfoundation.org/",
+      "content_type": "text/html; Charset=UTF-8",
+      "bytes": 40461,
+      "sha256": "44a0c0113e02d987a351119571403efdd450a95b283934df078e787a5d10b176",
+      "curl_exit": 0
+    },
+    "https://codesria.org/call-for-proposals-research-grants-on-university-ecosystems/": {
+      "http": 200,
+      "effective_url": "https://codesria.org/call-for-proposals-research-grants-on-university-ecosystems/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 138628,
+      "sha256": "5f87e740e6f1cc943f37f37aad4195959af058cdb8eb21f7b300227fd3c3fe0a",
+      "curl_exit": 0
+    },
+    "https://creatives.swarovskifoundation.org/": {
+      "http": 200,
+      "effective_url": "https://creatives.swarovskifoundation.org/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 81705,
+      "sha256": "dfa071560bd63835eb61300fb4c5f51d85d1bf7de005c36f5778019ef86f29e5",
+      "curl_exit": 0
+    },
+    "https://d-prize.org/": {
+      "http": 200,
+      "effective_url": "https://d-prize.org/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 395919,
+      "sha256": "127bf08cb4c30ead50b6ff931bd0d449df2cbf78fcb16743040b8a52b05db362",
+      "curl_exit": 0
+    },
+    "https://d-prize.org/submit": {
+      "http": 200,
+      "effective_url": "https://d-prize.org/submit",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 789135,
+      "sha256": "47ea0bf3e4e68e0625d69382c93f4e1437d4b81403cece893b49bdb7b93a3456",
+      "curl_exit": 0
+    },
+    "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908": {
+      "http": 200,
+      "effective_url": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 67124,
+      "sha256": "f6d5740fce73979982e90e29dc41866d6d38b4201035f4412cecae534e6d368d",
+      "curl_exit": 0
+    },
+    "https://docs.google.com/forms/d/e/1FAIpQLSem0kc9i25IphLwxfPuUha08LPgrPJwIdw6AZVkvsN1vI-t_g/viewform?usp=publish-editor": {
+      "http": 200,
+      "effective_url": "https://docs.google.com/forms/d/e/1FAIpQLSem0kc9i25IphLwxfPuUha08LPgrPJwIdw6AZVkvsN1vI-t_g/closedform",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 82418,
+      "sha256": "fc3c5311139f96084eb544cad4cfb9d536bc3d789b8eba01c21e4da939b381be",
+      "curl_exit": 0
+    },
+    "https://enabel.grantplatform.com/": {
+      "http": 403,
+      "effective_url": "https://enabel.grantplatform.com/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 776,
+      "sha256": "473003994298be9271840166879af9dc1fbc0e1b42f84495b8932aa9f289367d",
+      "curl_exit": 0
+    },
+    "https://equalityfund.ca/en/posts/journalism-fellowship": {
+      "http": 200,
+      "effective_url": "https://equalityfund.ca/en/posts/journalism-fellowship",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 101643,
+      "sha256": "2f759246d8dca801235ace99e5571cd27eeacabb2b7828f9a7b7398d8d1fcc5a",
+      "curl_exit": 0
+    },
+    "https://fbisafrica.org/small-grants/": {
+      "http": 200,
+      "effective_url": "https://fbisafrica.org/small-grants/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 37051,
+      "sha256": "20a920bf69a32d89c73aeb789c7be976919cc940e4435178285b12337623e436",
+      "curl_exit": 0
+    },
+    "https://fbisafrica.org/uploaded/ckeditor/2026/10/05/fbis_africa_small_grant_application_form_restricted.docx": {
+      "http": 200,
+      "effective_url": "https://fbisafrica.org/uploaded/ckeditor/2026/10/05/fbis_africa_small_grant_application_form_restricted.docx",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 364773,
+      "sha256": "826b4b19fc4fcdedf81ef6179f0e9d90204561583c2f377467dae7dcafd57dac",
+      "curl_exit": 0
+    },
+    "https://forms.cloud.microsoft/e/ZPZXMxni9A": {
+      "http": 200,
+      "effective_url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=Uq5PHbM5-kuwswIpVrERlHW37JkE9FhGtSeaOfqLz29UQ0kzV1IyTTVQUFRQSUNWSjFZUkdSMkxLUi4u&route=shorturl",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 66596,
+      "sha256": "e1e00a3868df40c19a0e4834b9036fd84e1204ff1c3af4cc2c242d18c2a5d8d7",
+      "curl_exit": 0
+    },
+    "https://forms.gle/J7516hMhnE2akkrNA": {
+      "http": 200,
+      "effective_url": "https://docs.google.com/forms/d/e/1FAIpQLSesD2j8quh_XcUOhY3vVeE-YkbMw4SGJ2YKFlK7NZZcA_aT5Q/viewform?usp=send_form",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 301082,
+      "sha256": "70e3d2448d422696e2335a54b07a24f0cc1bf0a36ec15c1b1707729d72ee3476",
+      "curl_exit": 0
+    },
+    "https://globalebafund.org/medium-size-grants/": {
+      "http": 404,
+      "effective_url": "https://globalebafund.org/medium-size-grants/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 206163,
+      "sha256": "b2fa909fbbfa37cc3c4a8269ea1233692ce5b7b2ca4817c23cbca29ed084adc1",
+      "curl_exit": 0
+    },
+    "https://globalgrant.hcltech.com/": {
+      "http": 200,
+      "effective_url": "https://globalgrant.hcltech.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 83236,
+      "sha256": "3d0fbca5773551b025fe5d4392910b0603cfb184e842fdd53c02fa1bfe1cf237",
+      "curl_exit": 0
+    },
+    "https://globalgrant.hcltech.com/profile-dashboard": {
+      "http": 200,
+      "effective_url": "https://globalgrant.hcltech.com/user/register",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 64578,
+      "sha256": "974f53e2aeae49f2b7e07cfb61371f99dd536f0005cf3689d3ed22ac4473d179",
+      "curl_exit": 0
+    },
+    "https://gms-portal.iucn.org/public/calls/4c6561a2-74bc-436a-8a0c-c0eccd87fe65": {
+      "http": 403,
+      "effective_url": "https://gms-portal.iucn.org/public/calls/4c6561a2-74bc-436a-8a0c-c0eccd87fe65",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5546,
+      "sha256": "38ab97f2aead91c7eccd7423b4199242e2046156c2a64c3a637577cda4752bf1",
+      "curl_exit": 0
+    },
+    "https://goingglobalpartnerships.grantplatform.com/": {
+      "http": 403,
+      "effective_url": "https://goingglobalpartnerships.grantplatform.com/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 776,
+      "sha256": "c0f3af34b3b3a8b683abbc666689ab8e6567cf726bca7fe109fd4dbdb3b21719",
+      "curl_exit": 0
+    },
+    "https://grants.saveourseas.com/": {
+      "http": 200,
+      "effective_url": "https://grants.saveourseas.com/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 6533,
+      "sha256": "9300e4d43fd652269646295f430290874397b9eb2a15d9f16f020168849e43da",
+      "curl_exit": 0
+    },
+    "https://ideas.international-climate-initiative.com/": {
+      "http": 200,
+      "effective_url": "https://ideas.international-climate-initiative.com/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 11045,
+      "sha256": "c8e8d92da8218a03b424d2a9227223956a1efb43c9795eec84aad1d7fe533bba",
+      "curl_exit": 0
+    },
+    "https://ideawild.org/apply/": {
+      "http": 202,
+      "effective_url": "https://ideawild.org/apply/",
+      "content_type": "text/html",
+      "bytes": 175,
+      "sha256": "0c2a8216d3c83a955e72e78580744d35d4ae0b6dec6b8db08ba50211b1144529",
+      "curl_exit": 0
+    },
+    "https://idrc-crdi.ca/en/funding/idrc-invites-applications-john-g-bene-fellowship-2026": {
+      "http": 200,
+      "effective_url": "https://idrc-crdi.ca/en/funding/idrc-invites-applications-john-g-bene-fellowship-2026",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 47434,
+      "sha256": "a0b069817f8841df84b3e546fd9644dfd220c89ce6c644463b0bf1404cb67823",
+      "curl_exit": 0
+    },
+    "https://idrc-crdi.ca/en/news/idrc-cop31": {
+      "http": 200,
+      "effective_url": "https://idrc-crdi.ca/en/news/idrc-cop31",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 81869,
+      "sha256": "8c131c04db6c62324e9d55816416f7863c8fcf478fa5021d049bdaf12e0404d9",
+      "curl_exit": 0
+    },
+    "https://iki-small-grants.de/funding/": {
+      "http": 200,
+      "effective_url": "https://iki-small-grants.de/funding/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 73185,
+      "sha256": "fb9102c0b725e58e16746d38adad4ca2230a1ea4ab08ef06de3db35e43b3d2d0",
+      "curl_exit": 0
+    },
+    "https://ilcm.global/community-grants.html": {
+      "http": 200,
+      "effective_url": "https://ilcm.global/community-grants.html",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 46182,
+      "sha256": "d92f692bb74f27fe32756ab17496f198df6504168b4ab664a243b69ca119d46b",
+      "curl_exit": 0
+    },
+    "https://ilcm.global/files/ilcm_layout/RESOURCES/ILCM%20Grant_Google%20Form%20and%20Scoring%20Card_%20%28002%29-1%20%281%29.pdf": {
+      "http": 200,
+      "effective_url": "https://ilcm.global/files/ilcm_layout/RESOURCES/ILCM%20Grant_Google%20Form%20and%20Scoring%20Card_%20%28002%29-1%20%281%29.pdf",
+      "content_type": "application/pdf",
+      "bytes": 175359,
+      "sha256": "a42fcc44541d9d1c186b8755c666539bbb41ba77ef4694c24c5a390e44e7db2a",
+      "curl_exit": 0
+    },
+    "https://interledger.org/grant/innovation/financial-services/": {
+      "http": 200,
+      "effective_url": "https://interledger.org/grant/innovation/financial-services/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 448020,
+      "sha256": "eb07885a34cf58929bf51c4b9e428406e2ee4adabca24b1cf55bffcc94c4039e",
+      "curl_exit": 0
+    },
+    "https://iwgrantapplication.fillout.com/onlineapp": {
+      "http": 200,
+      "effective_url": "https://iwgrantapplication.fillout.com/onlineapp",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 266512,
+      "sha256": "482e19bd68e356ce93cc159a76643e0c33f7a71bbf3d5d02f8c1fca6a6e5d371",
+      "curl_exit": 0
+    },
+    "https://jif.grantplatform.com/": {
+      "http": 403,
+      "effective_url": "https://jif.grantplatform.com/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 776,
+      "sha256": "4dc6cd7195cc4c19cfc73ab3efcde758d4760a05c943fa4d31123967f589655a",
+      "curl_exit": 0
+    },
+    "https://kcp-conduit.org/apply/kcp/": {
+      "http": 200,
+      "effective_url": "https://kcp-conduit.org/apply/kcp/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 24507,
+      "sha256": "5974eabd8be3d1eeb7a4ffcbd8b0fb3dd439a8749306ce4f0936e385f1b924b3",
+      "curl_exit": 0
+    },
+    "https://mqa.org.za/job/call-for-applications-for-mqa-discretionary-grants-2026-2027-financial-year-special-projects-and-partnerships/": {
+      "http": 200,
+      "effective_url": "https://mqa.org.za/job/call-for-applications-for-mqa-discretionary-grants-2026-2027-financial-year-special-projects-and-partnerships/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 192301,
+      "sha256": "b8e347a5c2f02faaa7b686581c471fbaade74015697b0a87545bd086fea224b0",
+      "curl_exit": 0
+    },
+    "https://mqa.org.za/wp-content/uploads/2026/10/MQA_Special_Project_Partnership_Funding_Application_Fillable_Form.pdf": {
+      "http": 200,
+      "effective_url": "https://mqa.org.za/wp-content/uploads/2026/10/MQA_Special_Project_Partnership_Funding_Application_Fillable_Form.pdf",
+      "content_type": "application/pdf",
+      "bytes": 213513,
+      "sha256": "fc9321f486ab129934a821fc1ed1f09448fc82ea5c03d6787d8015c0e10e31f7",
+      "curl_exit": 0
+    },
+    "https://nationalpress.org/training/apply-2026-rare-disease-reporting-fellowship-and-grants/": {
+      "http": 200,
+      "effective_url": "https://nationalpress.org/training/apply-2026-rare-disease-reporting-fellowship-and-grants/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 87332,
+      "sha256": "139b030a89681e0ce165a95f93ce0598ea0661e98b6fcbcf3a1b24f54d3e7c1a",
+      "curl_exit": 0
+    },
+    "https://natureforward.org/crowder-messersmith-fund/": {
+      "http": 200,
+      "effective_url": "https://natureforward.org/crowder-messersmith-fund/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 180575,
+      "sha256": "05f326dcc70cabbf3f14cd03295daad2144c37a1b84f681453dd06ed228f0588",
+      "curl_exit": 0
+    },
+    "https://natureforward.org/wp-content/uploads/2026/08/2027-C-M-Proposal-Application-INSTRUCTIONS-and-FORM.pdf": {
+      "http": 200,
+      "effective_url": "https://natureforward.org/wp-content/uploads/2026/08/2027-C-M-Proposal-Application-INSTRUCTIONS-and-FORM.pdf",
+      "content_type": "application/pdf",
+      "bytes": 128385,
+      "sha256": "d7f9d1ecb27e271e7ea0eca866996e8aaee9ddda051d54dde2616cefd3fc1aa3",
+      "curl_exit": 0
+    },
+    "https://oap.iki-small-grants.de/": {
+      "http": 200,
+      "effective_url": "https://oap.iki-small-grants.de/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 13595,
+      "sha256": "08887f4e29d79f6ace8292b54041308763494b685e6d3237789c93ba1a86ad55",
+      "curl_exit": 0
+    },
+    "https://oilwatch.africa/en/news/small-grants-programme-2026": {
+      "http": 200,
+      "effective_url": "https://oilwatch.africa/en/news/small-grants-programme-2026",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 55772,
+      "sha256": "3cda0972854f20b4bb82f0b05ab7da6f34b7c796b75f6be6fbd5861ad1e4eb7e",
+      "curl_exit": 0
+    },
+    "https://opportunities-insight.britishcouncil.org/short-articles/opportunities/green-and-digital-employability-and-enterprise-programme": {
+      "http": 200,
+      "effective_url": "https://opportunities-insight.britishcouncil.org/short-articles/opportunities/green-and-digital-employability-and-enterprise-programme",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 30815,
+      "sha256": "b2aac5610aa63c7bfb80e9ebb004b901e73f1049875eecb8e7861cac51170658",
+      "curl_exit": 0
+    },
+    "https://procontract.due-north.com/Advert?advertId=68178893-7fd3-f111-8142-6045bdf14b1f&p=7344c2cd-e625-e711-80df-005056b64545": {
+      "http": 200,
+      "effective_url": "https://procontract.due-north.com/Advert?advertId=68178893-7fd3-f111-8142-6045bdf14b1f&p=7344c2cd-e625-e711-80df-005056b64545",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 136430,
+      "sha256": "eb7909960c6e742d691acc6ece9d4ecaae5826947390b0d8340d1a4d6518d8b8",
+      "curl_exit": 0
+    },
+    "https://project-spark.africa/joint-innovation-facility-circularity-call/": {
+      "http": 202,
+      "effective_url": "https://project-spark.africa/joint-innovation-facility-circularity-call/",
+      "content_type": "text/html",
+      "bytes": 212,
+      "sha256": "4dcce2f149bf789691dd28d97c51a1934becb12e9d0f5a34d2bcbb9b97aaaba6",
+      "curl_exit": 0
+    },
+    "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/rainforest-reporting-grant": {
+      "http": 403,
+      "effective_url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/rainforest-reporting-grant",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5653,
+      "sha256": "bedebd788fac5fb4d33ca5f91ea2d47749e0a00d09a787f70dab8c4a4be642ec",
+      "curl_exit": 0
+    },
+    "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/underreported-stories-africa": {
+      "http": 403,
+      "effective_url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/underreported-stories-africa",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5681,
+      "sha256": "6c73b3142f3d7a85db2177b6691decbd6bcd602b8888602da9e7432db1dc902b",
+      "curl_exit": 0
+    },
+    "https://pulitzercenter.tfaforms.net/5052132": {
+      "http": 200,
+      "effective_url": "https://pulitzercenter.tfaforms.net/5052132",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 11187,
+      "sha256": "11261e83a9fa0866681aa11464b834990049eda58d166296360d9cdc83479c67",
+      "curl_exit": 0
+    },
+    "https://rflgd.org/candidater-yeego-jigeen/": {
+      "http": 200,
+      "effective_url": "https://rflgd.org/candidater-yeego-jigeen/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 394341,
+      "sha256": "7d2a7208b797c8431b20fbd09a471d8c90bc60a0dd11de712f56dd96b70d2bca",
+      "curl_exit": 0
+    },
+    "https://rflgd.org/subventions-yeego-jigeen/": {
+      "http": 200,
+      "effective_url": "https://rflgd.org/subventions-yeego-jigeen/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 290448,
+      "sha256": "4198706a399e49fc4c34df58c78e7506d5c3598a832c91e660ad6d5a1b686157",
+      "curl_exit": 0
+    },
+    "https://rigms.ncst.gov.rw/": {
+      "http": 200,
+      "effective_url": "https://rigms.ncst.gov.rw/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 12462,
+      "sha256": "6a187d3f45358c5b17c79ed83484b925257541973cd59cace66fb89498e3723d",
+      "curl_exit": 0
+    },
+    "https://saveourseas.com/ocean-storytelling-photography-grant-2026/": {
+      "http": 200,
+      "effective_url": "https://saveourseas.com/ocean-storytelling-photography-grant-2026/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 89199,
+      "sha256": "312ccff52e2d620f1ffbc638ae328527fbe21e8e4366e461b89bb9587eac4d47",
+      "curl_exit": 0
+    },
+    "https://southafrica.diplo.de/sa-en/04-news/2738342-2738342?openAccordionId=item-2738356-0-panel": {
+      "http": 200,
+      "effective_url": "https://southafrica.diplo.de/sa-en/04-news/2738342-2738342?openAccordionId=item-2738356-0-panel",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 74022,
+      "sha256": "f0fe8066a555e267bfcd00e866ed8948205c83fb49677925cde30d119621e913",
+      "curl_exit": 0
+    },
+    "https://submit.interledger.org/submit/369477/2027-digital-financial-services-grant-expression-of-interest/eligibility": {
+      "http": 200,
+      "effective_url": "https://submit.interledger.org/submit/369477/2027-digital-financial-services-grant-expression-of-interest/eligibility",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 60594,
+      "sha256": "00532a2d614eca659c5a630ab94b95cc31affae57a683e53d585f65bbe021a64",
+      "curl_exit": 0
+    },
+    "https://survey.zohopublic.eu/zs/aBBjQ4": {
+      "http": 200,
+      "effective_url": "https://survey.zohopublic.eu/zs/aBBjQ4",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 236962,
+      "sha256": "35236451976b58bb41322cff7d924af3c76708be903d2edcedef7f0ad5eadc42",
+      "curl_exit": 0
+    },
+    "https://swarovskifoundation.formstack.com/forms/cfof_2026": {
+      "http": 200,
+      "effective_url": "https://swarovskifoundation.formstack.com/forms/cfof_2026",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 6469,
+      "sha256": "88bc87b0d542e53296bc28d52e11016690bf45b554700e22fadc1c16f340a8ef",
+      "curl_exit": 0
+    },
+    "https://thecommonwealth.org/commonwealth-blue-charter-incubator-round-2": {
+      "http": 200,
+      "effective_url": "https://thecommonwealth.org/commonwealth-blue-charter-incubator-round-2",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 47343,
+      "sha256": "2b58522a50c1d33d5c8a9df193953ca3bf0001223aa1cf21d7ef8a49867935b5",
+      "curl_exit": 0
+    },
+    "https://theihs.org/ai-and-the-workforce/": {
+      "http": 200,
+      "effective_url": "https://theihs.org/ai-and-the-workforce/",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 77273,
+      "sha256": "fb21c5c1d3852f2e46ab09f3cb9a00af0c9ef3fa5ed8cf9183b591dfb7f5313d",
+      "curl_exit": 0
+    },
+    "https://theihs.tfaforms.net/4830976?aYCbQb3M=&u6NW89K8=701PM000018ySSX": {
+      "http": 200,
+      "effective_url": "https://theihs.tfaforms.net/4830976?aYCbQb3M=&u6NW89K8=701PM000018ySSX",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 99733,
+      "sha256": "386d4d507d055884cb01faecf5648e17ac09c78a5ad8ddaf95466d064ad12cb6",
+      "curl_exit": 0
+    },
+    "https://thepollinationproject.org/apply/": {
+      "http": 200,
+      "effective_url": "https://thepollinationproject.org/apply/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 313192,
+      "sha256": "87be282bef954fd0330906d444692e6277876f62bedcb41fe574eb89b3472f38",
+      "curl_exit": 0
+    },
+    "https://thepollinationproject.smapply.us/prog/daily_grants_program": {
+      "http": 200,
+      "effective_url": "https://thepollinationproject.smapply.us/prog/daily_grants_program/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 23414,
+      "sha256": "c6819bf9808bdf07c5c4247cc8484f633dd9385f6916337dfe299aff77fff7f4",
+      "curl_exit": 0
+    },
+    "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html": {
+      "http": 200,
+      "effective_url": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "content_type": "text/html; charset=iso-8859-1",
+      "bytes": 81035,
+      "sha256": "a7ec79a90d288a6e4858374e985c5d3cd2af44a64162f959f179f70414d77946",
+      "curl_exit": 0
+    },
+    "https://unearthodox.org/2026/09/open-call-edges-of-possibility-exploration-co-lab-2027/": {
+      "http": 200,
+      "effective_url": "https://unearthodox.org/resources/open-call-edges-of-possibility-exploration-co-lab-2027",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 271090,
+      "sha256": "8d725153b3d9e63a269cdda5cb6158c6d2e5b9a28c87210f8834f1b5c401a875",
+      "curl_exit": 0
+    },
+    "https://webportalapp.com/sp/login/2027_msr_aiei_open_call_4_portal": {
+      "http": 200,
+      "effective_url": "https://webportalapp.com/sp/login/2027_msr_aiei_open_call_4_portal",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 23594,
+      "sha256": "50c8859792c86eff54b2bf2c5debbad597057fb7b018c770ab0754d5fa61a4eb",
+      "curl_exit": 0
+    },
+    "https://wphfund.org/rrw-short-term-grants/": {
+      "http": 200,
+      "effective_url": "https://wphfund.org/rrw-short-term-grants/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 66177,
+      "sha256": "c9d138ef75bcb3d156b0c836efce24ec7924dc719ce846f60ad02e9edd2028ad",
+      "curl_exit": 0
+    },
+    "https://wphfund.org/wp-content/uploads/2025/05/ENG-RRW-STG-ConceptNote_Application-Form-Updated-April-2025.docx": {
+      "http": 200,
+      "effective_url": "https://wphfund.org/wp-content/uploads/2025/05/ENG-RRW-STG-ConceptNote_Application-Form-Updated-April-2025.docx",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 101345,
+      "sha256": "212dc9a068c95bccf7496f87733246da8317f973c4b9848ca43a43607ed931df",
+      "curl_exit": 0
+    },
+    "https://www.adaptation-fund.org/adaptation-fund-board-approves-nearly-us100m-in-new-projects-underscores-urgency-of-paris-agreement-transition/": {
+      "http": 200,
+      "effective_url": "https://www.adaptation-fund.org/adaptation-fund-board-approves-nearly-us100m-in-new-projects-underscores-urgency-of-paris-agreement-transition/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 151923,
+      "sha256": "43ff07343b6822b556ac0f2997baeee8a3172fef59c3304f40063e0b920ea4e7",
+      "curl_exit": 0
+    },
+    "https://www.adaptation-fund.org/apply-funding/": {
+      "http": 200,
+      "effective_url": "https://www.adaptation-fund.org/apply-funding/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 153612,
+      "sha256": "513b634a3019de488c67c128a2132ac45084b801b1ab80b1deb71713ab8504ba",
+      "curl_exit": 0
+    },
+    "https://www.aecfafrica.org/approach/our-programmes/renewable-energy/react-2-0-regional-digital-innovation-fund-for-energy-climate-programme-difec/window-1-growing-digital-innovation-funding-window/": {
+      "http": 200,
+      "effective_url": "https://www.aecfafrica.org/approach/our-programmes/renewable-energy/react-2-0-regional-digital-innovation-fund-for-energy-climate-programme-difec/window-1-growing-digital-innovation-funding-window/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 122922,
+      "sha256": "182bc5be119b5d444d12a73659e53ba13806c07a557e4422983eae8b47953019",
+      "curl_exit": 0
+    },
+    "https://www.awesomefoundation.org/en/chapters/conservationandclimate": {
+      "http": 200,
+      "effective_url": "https://www.awesomefoundation.org/en/chapters/conservationandclimate",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 68369,
+      "sha256": "8c3f581024d882e3a5c5dda0703034d081001518492e4113f0a5ad1589c44ce8",
+      "curl_exit": 0
+    },
+    "https://www.awesomefoundation.org/en/submissions/new?chapter=conservationandclimate": {
+      "http": 200,
+      "effective_url": "https://www.awesomefoundation.org/en/submissions/new?chapter=conservationandclimate",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 59274,
+      "sha256": "9b7a7aae2a8c9ad9cbf596fbd7473ebfac52c08e17857e6dee770ce6b202a748",
+      "curl_exit": 0
+    },
+    "https://www.cambridge-africa.cam.ac.uk/initiatives/2026-call-for-applications/": {
+      "http": 200,
+      "effective_url": "https://www.cambridge-africa.cam.ac.uk/initiatives/2026-call-for-applications/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 32060,
+      "sha256": "7447e93bf98f749a8650ee6767ca92b2cef80e4fdf1c6a6c3cf6f90226b26a20",
+      "curl_exit": 0
+    },
+    "https://www.cambridge-africa.cam.ac.uk/register/?group=mcf-oct-2026": {
+      "http": 200,
+      "effective_url": "https://www.cambridge-africa.cam.ac.uk/register/?group=mcf-oct-2026",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 29428,
+      "sha256": "755ac25600a8023c75fbb0e4d30c34b6add08895e07432118325923d89be9c8e",
+      "curl_exit": 0
+    },
+    "https://www.climatecurve.org/kcp": {
+      "http": 200,
+      "effective_url": "https://www.climatecurve.org/kcp",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 873780,
+      "sha256": "cf7c0c34947a4911e36a4ec30a9646b77733581d529294122335cb90b51a1996",
+      "curl_exit": 0
+    },
+    "https://www.cybergrants.com/sanofi_foundation/CCH_concept": {
+      "http": 200,
+      "effective_url": "https://www.cybergrants.com/sanofi_foundation/CCH_concept/",
+      "content_type": "text/html",
+      "bytes": 532,
+      "sha256": "faf8f7a9a1b76c897285b7c30902593704482346cb844834b62f9cd0ce11fc68",
+      "curl_exit": 0
+    },
+    "https://www.ecmwf.int/en/about/grants/arcx-grants": {
+      "http": 200,
+      "effective_url": "https://www.ecmwf.int/en/about/grants/arcx-grants",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 49323,
+      "sha256": "68329290a5868090318fba2636e25c5b10f03b24f03bed0122ad20e3868a089c",
+      "curl_exit": 0
+    },
+    "https://www.enabel.be/grants/call-for-proposals-scaling-pathways/": {
+      "http": 200,
+      "effective_url": "https://www.enabel.be/grants/call-for-proposals-scaling-pathways/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 126861,
+      "sha256": "024863c9974aa9429f82503448910f03436bb9e954f6da8f20140f02c38801bd",
+      "curl_exit": 0
+    },
+    "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf": {
+      "http": 200,
+      "effective_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
+      "content_type": "application/pdf",
+      "bytes": 1314153,
+      "sha256": "c9a324b777f26947a03a7ac18e47a896e150b691d91d31a1008bb02e5003c302",
+      "curl_exit": 0
+    },
+    "https://www.frontlinedefenders.org/en/programme/protection-grants": {
+      "http": 200,
+      "effective_url": "https://www.frontlinedefenders.org/en/programme/protection-grants",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 36354,
+      "sha256": "2981d3591e3ec0c64ce53f71039f1185a0661aa7c9e48d365eac97d53d563b93",
+      "curl_exit": 0
+    },
+    "https://www.frontlinedefenders.org/secure/grant.php?l=EN": {
+      "http": 200,
+      "effective_url": "https://www.frontlinedefenders.org/secure/grant.php?l=EN",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 24712,
+      "sha256": "b34aa77ffc4b167260e69f774b33f6d35e3d8407ac34a6859963218eae140e2b",
+      "curl_exit": 0
+    },
+    "https://www.grantinterface.com/Home/Logon?urlkey=gma": {
+      "http": 200,
+      "effective_url": "https://www.grantinterface.com/Home/Logon?urlkey=gma",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 173901,
+      "sha256": "7783739079c03e42fbaa2bcb0893ecb77f518d9d479a87d25128a236272a381c",
+      "curl_exit": 0
+    },
+    "https://www.grantinterface.com/Home/Logon?urlkey=hfg": {
+      "http": 200,
+      "effective_url": "https://www.grantinterface.com/Home/Logon?urlkey=hfg",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 174461,
+      "sha256": "b80a999e8143936233a42f72b3633083757a1d19d07808b801730ca105daec91",
+      "curl_exit": 0
+    },
+    "https://www.hfg.org/african-fellows/": {
+      "http": 200,
+      "effective_url": "https://www.hfg.org/african-fellows/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 166671,
+      "sha256": "c5d325ffd5919a2168dd8a09ea50e6341a5b2ef5b2564c5c1a5da73f4b874ea0",
+      "curl_exit": 0
+    },
+    "https://www.international-climate-initiative.com/en/find-funding/medium-grants/medium-grants-2026/": {
+      "http": 200,
+      "effective_url": "https://www.international-climate-initiative.com/en/find-funding/medium-grants/medium-grants-2026/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 111283,
+      "sha256": "15166065e7f61b6f8f742a520d0a337891604c90cf895c1cdf4a61f763a7f57c",
+      "curl_exit": 0
+    },
+    "https://www.mfa.bg/bg/3866": {
+      "http": 200,
+      "effective_url": "https://www.mfa.bg/bg/3866",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 118338,
+      "sha256": "3f7d1a6cbafbb774971bd8e09fd748ba6ffd0f06e20d617176a81a256684a590",
+      "curl_exit": 0
+    },
+    "https://www.mfa.bg/en/embassies/ethiopia/news/49492": {
+      "http": 200,
+      "effective_url": "https://www.mfa.bg/en/embassies/ethiopia/news/49492",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 118338,
+      "sha256": "0e3a40c8380feef73ea9c7b5072631740a90fc58f4bca8b2d431ff68553338da",
+      "curl_exit": 0
+    },
+    "https://www.microsoft.com/en-us/research/group/aiei/aiei-open-call-4/": {
+      "http": 200,
+      "effective_url": "https://www.microsoft.com/en-us/research/group/aiei/aiei-open-call-4/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 216316,
+      "sha256": "f2fc891a19a3d6399b048450fa7b5816a50c54d4f880827208a1863f1f7d6b33",
+      "curl_exit": 0
+    },
+    "https://www.ncst.gov.rw/news-detail/ncst-launches-a-request-for-proposals-transition-to-scale-and-uptake-of-research-and-innovation": {
+      "http": 200,
+      "effective_url": "https://www.ncst.gov.rw/news-detail/ncst-launches-a-request-for-proposals-transition-to-scale-and-uptake-of-research-and-innovation",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 57442,
+      "sha256": "1133c1b3e8ed83b29eac9371a24d33efeda8f3fb335c4cc82e12dbf52966b740",
+      "curl_exit": 0
+    },
+    "https://www.peoplepowered.org/climate-democracy-accelerator": {
+      "http": 200,
+      "effective_url": "https://www.peoplepowered.org/climate-democracy-accelerator",
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 303288,
+      "sha256": "0ec7d498a85075240c240a1d9fd715304e728866abdbe181f52bc554fb0fae43",
+      "curl_exit": 0
+    },
+    "https://www.pkf.org/how-to-apply/": {
+      "http": 200,
+      "effective_url": "https://www.pkf.org/how-to-apply/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 197780,
+      "sha256": "f57234b13f7808a06607466faf3b8d19af30da2ca3a8d6e18d39eac05c4d1c37",
+      "curl_exit": 0
+    },
+    "https://www.prcmarine.org/article/wasop-call-for-proposals?lang=fr": {
+      "http": 200,
+      "effective_url": "https://www.prcmarine.org/article/wasop-call-for-proposals?lang=fr",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 62217,
+      "sha256": "c0e334a401dd164fc3680030731964330f25f15cc9cfc09d390f94fd50cfb9d8",
+      "curl_exit": 0
+    },
+    "https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/": {
+      "http": 200,
+      "effective_url": "https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 143560,
+      "sha256": "4706198a4734090d811c74d05edf8ccea14914728346711a0d0c0d51c05bda54",
+      "curl_exit": 0
+    },
+    "https://www.surveymonkey.com/r/7V6TNYL": {
+      "http": 200,
+      "effective_url": "https://www.surveymonkey.com/r/7V6TNYL",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 91534,
+      "sha256": "ceebc012cab5c8e244a302531f132e813f736312568f1baf037fe43e05bb916b",
+      "curl_exit": 0
+    },
+    "https://www.surveymonkey.com/r/BCIRoundII": {
+      "http": 200,
+      "effective_url": "https://www.surveymonkey.com/r/BCIRoundII",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 191550,
+      "sha256": "8bca9c97792c0c928dbb1a2749a6dde523ee0830322fed9e4fffcf2e424190ac",
+      "curl_exit": 0
+    },
+    "https://www.uaf-africa.org/protection-grant-application-form/": {
+      "http": 200,
+      "effective_url": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 97653,
+      "sha256": "39099dd7fab445d51e5077a84db3a6e5a583cf47912f5a5a9c1306a57a28722f",
+      "curl_exit": 0
+    },
+    "https://www.unesco.org/en/articles/call-applications-science-crisis-response-and-solutions-research-continuity-grants-africa": {
+      "http": 0,
+      "effective_url": "https://www.unesco.org/en/articles/call-applications-science-crisis-response-and-solutions-research-continuity-grants-africa",
+      "content_type": "",
+      "bytes": 0,
+      "sha256": null,
+      "curl_exit": 56
+    },
+    "https://www.womenstrong.org/news-resources/funding-for-francophone-west-africa-call-for-expressions-of-interest-now-open/": {
+      "http": 200,
+      "effective_url": "https://www.womenstrong.org/news-resources/funding-for-francophone-west-africa-call-for-expressions-of-interest-now-open/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 54571,
+      "sha256": "1be343edfe6a8ff4f8666ecd92581783477f53e4c4b766c6d19b480a2dd833dc",
+      "curl_exit": 0
+    },
+    "https://www.worldfemalerangerweek.org/grant-making/": {
+      "http": 200,
+      "effective_url": "https://www.worldfemalerangerweek.org/grant-making/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 198654,
+      "sha256": "1eb67ec8a8b1a6af40fb5a79a3149c3e5161b6f84de357668317c3c9d26726cd",
+      "curl_exit": 0
+    },
+    "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008": {
+      "http": 200,
+      "effective_url": "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 27877,
+      "sha256": "3bcf36dde8be8a0e193dc31f69b296e3765fa5213389a179923e06e351585f15",
+      "curl_exit": 0
+    },
+    "https://aycf.org/crfas": {
+      "http": 200,
+      "effective_url": "https://aycf.org/crfas",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 5844,
+      "sha256": "597fa4b28921576ba6f55841c661cc67928c93d358040217bac5451482e3ffad",
+      "curl_exit": 0
+    },
+    "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles": {
+      "http": 200,
+      "effective_url": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 39284,
+      "sha256": "1e282a6345d7bbb66750cbc4c07a591d023cf3c123d3fe7fe3f8641de6771fbe",
+      "curl_exit": 0
+    },
+    "https://www.wallonia.ma/sites/default/files/documents_lies/Reglement_appel_a_projet_culture_WB-Maroc.docx": {
+      "http": 200,
+      "effective_url": "https://www.wallonia.ma/sites/default/files/documents_lies/Reglement_appel_a_projet_culture_WB-Maroc.docx",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 36360,
+      "sha256": "95731110bff0e95cac51cd6ad395c24f2244577519c9270189ba3e54c0fdbbe9",
+      "curl_exit": 0
+    },
+    "https://www.wallonia.ma/sites/default/files/documents_lies/Formulaire_de_candidature_WB-Maroc.doc": {
+      "http": 200,
+      "effective_url": "https://www.wallonia.ma/sites/default/files/documents_lies/Formulaire_de_candidature_WB-Maroc.doc",
+      "content_type": "application/msword",
+      "bytes": 72192,
+      "sha256": "0efd54f08e919bf9afad0d8eabf13ee5de3cc41133b4a80482b026603ad3191e",
+      "curl_exit": 0
+    },
+    "https://mjcs.gov.ma/fr/appel-a-projets-culturels-maroc-wallonie-bruxelles-au-titre-de-lannee-2027/": {
+      "http": 200,
+      "effective_url": "https://mjcs.gov.ma/fr/appel-a-projets-culturels-maroc-wallonie-bruxelles-au-titre-de-lannee-2027/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 252099,
+      "sha256": "6c9e7d4f0ca580d4b38683c29023a702fca290c652df0669a5c47dbb6e918d02",
+      "curl_exit": 0
+    },
+    "https://www.worldwildlife.org/our-work/science/russell-e-train-education-for-nature/russell-e-train-fellowships/": {
+      "http": 403,
+      "effective_url": "https://www.worldwildlife.org/our-work/science/russell-e-train-education-for-nature/russell-e-train-fellowships/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5711,
+      "sha256": "aacd2d8b6947285794e449922d8eb983970cc91012b0fac5d49fe91b29bb5007",
+      "curl_exit": 0
+    },
+    "https://wwf.submittable.com/submit": {
+      "http": 200,
+      "effective_url": "https://wwf.submittable.com/submit",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 22985,
+      "sha256": "bcec444f048b144079836d6dd7fe6f9e108c5e5c44fefb9d8f57593c3b522ec4",
+      "curl_exit": 0
+    },
+    "https://www.cybergrants.com/pls/cybergrants/ao_login.login?x_gm_id=10194&x_proposal_type_id=88054": {
+      "http": 200,
+      "effective_url": "https://www.cybergrants.com/pls/cybergrants/ao_login.login?x_gm_id=10194&x_proposal_type_id=88054",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 68341,
+      "sha256": "ddf062e4bb8ef6fbc5d02541dd84706098f57badbf1d3b72dfa492b548b64df1",
+      "curl_exit": 0
+    }
+  },
+  "actions": [
+    {
+      "id": "a3069275-6479-5f8c-bc2e-4e355941ef60",
+      "audit": "9227567c-8919-531f-a7e2-b78c5f02525e",
+      "status": "open",
+      "kind": "publish",
+      "src": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "app": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "evidence": "https://www.wallonia.ma/sites/default/files/documents_lies/Reglement_appel_a_projet_culture_WB-Maroc.docx",
+      "title": "Morocco–Wallonie-Bruxelles Cultural Project Grants 2027",
+      "funder": "Morocco Department of Culture and Wallonie-Bruxelles International",
+      "amount": "Up to MAD 100,000 in Morocco and €20,000 in Wallonie-Bruxelles",
+      "deadline": "15 décembre 2026",
+      "at": null,
+      "tz": null,
+      "cycle": "2027 cultural projects",
+      "regex": "maroc.*wallonie.*cultur|morocco.*wallonie.*cultur|culture.*maroc.*wallonie",
+      "reason": "Both official partners invite applications to the current call. Downloaded the official rules and application form and confirmed both submission inboxes and the date-only deadline.",
+      "summary": "Funded cultural cooperation projects for up to 12 months. Download the application form and budget annex from WBI. The partners submit one signed joint dossier in French to both ProjetculturelWB@minculture.gov.ma and j.keuser@wbi.be.",
+      "eligibility": "A legally constituted Moroccan association active in arts, heritage or cultural and creative industries must partner with an eligible nonprofit cultural operator from the Fédération Wallonie-Bruxelles. Moroccan applicants need substantive sector experience, including relevant international work, and delivery capacity."
+    },
+    {
+      "id": "69e666e0-b1b8-3add-d893-c494d95c3324",
+      "audit": "f1920ad8-2e30-5328-b000-31ecc5bb7a70",
+      "status": "open",
+      "kind": "promote",
+      "src": "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008",
+      "app": "https://aycf1.grantplatform.com/",
+      "evidence": "https://aycf1.grantplatform.com/",
+      "title": "Africa Youth Climate Fund Grants for Youth-Led Climate Action 2026–2027",
+      "funder": "Africa Youth Climate Fund (hosted by GAYO)",
+      "amount": "$5,000, $10,000 or $20,000",
+      "deadline": "Friday 15 January 2027 at 23:59 (GMT+3)",
+      "at": "2027-01-15T20:59:00Z",
+      "tz": "Etc/GMT-3",
+      "cycle": "First Call for Proposals 2026–2027",
+      "regex": "africa youth climate fund",
+      "promote": "69e666e0-b1b8-3add-d893-c494d95c3324",
+      "reason": "Official call explicitly invites applications and links the Good Grants tenant. Browser rendered the branded open intake, exact offset and a Start application link.",
+      "summary": "Funding for youth-led green enterprise and innovation, climate movement-building or research and learning. Choose a grant tier, complete the concept note, and submit the full application for the selected category through the official portal.",
+      "eligibility": "Youth-led climate organisations and groups based in African countries. Registered organisations and groups registering may apply. Informal or unregistered groups need a registered fiscal sponsor, which they can bring or ask the fund to help find."
+    },
+    {
+      "id": "0d8b35ce-f1ad-5fd3-a695-6d8031f30ef1",
+      "audit": "86f7273d-6fb9-5394-b4ff-555840828ac9",
+      "kind": "restore",
+      "title": "Aidsfonds Bridging Fund for Community-Led HIV Responses",
+      "src": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "app": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "status": "rolling",
+      "deadline": "Submission deadline: grants will be assessed on a rolling basis. The fund will close February 2027.",
+      "previous": "unknown",
+      "reason": "Aidsfonds specifies rolling review. Official call continues to publish the application downloads and submission email."
+    },
+    {
+      "id": "eaad68de-3e0b-5051-8b8b-ea0a7653ee2c",
+      "audit": "98b7a638-3d53-5f2f-a5f0-56b556009861",
+      "kind": "restore",
+      "title": "German Embassy Dakar Micro-project Grants — Senegal",
+      "src": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "app": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "status": "open",
+      "deadline": "avant le 30 novembre 2026",
+      "previous": "unknown",
+      "reason": "Official embassy directs applicants to submit before 30 November, with forms and email/post/drop-off routes."
+    },
+    {
+      "id": "b4ef966f-c878-739f-2750-2a14c39a3b79",
+      "audit": "d2e9fe45-8e5d-5372-88f9-e6fb495884fd",
+      "kind": "restore",
+      "title": "Sanofi Foundation Climate Action & Youth Resilience Grants 2026",
+      "src": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
+      "app": "https://www.cybergrants.com/sanofi_foundation/CCH_concept",
+      "status": "open",
+      "deadline": "11 December 2026, 23:00 CET",
+      "previous": "unknown",
+      "reason": "Official PDF invites current concept notes and links its programme-specific CyberGrants login, which loads."
+    },
+    {
+      "id": "96399c65-fbb2-5d4d-b2f5-88e0b6ecbccc",
+      "audit": "e991d273-4314-5084-9162-501853ae04a4",
+      "kind": "restore",
+      "title": "AICS AgrEcoNUS+/LEAP Grant for Agroecological Value Chains in Ghana and Côte d’Ivoire",
+      "src": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "app": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "status": "open",
+      "deadline": "Entro e non oltre il 16.12.2026, h15:00 (Orario di Accra)",
+      "previous": "unknown",
+      "reason": "Official site continues to mark the active procedure In corso and publishes its application guidelines and email instructions."
+    },
+    {
+      "id": "7b9377d0-2aaa-58a7-a67f-b1d0f66309af",
+      "audit": "3e07a97a-71e7-5132-b0b3-fff81d265d87",
+      "kind": "restore",
+      "title": "Pulitzer Center — Underreported Stories in Africa Reporting Grants",
+      "src": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/underreported-stories-africa",
+      "app": "https://pulitzercenter.tfaforms.net/5052132",
+      "status": "rolling",
+      "deadline": "We accept grant proposals on a rolling basis.",
+      "previous": "unknown",
+      "reason": "Public search retrieved the official Pulitzer page explicitly inviting rolling proposals. Linked official grant form remains accessible despite direct source HTTP 403."
+    },
+    {
+      "id": "248f72e1-7f78-5db8-b282-8cc090286149",
+      "audit": "2ed9afd4-075c-5015-b167-75ee8ca0febf",
+      "kind": "restore",
+      "title": "WPHF Rapid Response Window — Short-Term Grants",
+      "src": "https://wphfund.org/rrw-short-term-grants/",
+      "app": "https://wphfund.org/wp-content/uploads/2025/05/ENG-RRW-STG-ConceptNote_Application-Form-Updated-April-2025.docx",
+      "status": "rolling",
+      "deadline": "There is no deadline for applications. The RRW is demand driven and accepts submissions on a rolling basis.",
+      "previous": "unknown",
+      "reason": "Official WPHF page states rolling submissions and the linked DOCX application form downloads."
+    },
+    {
+      "id": "82ecbff6-4163-58bc-9b94-5488fb9d0e27",
+      "audit": "0ef200d4-532c-5a2b-baec-1dcdb3ca30ed",
+      "kind": "restore",
+      "title": "Rwanda NCST Transition to Scale and Uptake of Research and Innovation 2026/27",
+      "src": "https://www.ncst.gov.rw/news-detail/ncst-launches-a-request-for-proposals-transition-to-scale-and-uptake-of-research-and-innovation",
+      "app": "https://rigms.ncst.gov.rw/",
+      "status": "open",
+      "deadline": "7 December 2026, 5:00 pm (Kigali time)",
+      "previous": "unknown",
+      "reason": "Official RFP directly invites current proposals and the RIGMS applicant gateway loads."
+    },
+    {
+      "id": "18082412-627e-5af7-b6e4-94867b180030",
+      "audit": "2dd8780d-31ac-5b92-9152-98a9aba3ae72",
+      "kind": "restore",
+      "title": "World Female Ranger Grants",
+      "src": "https://www.worldfemalerangerweek.org/grant-making/",
+      "app": "https://survey.zohopublic.eu/zs/aBBjQ4",
+      "status": "rolling",
+      "deadline": "Our grants programmes operate year-round.",
+      "previous": "unknown",
+      "reason": "Funder and its accessible linked Zoho form state that the programme operates year-round."
+    },
+    {
+      "id": "ffc92532-e1c9-5cdb-821d-36e3fde610bb",
+      "audit": "a5e514fe-de85-54cd-847a-860315695087",
+      "kind": "restore",
+      "title": "Urgent Action Fund-Africa Protection Grants",
+      "src": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "app": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "status": "rolling",
+      "deadline": "We provide grants throughout the year and have no funding cycle. You can submit your application as soon as an urgent situation requires it.",
+      "previous": "unknown",
+      "reason": "Previously verified year-round official protection intake and programme-specific application form remain available."
+    },
+    {
+      "id": "e850c8de-a2af-5221-8974-e9ab1ad36544",
+      "audit": "b8587b99-2eaf-506a-9a2a-3ee139231520",
+      "kind": "confirm closure",
+      "title": "Awesome Foundation Conservation and Climate Microgrant, November 2026",
+      "src": "https://www.awesomefoundation.org/en/chapters/conservationandclimate",
+      "app": "https://www.awesomefoundation.org/en/submissions/new?chapter=conservationandclimate",
+      "status": "closed",
+      "deadline": "November 27, 2026",
+      "previous": "unknown",
+      "reason": "The saved chapter-specific 27 November 2026 round has elapsed. The chapter page lists 29 January 2027 as a separate next cutoff. Preserved the historic deadline and link."
+    },
+    {
+      "id": "816a569f-39b7-586b-8f3c-ecde91171de8",
+      "audit": "9cbad391-6428-5abc-86e0-b8e76e3f56ab",
+      "kind": "restore",
+      "title": "IHS AI and the Workforce Faculty Research Grant 2027",
+      "src": "https://theihs.org/ai-and-the-workforce/",
+      "app": "https://theihs.tfaforms.net/4830976?aYCbQb3M=&u6NW89K8=701PM000018ySSX",
+      "status": "open",
+      "deadline": "December 15, 2026",
+      "previous": "unknown",
+      "reason": "Current IHS notice has active application instructions and the linked form loads. December cutoff remains distinct from announcement date."
+    },
+    {
+      "id": "d4e1f342-7fdd-5090-b67f-46a368b4ccac",
+      "audit": "c43667dd-7c77-5131-a122-57270c38434a",
+      "kind": "restore",
+      "title": "WomenStrong Francophone West Africa Grants 2026",
+      "src": "https://www.womenstrong.org/news-resources/funding-for-francophone-west-africa-call-for-expressions-of-interest-now-open/",
+      "app": "https://www.surveymonkey.com/r/7V6TNYL",
+      "status": "open",
+      "deadline": "December 1st, 2026",
+      "previous": "unknown",
+      "reason": "Funder says EOI now open and the official-linked survey shows the same 1 December cutoff."
+    },
+    {
+      "id": "d39aa2a9-90dd-58be-a206-c54ba8837c0a",
+      "audit": "c375a6dc-5809-5aef-9aff-afa426d5aa4a",
+      "kind": "restore",
+      "title": "IKI Small Grants 2027, Eighth Call",
+      "src": "https://iki-small-grants.de/funding/",
+      "app": "https://oap.iki-small-grants.de/",
+      "status": "open",
+      "deadline": "Eligibility check: 8 January 2027 (23:59 CET). Invited eligible organisations must submit project proposals by 16 March 2027.",
+      "previous": "closed",
+      "reason": "Official IKI portal explicitly says the eighth call opened on 15 November and provides registration for current eligibility submissions."
+    },
+    {
+      "id": "2a74be84-40da-5895-b229-e51d4833bfe4",
+      "audit": "49c530b2-e34b-50b9-9c3b-749ae6a2c57d",
+      "kind": "restore",
+      "title": "Conservation, Food & Health Foundation Concept Grants, Fall 2026",
+      "src": "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
+      "app": "https://www.grantinterface.com/Home/Logon?urlkey=gma",
+      "status": "open",
+      "deadline": "December 22",
+      "previous": "unknown",
+      "reason": "Official fall-cycle instructions say concept applications are open October 15–December 22 and link live registration."
+    },
+    {
+      "id": "9a082c1a-e3ee-5e1b-91e0-32c9b83ff772",
+      "audit": "7108db49-42a8-5791-80cc-32ac5dd61731",
+      "kind": "restore",
+      "title": "Crowder-Messersmith Conservation Fund 2027",
+      "src": "https://natureforward.org/crowder-messersmith-fund/",
+      "app": "https://natureforward.org/wp-content/uploads/2026/08/2027-C-M-Proposal-Application-INSTRUCTIONS-and-FORM.pdf",
+      "status": "open",
+      "deadline": "December 1, 2026",
+      "previous": "unknown",
+      "reason": "Official 2027 call explicitly invites applications and current dated application form downloads."
+    },
+    {
+      "id": "7d496b51-81e6-550c-84c2-4e545a76ae77",
+      "audit": "fd5b83f5-f1fb-5397-8419-73b3a56af8f8",
+      "kind": "restore",
+      "title": "ArcX Regional Centres of Excellence on Climate Change Resilience",
+      "src": "https://www.ecmwf.int/en/about/grants/arcx-grants",
+      "app": "https://procontract.due-north.com/Advert?advertId=68178893-7fd3-f111-8142-6045bdf14b1f&p=7344c2cd-e625-e711-80df-005056b64545",
+      "status": "open",
+      "deadline": "09 December 2026, 14:00 (CET)",
+      "previous": "unknown",
+      "reason": "ECMWF current call table and official Call Package give active intake and submission instructions."
+    },
+    {
+      "id": "b9575e01-5a7c-590d-854e-9ad4f3fa6c18",
+      "audit": "80f84fb5-6a68-5849-8b44-404e6eeff2e7",
+      "kind": "restore",
+      "title": "CIEIF Climate Intervention Environmental Impact Grants, Sixth Round",
+      "src": "https://cieif.org/guidelines-for-grant-applicants/",
+      "app": "https://cieif.org/guidelines-for-grant-applicants/",
+      "status": "open",
+      "deadline": "December 1, 2026",
+      "previous": "unknown",
+      "reason": "Current sixth-round guidelines give the published application route by email and invite specific proposals."
+    },
+    {
+      "id": "c41254c0-de07-5722-bc25-36e2bcfeeabc",
+      "audit": "423c9079-b349-534d-90e3-9de427066bf9",
+      "kind": "restore",
+      "title": "Cities Deliver: AI Solutions for Public Services",
+      "src": "https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/",
+      "app": "https://citiesdeliver.rockefellerfoundation.org/",
+      "status": "open",
+      "deadline": "11:59pm ET on November 29, 2026",
+      "previous": "unknown",
+      "reason": "Official funder and linked partner portal still show current intake and registration, with 11:59pm ET on November 29."
+    },
+    {
+      "id": "1a1f7ce0-afec-dc26-178e-07aa08ba01b7",
+      "audit": "1ddfeac2-6531-5abc-9d58-39e060f0edfb",
+      "kind": "restore",
+      "title": "Microsoft AI Economy Institute Cohort 4 research funding",
+      "src": "https://www.microsoft.com/en-us/research/group/aiei/aiei-open-call-4/",
+      "app": "https://webportalapp.com/sp/login/2027_msr_aiei_open_call_4_portal",
+      "status": "open",
+      "deadline": "December 31, 2026 (6:00 PM Pacific)",
+      "previous": "unknown",
+      "reason": "Official open call and corresponding Cohort 4 submission portal remain accessible."
+    },
+    {
+      "id": "8da19996-ac7d-5137-8465-61eed913fc0d",
+      "audit": "e46fecd8-dfb1-5f4d-b6fc-160739c31fbd",
+      "kind": "restore",
+      "title": "2027 Digital Financial Services Grant - Expression of Interest",
+      "src": "https://interledger.org/grant/innovation/financial-services/",
+      "app": "https://submit.interledger.org/submit/369477/2027-digital-financial-services-grant-expression-of-interest/eligibility",
+      "status": "open",
+      "deadline": "Application deadline: Friday, December 11, 2026 at 11:59 pm ET",
+      "previous": "unknown",
+      "reason": "Official Interledger phase-one invitation and exact Submittable EOI show the same submission window."
+    },
+    {
+      "id": "3cbab021-6a99-5b96-8843-ef23a2dd929d",
+      "audit": "ea17d37d-6e70-582f-91aa-63f1a511245f",
+      "kind": "restore",
+      "title": "Rufford Small Grants for Nature Conservation",
+      "src": "https://apply.ruffordsmallgrants.org/",
+      "app": "https://apply.ruffordsmallgrants.org/apply/",
+      "status": "rolling",
+      "deadline": "There are no deadlines; applications can be submitted at any time of year.",
+      "previous": "unknown",
+      "reason": "Official Rufford site explicitly confirms year-round submissions and linked application registration loads."
+    },
+    {
+      "id": "0e5d3f0b-043e-cfc1-2c6e-d51e790029f5",
+      "audit": "3b7560b5-ad0e-5f99-bbc2-b06b2bffe3df",
+      "kind": "restore",
+      "title": "HCLTech Global Grant for Climate Action 2026–2027",
+      "src": "https://globalgrant.hcltech.com/",
+      "app": "https://globalgrant.hcltech.com/profile-dashboard",
+      "status": "open",
+      "deadline": "January 24, 2027 at 11:59 PM ET (New York)",
+      "previous": "unknown",
+      "reason": "Official Edition IV page explicitly invites grant applications and shows an accessible account registration form."
+    }
+  ],
+  "production_readback": [
+    {
+      "id": "8da19996-ac7d-5137-8465-61eed913fc0d",
+      "title": "2027 Digital Financial Services Grant - Expression of Interest",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://submit.interledger.org/submit/369477/2027-digital-financial-services-grant-expression-of-interest/eligibility",
+      "source_url": "https://interledger.org/grant/innovation/financial-services/",
+      "url": "https://interledger.org/grant/innovation/financial-services/",
+      "deadline": "Application deadline: Friday, December 11, 2026 at 11:59 pm ET",
+      "deadline_at": "2026-12-12 04:59:00+00",
+      "deadline_timezone": "America/New_York",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "db07e149-e483-58d0-8b74-e93f7d42fa08",
+      "title": "Advancing SDG Outcomes Through the Utilization of Lacuna Fund's Open Datasets",
+      "type": "grant",
+      "status": "published",
+      "application_status": "closed",
+      "application_url": "https://ai4dafrica.submittable.com/submit",
+      "source_url": "https://acts-net.org/opportunities/advancing-sdg-outcomes-through-the-utilization-of-lacuna-funds-open-datasets/",
+      "url": "https://acts-net.org/opportunities/advancing-sdg-outcomes-through-the-utilization-of-lacuna-funds-open-datasets/",
+      "deadline": "November 13, 2026, 21:00 UTC (application portal)",
+      "deadline_at": "2026-11-13 21:00:00+00",
+      "deadline_timezone": "Etc/UTC",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": null
+    },
+    {
+      "id": "69e666e0-b1b8-3add-d893-c494d95c3324",
+      "title": "Africa Youth Climate Fund Grants for Youth-Led Climate Action 2026–2027",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://aycf1.grantplatform.com/",
+      "source_url": "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008",
+      "url": "https://www2.fundsforngos.org/environment-2/funding-for-youth-led-climate-action-in-africa/",
+      "deadline": "Friday 15 January 2027 at 23:59 (GMT+3)",
+      "deadline_at": "2027-01-15 20:59:00+00",
+      "deadline_timezone": "Etc/GMT-3",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "96399c65-fbb2-5d4d-b2f5-88e0b6ecbccc",
+      "title": "AICS AgrEcoNUS+/LEAP Grant for Agroecological Value Chains in Ghana and Côte d’Ivoire",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "source_url": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "url": "https://trasparenza.aics.gov.it/archivio97_concessione-contributi_0_279_952_1.html",
+      "deadline": "Entro e non oltre il 16.12.2026, h15:00 (Orario di Accra)",
+      "deadline_at": "2026-12-16 15:00:00+00",
+      "deadline_timezone": "Africa/Accra",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "0d8b35ce-f1ad-5fd3-a695-6d8031f30ef1",
+      "title": "Aidsfonds Bridging Fund for Community-Led HIV Responses",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "source_url": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "url": "https://aidsfonds.org/news-stories/call-for-proposals-bridging-fund/",
+      "deadline": "Submission deadline: grants will be assessed on a rolling basis. The fund will close February 2027.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    },
+    {
+      "id": "7d496b51-81e6-550c-84c2-4e545a76ae77",
+      "title": "ArcX Regional Centres of Excellence on Climate Change Resilience",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://procontract.due-north.com/Advert?advertId=68178893-7fd3-f111-8142-6045bdf14b1f&p=7344c2cd-e625-e711-80df-005056b64545",
+      "source_url": "https://www.ecmwf.int/en/about/grants/arcx-grants",
+      "url": "https://www.ecmwf.int/en/about/grants/arcx-grants",
+      "deadline": "09 December 2026, 14:00 (CET)",
+      "deadline_at": "2026-12-09 13:00:00+00",
+      "deadline_timezone": "Europe/Brussels",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "e850c8de-a2af-5221-8974-e9ab1ad36544",
+      "title": "Awesome Foundation Conservation and Climate Microgrant, November 2026",
+      "type": "grant",
+      "status": "published",
+      "application_status": "closed",
+      "application_url": "https://www.awesomefoundation.org/en/submissions/new?chapter=conservationandclimate",
+      "source_url": "https://www.awesomefoundation.org/en/chapters/conservationandclimate",
+      "url": "https://www.awesomefoundation.org/en/chapters/conservationandclimate",
+      "deadline": "November 27, 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "closed"
+    },
+    {
+      "id": "b9575e01-5a7c-590d-854e-9ad4f3fa6c18",
+      "title": "CIEIF Climate Intervention Environmental Impact Grants, Sixth Round",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://cieif.org/guidelines-for-grant-applicants/",
+      "source_url": "https://cieif.org/guidelines-for-grant-applicants/",
+      "url": "https://cieif.org/guidelines-for-grant-applicants/",
+      "deadline": "December 1, 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "c41254c0-de07-5722-bc25-36e2bcfeeabc",
+      "title": "Cities Deliver: AI Solutions for Public Services",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://citiesdeliver.rockefellerfoundation.org/",
+      "source_url": "https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/",
+      "url": "https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/",
+      "deadline": "11:59pm ET on November 29, 2026",
+      "deadline_at": "2026-11-30 04:59:00+00",
+      "deadline_timezone": "America/New_York",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "2a74be84-40da-5895-b229-e51d4833bfe4",
+      "title": "Conservation, Food & Health Foundation Concept Grants, Fall 2026",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://www.grantinterface.com/Home/Logon?urlkey=gma",
+      "source_url": "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
+      "url": "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
+      "deadline": "December 22",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "9a082c1a-e3ee-5e1b-91e0-32c9b83ff772",
+      "title": "Crowder-Messersmith Conservation Fund 2027",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://natureforward.org/wp-content/uploads/2026/08/2027-C-M-Proposal-Application-INSTRUCTIONS-and-FORM.pdf",
+      "source_url": "https://natureforward.org/crowder-messersmith-fund/",
+      "url": "https://natureforward.org/crowder-messersmith-fund/",
+      "deadline": "December 1, 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "eaad68de-3e0b-5051-8b8b-ea0a7653ee2c",
+      "title": "German Embassy Dakar Micro-project Grants — Senegal",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "source_url": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "url": "https://dakar.diplo.de/sn-fr/deutschland-und-senegal/weitere-themen/wz-fr-klp-1990908",
+      "deadline": "avant le 30 novembre 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "0e5d3f0b-043e-cfc1-2c6e-d51e790029f5",
+      "title": "HCLTech Global Grant for Climate Action 2026–2027",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://globalgrant.hcltech.com/profile-dashboard",
+      "source_url": "https://globalgrant.hcltech.com/",
+      "url": "https://globalgrant.hcltech.com/",
+      "deadline": "January 24, 2027 at 11:59 PM ET (New York)",
+      "deadline_at": "2027-01-25 04:59:00+00",
+      "deadline_timezone": "America/New_York",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "816a569f-39b7-586b-8f3c-ecde91171de8",
+      "title": "IHS AI and the Workforce Faculty Research Grant 2027",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://theihs.tfaforms.net/4830976?aYCbQb3M=&u6NW89K8=701PM000018ySSX",
+      "source_url": "https://theihs.org/ai-and-the-workforce/",
+      "url": "https://theihs.org/ai-and-the-workforce/",
+      "deadline": "December 15, 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "d39aa2a9-90dd-58be-a206-c54ba8837c0a",
+      "title": "IKI Small Grants 2027, Eighth Call",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://oap.iki-small-grants.de/",
+      "source_url": "https://iki-small-grants.de/funding/",
+      "url": "https://iki-small-grants.de/funding/",
+      "deadline": "Eligibility check: 8 January 2027 (23:59 CET). Invited eligible organisations must submit project proposals by 16 March 2027.",
+      "deadline_at": "2027-01-08 22:59:00+00",
+      "deadline_timezone": "Europe/Berlin",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "1a1f7ce0-afec-dc26-178e-07aa08ba01b7",
+      "title": "Microsoft AI Economy Institute Cohort 4 research funding",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://webportalapp.com/sp/login/2027_msr_aiei_open_call_4_portal",
+      "source_url": "https://www.microsoft.com/en-us/research/group/aiei/aiei-open-call-4/",
+      "url": "https://www.opportunitiesforafricans.com/the-microsoft-ai-economy-institute-cohort-4/",
+      "deadline": "December 31, 2026 (6:00 PM Pacific)",
+      "deadline_at": "2027-01-01 02:00:00+00",
+      "deadline_timezone": "America/Los_Angeles",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "a3069275-6479-5f8c-bc2e-4e355941ef60",
+      "title": "Morocco–Wallonie-Bruxelles Cultural Project Grants 2027",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "source_url": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "url": "https://www.wallonia.ma/fr/evenements/appel-projets-culturels-marocwallonie-bruxelles",
+      "deadline": "15 décembre 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "af59ebaa-40ae-5758-9bf2-209db30825a6",
+      "title": "People Powered Climate Democracy Accelerator Implementation Grant",
+      "type": "grant",
+      "status": "published",
+      "application_status": "closed",
+      "application_url": "https://forms.gle/J7516hMhnE2akkrNA",
+      "source_url": "https://www.peoplepowered.org/climate-democracy-accelerator",
+      "url": "https://www.peoplepowered.org/climate-democracy-accelerator",
+      "deadline": "December 4, 2026, 11:59 pm UTC",
+      "deadline_at": "2026-12-04 23:59:00+00",
+      "deadline_timezone": "UTC",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": null
+    },
+    {
+      "id": "7b9377d0-2aaa-58a7-a67f-b1d0f66309af",
+      "title": "Pulitzer Center — Underreported Stories in Africa Reporting Grants",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://pulitzercenter.tfaforms.net/5052132",
+      "source_url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/underreported-stories-africa",
+      "url": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/underreported-stories-africa",
+      "deadline": "We accept grant proposals on a rolling basis.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    },
+    {
+      "id": "3cbab021-6a99-5b96-8843-ef23a2dd929d",
+      "title": "Rufford Small Grants for Nature Conservation",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://apply.ruffordsmallgrants.org/apply/",
+      "source_url": "https://apply.ruffordsmallgrants.org/",
+      "url": "https://apply.ruffordsmallgrants.org/",
+      "deadline": "There are no deadlines; applications can be submitted at any time of year.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    },
+    {
+      "id": "82ecbff6-4163-58bc-9b94-5488fb9d0e27",
+      "title": "Rwanda NCST Transition to Scale and Uptake of Research and Innovation 2026/27",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://rigms.ncst.gov.rw/",
+      "source_url": "https://www.ncst.gov.rw/news-detail/ncst-launches-a-request-for-proposals-transition-to-scale-and-uptake-of-research-and-innovation",
+      "url": "https://www.ncst.gov.rw/news-detail/ncst-launches-a-request-for-proposals-transition-to-scale-and-uptake-of-research-and-innovation",
+      "deadline": "7 December 2026, 5:00 pm (Kigali time)",
+      "deadline_at": "2026-12-07 15:00:00+00",
+      "deadline_timezone": "Africa/Kigali",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "b4ef966f-c878-739f-2750-2a14c39a3b79",
+      "title": "Sanofi Foundation Climate Action & Youth Resilience Grants 2026",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://www.cybergrants.com/sanofi_foundation/CCH_concept",
+      "source_url": "https://www.foundation-sanofi.com/assets/dot-fs/pages/docs/2026-call-for-proposals-en.pdf",
+      "url": "https://www2.fundsforngos.org/fellowships/apply-for-climate-action-and-youth-resilience-grants-programme/",
+      "deadline": "11 December 2026, 23:00 CET",
+      "deadline_at": "2026-12-11 22:00:00+00",
+      "deadline_timezone": "Europe/Paris",
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "ffc92532-e1c9-5cdb-821d-36e3fde610bb",
+      "title": "Urgent Action Fund-Africa Protection Grants",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "source_url": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "url": "https://www.uaf-africa.org/protection-grant-application-form/",
+      "deadline": "We provide grants throughout the year and have no funding cycle. You can submit your application as soon as an urgent situation requires it.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    },
+    {
+      "id": "d4e1f342-7fdd-5090-b67f-46a368b4ccac",
+      "title": "WomenStrong Francophone West Africa Grants 2026",
+      "type": "grant",
+      "status": "published",
+      "application_status": "open",
+      "application_url": "https://www.surveymonkey.com/r/7V6TNYL",
+      "source_url": "https://www.womenstrong.org/news-resources/funding-for-francophone-west-africa-call-for-expressions-of-interest-now-open/",
+      "url": "https://www.womenstrong.org/news-resources/funding-for-francophone-west-africa-call-for-expressions-of-interest-now-open/",
+      "deadline": "December 1st, 2026",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "confirmed",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "open"
+    },
+    {
+      "id": "18082412-627e-5af7-b6e4-94867b180030",
+      "title": "World Female Ranger Grants",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://survey.zohopublic.eu/zs/aBBjQ4",
+      "source_url": "https://www.worldfemalerangerweek.org/grant-making/",
+      "url": "https://www.worldfemalerangerweek.org/grant-making/",
+      "deadline": "Our grants programmes operate year-round.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    },
+    {
+      "id": "248f72e1-7f78-5db8-b282-8cc090286149",
+      "title": "WPHF Rapid Response Window — Short-Term Grants",
+      "type": "grant",
+      "status": "published",
+      "application_status": "rolling",
+      "application_url": "https://wphfund.org/wp-content/uploads/2025/05/ENG-RRW-STG-ConceptNote_Application-Form-Updated-April-2025.docx",
+      "source_url": "https://wphfund.org/rrw-short-term-grants/",
+      "url": "https://wphfund.org/rrw-short-term-grants/",
+      "deadline": "There is no deadline for applications. The RRW is demand driven and accepts submissions on a rolling basis.",
+      "deadline_at": null,
+      "deadline_timezone": null,
+      "deadline_status": "rolling",
+      "verification_status": "verified",
+      "registered": true,
+      "audit_status": "rolling"
+    }
+  ],
+  "material_observations": [
+    "Cities Deliver was downgraded by hourly checking. Official portal confirmed registration and the original 11:59pm ET on 29 November deadline. Restored open as of the heartbeat.",
+    "IKI Small Grants was marked closed again by the hourly checker. Restored open after finding explicit intake and account creation on the official portal.",
+    "Awesome Foundation Conservation and Climate chapter November 27 date had elapsed. Closed only that round, keeping its historical source and date.",
+    "People Powered remains closed. Today the form rendered questions, but displays the submission deadline November 27, 2026 at 23:59 UTC; the programme page still advertises December 4. Kept the verified editorial URL and deadline and withheld an actionable claim.",
+    "Lacuna remains closed. Verified application URL and original deadline preserved.",
+    "Pulitzer source blocked direct HTTP, but official public search provided explicit rolling evidence and the linked applicant form loaded.",
+    "AYCF portal rendered published Friday 15 January 2027 at 23:59 (GMT+3), registration and Start application without entering data. Official source confirms funding levels and fiscal sponsorship.",
+    "Bulgaria source served a bot challenge; IDEA WILD returned HTTP 202. Pollock-Krasner linked route only gave a loading shell. All retained unknown. No further open claims for unavailable or ambiguous sources."
+  ]
+}

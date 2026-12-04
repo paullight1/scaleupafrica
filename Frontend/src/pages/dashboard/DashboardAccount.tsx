@@ -1,103 +1,89 @@
-import { useEffect } from "react";
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
-import { CreditCard, Database, Bell, ShieldCheck } from "lucide-react";
+import { useEffect, type ReactNode } from "react";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { ArrowLeft, Bell, Bookmark, ChevronRight, CreditCard, Database, ShieldCheck, Store } from "lucide-react";
 import { PageHeader } from "@shared/components/common/PageHeader";
-import { cn } from "@shared/lib/utils";
 import BillingPanel from "@/components/billing/BillingPanel";
 import { SecurityCard } from "@/components/dashboard/SecurityCard";
 import { MfaCard } from "@/components/dashboard/MfaCard";
 import { NotificationPrefsCard } from "@/components/dashboard/NotificationPrefsCard";
 import { FundingNotificationPreferences } from "@/components/funding/FundingNotificationPreferences";
 import { DataRightsCard } from "@/components/dashboard/DataRightsCard";
+import { SavedOpportunities } from "@/components/dashboard/SavedOpportunities";
 import { SignOutCard } from "@/components/dashboard/SignOutCard";
 import {
-  DASHBOARD_DATA,
-  DASHBOARD_MEMBERSHIP,
-  DASHBOARD_NOTIFICATIONS,
-  DASHBOARD_SECURITY,
+  DASHBOARD_ACCOUNT, DASHBOARD_DATA, DASHBOARD_MEMBERSHIP,
+  DASHBOARD_NOTIFICATIONS, DASHBOARD_PROFILE, DASHBOARD_SECURITY,
 } from "@/lib/dashboard/routes";
 
-const ACCOUNT_SECTIONS = [
-  { to: DASHBOARD_MEMBERSHIP, label: "Membership", icon: CreditCard },
-  { to: DASHBOARD_SECURITY, label: "Security", icon: ShieldCheck },
-  { to: DASHBOARD_NOTIFICATIONS, label: "Notifications", icon: Bell },
-  { to: DASHBOARD_DATA, label: "Data & account", icon: Database },
-] as const;
+const menuGroups = [
+  { title: "Your account", items: [
+    { label: "My profile", detail: "Your business in the directory", to: DASHBOARD_PROFILE, icon: Store, tone: "bg-[#fff0e3] text-[#814322]" },
+    { label: "Bookmarks", detail: "Funding listings you saved", to: "/dashboard/account/bookmarks", icon: Bookmark, tone: "bg-[#e8effb] text-[#304e75]" },
+    { label: "Membership", detail: "Plans, guest passes and payment history", to: DASHBOARD_MEMBERSHIP, icon: CreditCard, tone: "bg-[#e5f2e8] text-[#265039]" },
+  ] },
+  { title: "Settings", items: [
+    { label: "Security", detail: "Password and two-factor authentication", to: DASHBOARD_SECURITY, icon: ShieldCheck, tone: "bg-[#e8effb] text-[#304e75]" },
+    { label: "Notifications", detail: "Email preferences and funding alerts", to: DASHBOARD_NOTIFICATIONS, icon: Bell, tone: "bg-[#fff0e3] text-[#814322]" },
+    { label: "Data & account", detail: "Export data, close your account or sign out", to: DASHBOARD_DATA, icon: Database, tone: "bg-[#eceafa] text-[#4e4277]" },
+  ] },
+];
 
-function PanelHeading({ title, description }: { title: string; description: string }) {
+function AccountMenu() {
+  useEffect(() => { document.title = "Account menu — Cresciva"; }, []);
   return (
-    <div className="mb-5">
-      <h2 className="font-display text-xl font-semibold text-ink-strong">{title}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+    <div className="max-w-3xl space-y-5">
+      <PageHeader title="Account menu" />
+      <nav aria-label="Account sections" className="space-y-6">
+        {menuGroups.map(({ title, items }) => (
+          <section key={title}>
+            <h2 className="mb-2 font-display text-base font-semibold text-ink-strong">{title}</h2>
+            <ul className="space-y-1 rounded-2xl bg-card p-1.5">
+              {items.map(({ label, detail, to, icon: Icon, tone }) => (
+                <li key={to}>
+                  <Link to={to} className="flex min-h-16 items-center gap-3 rounded-xl px-3 py-3 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone}`}><Icon aria-hidden="true" size={19} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-ink-strong">{label}</span>
+                      <span className="block text-sm leading-snug text-muted-foreground">{detail}</span>
+                    </span>
+                    <ChevronRight aria-hidden="true" size={17} className="shrink-0 text-muted-foreground" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
     </div>
   );
 }
 
-/** Account settings split into focused routes so membership opens immediately. */
-export function DashboardAccount() {
-  useEffect(() => {
-    document.title = "Account — Cresciva";
-  }, []);
-
+function AccountSection({ title, children }: { title: string; children: ReactNode }) {
+  useEffect(() => { document.title = `${title} — Cresciva`; }, [title]);
   return (
-    <div className="space-y-7">
-      <PageHeader title="Account" subtitle="Your membership, security, preferences and data rights." />
-
-      <nav
-        aria-label="Mobile account sections"
-        className="sticky top-16 z-30 -mx-4 overflow-x-auto overscroll-x-contain border-y border-border bg-background/95 px-4 py-2 backdrop-blur sm:-mx-5 sm:px-5 md:hidden"
-      >
-        <div className="flex min-w-max gap-2">
-          {ACCOUNT_SECTIONS.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) => cn(
-                "flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                isActive
-                  ? "border-primary bg-primary/10 text-navy"
-                  : "border-border bg-card text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
-              )}
-            >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {label}
-            </NavLink>
-          ))}
-        </div>
-      </nav>
-
-      <div className="md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-6 lg:gap-8">
-        <nav aria-label="Account sections" className="hidden md:block">
-          <div className="sticky top-24 space-y-1 rounded-xl border border-border bg-card p-2 shadow-soft">
-            {ACCOUNT_SECTIONS.map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className={({ isActive }) => cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                  isActive ? "bg-primary/10 text-navy" : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground",
-                )}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {label}
-              </NavLink>
-            ))}
-          </div>
-        </nav>
-
-        <div className="min-w-0">
-          <Routes>
-            <Route index element={<Navigate to="membership" replace />} />
-            <Route path="membership" element={<BillingPanel showHeader={false} />} />
-            <Route path="security" element={<><PanelHeading title="Security" description="Your password and two-factor authentication." /><div className="grid gap-6 xl:grid-cols-2"><SecurityCard /><MfaCard /></div></>} />
-            <Route path="notifications" element={<><PanelHeading title="Notifications" description="Choose what Cresciva may email you about." /><div className="grid gap-6 xl:grid-cols-2"><NotificationPrefsCard /><FundingNotificationPreferences /></div></>} />
-            <Route path="data" element={<><PanelHeading title="Data & account" description="Access your data or permanently close your Cresciva account." /><div className="space-y-6"><DataRightsCard /><div className="border-t border-border pt-6"><SignOutCard /></div></div></>} />
-            <Route path="*" element={<Navigate to="membership" replace />} />
-          </Routes>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <header>
+        <Link to={DASHBOARD_ACCOUNT} className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium text-muted-foreground hover:text-foreground">
+          <ArrowLeft aria-hidden="true" size={16} /> Account menu
+        </Link>
+        <PageHeader title={title} />
+      </header>
+      {children}
     </div>
+  );
+}
+
+export function DashboardAccount() {
+  return (
+    <Routes>
+      <Route index element={<AccountMenu />} />
+      <Route path="bookmarks" element={<AccountSection title="Bookmarks"><SavedOpportunities /></AccountSection>} />
+      <Route path="membership" element={<AccountSection title="Membership"><BillingPanel showHeader={false} /></AccountSection>} />
+      <Route path="security" element={<AccountSection title="Security"><div className="grid gap-4 xl:grid-cols-2"><SecurityCard /><MfaCard /></div></AccountSection>} />
+      <Route path="notifications" element={<AccountSection title="Notifications"><div className="grid gap-4 xl:grid-cols-2"><NotificationPrefsCard /><FundingNotificationPreferences /></div></AccountSection>} />
+      <Route path="data" element={<AccountSection title="Data & account"><div className="space-y-4"><DataRightsCard /><SignOutCard /></div></AccountSection>} />
+      <Route path="*" element={<Navigate to={DASHBOARD_ACCOUNT} replace />} />
+    </Routes>
   );
 }
 

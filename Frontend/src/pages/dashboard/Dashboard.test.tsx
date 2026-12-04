@@ -28,7 +28,7 @@ describe("Dashboard shell", () => {
     expect(queries.useFundingFeed).not.toHaveBeenCalled();
   });
 
-  it("provides one member navigation with four destinations and marks the active page", async () => {
+  it("provides one member navigation with three destinations and marks the active page", async () => {
     render(
       <MemoryRouter initialEntries={["/dashboard"]}>
         <Routes>
@@ -39,7 +39,7 @@ describe("Dashboard shell", () => {
 
     expect(await screen.findByText("Home page")).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Dashboard sections" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(4);
+    expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   });
 });

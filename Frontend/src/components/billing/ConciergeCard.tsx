@@ -13,7 +13,7 @@ export function ConciergeCard() {
   return (
     <section
       aria-labelledby="concierge-heading"
-      className="rounded-xl border border-border bg-surface-subtle p-6 shadow-soft"
+      className="rounded-2xl bg-card p-5 sm:p-6"
     >
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy text-white">

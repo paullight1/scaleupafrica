@@ -126,7 +126,7 @@ export function useFundingFeed(enabled: boolean): UseQueryResult<FundingOpportun
           deadline_timezone: r.deadlineTimezone,
         })) as unknown as FundingOpportunity[];
       }
-      const { data, error } = await supabase.from("funding_opportunities").select("*").eq("status", "published").order("featured", { ascending: false }).order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await supabase.from("funding_opportunities").select("*").eq("status", "published").order("featured", { ascending: false }).order("created_at", { ascending: false });
       if (error) throw error;
       return (data ?? []) as FundingOpportunity[];
     },

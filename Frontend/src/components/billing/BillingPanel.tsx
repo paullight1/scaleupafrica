@@ -23,7 +23,7 @@ export function BillingPanel({ showHeader = true, className }: BillingPanelProps
       {showHeader && (
         <PageHeader
           title="Membership & billing"
-          subtitle="Manage your recurring membership, billing settings, and payment history."
+          subtitle="Manage your membership and view your payment history."
           className="mb-8"
         />
       )}

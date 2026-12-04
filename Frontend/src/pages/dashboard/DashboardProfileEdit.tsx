@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { supabase } from "@shared/integrations/supabase/client";
 import { useAuth } from "@shared/hooks/useAuth";
 import { Button } from "@shared/components/ui/button";
@@ -57,13 +57,14 @@ export function DashboardProfileEdit() {
   const isEditing = !!existing;
   const replacedPaths = useRef<Set<string>>(new Set());
   const [discardOpen, setDiscardOpen] = useState(false);
+  const [checkingStep, setCheckingStep] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [discoveryOpen, setDiscoveryOpen] = useState(false);
   const [savedValues, setSavedValues] = useState<ProfileFormValues | null>(null);
   const hydrated = useRef(false);
 
   const form = useForm<ProfileFormValues>({ resolver: zodResolver(profileSchema), defaultValues: profileFormDefaults });
-  const { handleSubmit, reset, setFocus, setValue, getValues, trigger, formState: { errors, isDirty } } = form;
+  const { handleSubmit, reset, setFocus, setValue, getValues, trigger, formState: { errors, isDirty, isSubmitting } } = form;
   useUnsavedChanges(isDirty && !save.isPending);
 
   useEffect(() => {
@@ -132,7 +133,10 @@ export function DashboardProfileEdit() {
     const payload = { ...normalizeProfileInput(values), user_id: user.id };
     try {
       await save.mutateAsync(payload);
-      await qc.invalidateQueries({ queryKey: qk.myProfile(user.id) });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: qk.myProfile(user.id) }),
+        qc.invalidateQueries({ queryKey: ["funding", "profile", user.id] }),
+      ]);
       const paths = [...replacedPaths.current].filter(Boolean);
       if (paths.length) {
         await supabase.storage.from("profile-media").remove(paths).catch(() => {});
@@ -158,7 +162,7 @@ export function DashboardProfileEdit() {
   const leave = () => navigate(DASHBOARD_PROFILE);
   const requestCancel = () => { if (isDirty) setDiscardOpen(true); else leave(); };
 
-  if (authLoading || !user) return null;
+  if (authLoading || !user) return <div role="status">Loading profile editor…</div>;
   if (ownQuery.isLoading) return <div className="space-y-4"><CardSkeleton lines={4} /><CardSkeleton lines={4} /></div>;
   if (ownQuery.isError) return <ErrorState title="Couldn't load your profile" message="We couldn't check whether you already have a profile. Try again." onRetry={() => ownQuery.refetch()} />;
 
@@ -169,9 +173,14 @@ export function DashboardProfileEdit() {
   const visibleSections: ProfileSection[] = wizard ? [step] : requested ? [requested] : [...PROFILE_SECTIONS];
 
   async function nextStep() {
-    const ok = await trigger(SECTION_FIELDS[step]);
-    if (!ok) { onInvalid(); return; }
-    setStepIndex((i) => Math.min(i + 1, WIZARD_STEPS.length - 1));
+    if (checkingStep) return;
+    setCheckingStep(true);
+    try {
+      const valid = await trigger(SECTION_FIELDS[step], { shouldFocus: true });
+      if (valid) setStepIndex((i) => Math.min(i + 1, WIZARD_STEPS.length - 1));
+    } finally {
+      setCheckingStep(false);
+    }
   }
 
   return (
@@ -179,15 +188,15 @@ export function DashboardProfileEdit() {
       <SEO title={isEditing ? "Edit your profile" : "Create your profile"} noindex />
       <div>
         <Link to={DASHBOARD_PROFILE} className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{isEditing ? "Back to my profile" : "Not now"}</Link>
-        <h1 className="mt-3 font-display text-2xl font-semibold text-ink-strong md:text-3xl">{wizard ? "Create your profile" : SECTION_META[visibleSections[0]].title}</h1>
+        <h1 className="mt-3 font-display text-2xl font-semibold text-ink-strong md:text-3xl">{wizard ? "Create your profile" : requested ? SECTION_META[requested].title : "Edit business profile"}</h1>
         {wizard ? <div className="mt-3 flex items-center gap-3"><div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary" role="progressbar" aria-valuenow={stepIndex + 1} aria-valuemin={1} aria-valuemax={WIZARD_STEPS.length} aria-label={`Step ${stepIndex + 1} of ${WIZARD_STEPS.length}`}><div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${((stepIndex + 1) / WIZARD_STEPS.length) * 100}%` }} /></div><span className="shrink-0 text-sm text-muted-foreground tabular-nums">Step {stepIndex + 1} of {WIZARD_STEPS.length}</span></div> : <p className="mt-1 text-muted-foreground">{requested ? SECTION_META[requested].blurb : "Everything on your public profile, in one place."}</p>}
       </div>
 
       <FormProvider {...form}>
         <ProfileImageSetterProvider onSet={setImage}>
-          <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="space-y-8">
-            {visibleSections.map((section) => <section key={section} className="rounded-xl border border-border bg-card p-6 shadow-soft">{(!wizard && !requested) && <h2 className="mb-1 font-display text-lg font-semibold text-ink-strong">{SECTION_META[section].title}</h2>}{wizard && <p className="mb-5 text-sm text-muted-foreground">{SECTION_META[section].blurb}</p>}<ProfileSectionFields section={section} userId={user.id} /></section>)}
-            <div className="sticky bottom-[var(--member-dock-height,0px)] -mx-4 border-t border-border bg-background/95 px-4 py-4 backdrop-blur md:-mx-6 md:px-6"><div className="flex flex-wrap items-center gap-3">{wizard && stepIndex > 0 && <Button type="button" variant="outline" size="lg" onClick={() => setStepIndex((i) => Math.max(i - 1, 0))}><ArrowLeft className="mr-1.5 h-4 w-4" aria-hidden="true" />Back</Button>}{wizard && !isLastStep ? <Button type="button" size="lg" onClick={nextStep}>Continue<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></Button> : <Button type="submit" size="lg" disabled={save.isPending}>{save.isPending ? "Saving…" : <><Check className="mr-1.5 h-4 w-4" aria-hidden="true" />{isEditing ? "Save changes" : "Publish my profile"}</>}</Button>}{!wizard && <Button type="button" variant="ghost" size="lg" onClick={requestCancel}>Cancel</Button>}{isDirty && !save.isPending && <span className="ml-auto text-sm text-muted-foreground">Unsaved changes</span>}</div></div>
+          <form onSubmit={wizard && !isLastStep ? (event) => { event.preventDefault(); void nextStep(); } : handleSubmit(onSubmit, onInvalid)} noValidate className="space-y-8">
+            {visibleSections.map((section) => <section key={section} className="rounded-2xl bg-card p-4 sm:p-6">{(!wizard && !requested) && <h2 className="mb-1 font-display text-lg font-semibold text-ink-strong">{SECTION_META[section].title}</h2>}{wizard && <p className="mb-5 text-sm text-muted-foreground">{SECTION_META[section].blurb}</p>}<ProfileSectionFields section={section} userId={user.id} /></section>)}
+            <div className="sticky bottom-[var(--member-dock-height,0px)] -mx-4 bg-background/95 px-4 py-4 backdrop-blur md:-mx-6 md:px-6"><div className="flex flex-wrap items-center gap-3">{wizard && stepIndex > 0 && <Button type="button" variant="outline" size="lg" onClick={() => setStepIndex((i) => Math.max(i - 1, 0))}><ArrowLeft className="mr-1.5 h-4 w-4" aria-hidden="true" />Back</Button>}{wizard && !isLastStep ? <Button type="submit" size="lg" disabled={checkingStep} aria-busy={checkingStep}>{checkingStep ? "Checking…" : "Continue"}<ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" /></Button> : <Button type="submit" size="lg" disabled={isSubmitting || save.isPending} aria-busy={isSubmitting || save.isPending}>{isSubmitting || save.isPending ? <><LoaderCircle aria-hidden="true" className="animate-spin" />Saving…</> : <><Check className="mr-1.5 h-4 w-4" aria-hidden="true" />{isEditing ? "Save changes" : "Publish my profile"}</>}</Button>}{!wizard && <Button type="button" variant="ghost" size="lg" onClick={requestCancel}>Cancel</Button>}{isDirty && !save.isPending && <span className="ml-auto text-sm text-muted-foreground">Unsaved changes</span>}</div></div>
           </form>
         </ProfileImageSetterProvider>
       </FormProvider>

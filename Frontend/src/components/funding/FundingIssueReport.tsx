@@ -50,7 +50,7 @@ export function FundingIssueReport({ opportunityId }: { opportunityId: string })
   };
 
   return (
-    <div className="mt-2 border-t border-border/70 pt-2">
+    <div className="mt-2 pt-2">
       {!open ? (
         <button type="button" className="min-h-11 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" onClick={() => setOpen(true)}>
           Report wrong or outdated information

@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@shared/components/ui/button";
 import { Input } from "@shared/components/ui/input";
+import { ErrorBoundary } from "@shared/components/common/ErrorBoundary";
 import { EmptyState } from "@shared/components/common/EmptyState";
 import { ErrorState } from "@shared/components/common/ErrorState";
 import { trackEvent } from "@shared/lib/analytics";
 import { OpportunityCard } from "@/components/funding/OpportunityCard";
 import { OpportunityCardSkeletonList } from "@/components/funding/OpportunityCardSkeleton";
+import { MoreOpportunities } from "./MoreOpportunities";
 import { FundingIssueReport } from "@/components/funding/FundingIssueReport";
-import { FundingSearch } from "@/components/funding/FundingSearch";
+import { FundingSearch, SearchOpportunityPage } from "@/components/funding/FundingSearch";
 import { BusinessEnrichmentPanel } from "@/components/funding/BusinessEnrichmentPanel";
 import { FundingRadarTabs } from "@/components/funding/FundingRadarTabs";
 import type { FundingRadarTabItem, FundingRadarView } from "@/components/funding/fundingRadarTabs.utils";
 import { FundingProfilePrompt } from "@/components/funding/FundingProfilePrompt";
-import { FundingNotificationPreferences } from "@/components/funding/FundingNotificationPreferences";
 import { useFundingFeed, useFundingProfile, type FeedItem } from "@/hooks/queries/funding";
 import { useConfirmedBusinessIdentity } from "@/hooks/queries/businessEnrichment";
 import {
@@ -31,14 +32,12 @@ import {
   type FundingSurface,
   type PrimaryFundingGateInput,
 } from "@/lib/funding/primaryFundingGate";
-import { Bell, ChevronDown, Telescope } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, Building2, ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 
 function matches(item: FeedItem, q: string): boolean {
-  if (!q) return true;
-  return [item.title ?? "", item.funder ?? "", item.summary ?? "", ...(item.tags ?? [])]
-    .join(" ")
-    .toLowerCase()
-    .includes(q.toLowerCase());
+  const text = [item.title, item.funder, item.summary, item.eligibility, item.type, ...item.countryFocus, ...(item.tags ?? [])].join(" ").toLowerCase();
+  return q.toLowerCase().trim().split(/\s+/).every((term) => text.includes(term));
 }
 
 function stringArray(value: unknown): string[] {
@@ -87,23 +86,24 @@ function toRecommendationInput(item: FeedItem) {
   };
 }
 
-function surfaceDescription(surface: FundingRadarView): string {
-  switch (surface) {
-    case "tracker": return "Listings you saved and applications you are following.";
-    case "open_for_you": return "Verified open calls that match your eligibility details.";
-    case "closing_soon": return "Verified calls that match your profile and close within 14 days.";
-    case "watchlist": return "Calls awaiting an intake update or more information about your eligibility.";
-    case "explore": return "Browse other listings and check the funder’s terms.";
-  }
-}
-
 function sortSurface(a: EvaluatedItem, b: EvaluatedItem): number {
   if (b.recommendation.matchScore !== a.recommendation.matchScore) return b.recommendation.matchScore - a.recommendation.matchScore;
   if (b.recommendation.confidenceScore !== a.recommendation.confidenceScore) return b.recommendation.confidenceScore - a.recommendation.confidenceScore;
   return Number(Boolean(b.item.featured)) - Number(Boolean(a.item.featured));
 }
 
-export function FundingWorkspace() {
+function FundingBackLink() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  return <Link className="inline-flex min-h-11 items-center gap-2 text-sm font-medium" to="/dashboard/funding" onClick={(event) => {
+    if (location.state?.fromFundingList && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      navigate(-1);
+    }
+  }}><ArrowLeft size={16} aria-hidden="true" /> Funding radar</Link>;
+}
+
+export function FundingWorkspace({ opportunityId }: { opportunityId?: string }) {
   const feed = useFundingFeed();
   const profileQuery = useFundingProfile();
   const identityQuery = useConfirmedBusinessIdentity();
@@ -111,9 +111,25 @@ export function FundingWorkspace() {
   const setMemberState = useSetMemberOpportunityState();
   const impressionKeys = useRef(new Set<string>());
   const [filter, setFilter] = useState("");
-  const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
-  const [showDeepSearch, setShowDeepSearch] = useState(false);
-  const [surface, setSurface] = useState<FundingRadarView>("open_for_you");
+  const returnPosition = useRef<{ y: number; link: HTMLAnchorElement } | null>(null);
+  const [visitedList, setVisitedList] = useState(!opportunityId);
+  useEffect(() => {
+    if (opportunityId) return;
+    setVisitedList(true);
+    const saved = returnPosition.current;
+    if (!saved) return;
+    const frame = requestAnimationFrame(() => {
+      saved.link.focus({ preventScroll: true });
+      window.scrollTo(0, saved.y);
+      returnPosition.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [opportunityId]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [kind, setKind] = useState("");
+  const endOfList = useRef<HTMLDivElement>(null);
+  const [limit, setLimit] = useState(12);
+  const [surface, setSurface] = useState<FundingRadarView>("all");
 
   const items = useMemo(() => feed.data ?? [], [feed.data]);
   const profile = profileQuery.data ?? null;
@@ -144,10 +160,11 @@ export function FundingWorkspace() {
   }, [identity, profile]);
 
   const evaluated = useMemo<EvaluatedItem[]>(() => {
-    if (!effectiveProfile) return [];
     return items.map((item) => {
-      const raw = recommendOpportunity(effectiveProfile, toRecommendationInput(item));
-      const recommendation: FeedRecommendation = { ...raw, opportunity: item };
+      const raw = recommendOpportunity(effectiveProfile ?? {}, toRecommendationInput(item));
+      const recommendation: FeedRecommendation = effectiveProfile
+        ? { ...raw, opportunity: item }
+        : { ...raw, opportunity: item, eligibilityStatus: "insufficient_information", primaryApplyEligible: false };
       const gate: PrimaryFundingGateInput = {
         verificationStatus: item.verificationStatus,
         applicationStatus: recommendation.applicationStatus,
@@ -171,6 +188,7 @@ export function FundingWorkspace() {
     id: item.id, gate, tracked: trackedIds.has(item.id),
   })), [evaluated, trackedIds]);
   const surfaceItems = useMemo(() => {
+    if (surface === "all") return evaluated.filter(({ gate }) => gate.discoverySource !== "ai_assisted");
     if (surface === "tracker") {
       return evaluated.filter(({ item }) => trackedIds.has(item.id)).sort((a, b) =>
         (memberStateByOpportunity.get(b.item.id)?.updatedAt ?? "").localeCompare(memberStateByOpportunity.get(a.item.id)?.updatedAt ?? ""),
@@ -179,10 +197,39 @@ export function FundingWorkspace() {
     return evaluated.filter((entry) => entry.surfaces.includes(surface)).sort(sortSurface);
   }, [evaluated, surface, trackedIds, memberStateByOpportunity]);
   const exploreCount = evaluated.filter((entry) => entry.surfaces.includes("explore")).length;
-  const filtered = useMemo(() => surfaceItems.filter(({ item }) => matches(item, filter)), [surfaceItems, filter]);
+  const filtered = useMemo(() => surfaceItems.filter(({ item }) => matches(item, filter) && (!kind || item.type === kind)), [surfaceItems, filter, kind]);
+  const kinds = useMemo(() => [...new Set(items.map((item) => item.type).filter(Boolean))].sort(), [items]);
+  const visible = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
 
   useEffect(() => {
-    for (const { item, recommendation } of filtered) {
+    const sentinel = endOfList.current;
+    if (!sentinel || opportunityId || limit >= filtered.length) return;
+    const loadNext = () => setLimit(current => Math.min(current + 12, filtered.length));
+    if (typeof IntersectionObserver === "undefined") {
+      const checkPosition = () => {
+        if (sentinel.getBoundingClientRect().top <= window.innerHeight + 300) loadNext();
+      };
+      checkPosition();
+      window.addEventListener("scroll", checkPosition, { passive: true });
+      window.addEventListener("resize", checkPosition);
+      return () => {
+        window.removeEventListener("scroll", checkPosition);
+        window.removeEventListener("resize", checkPosition);
+      };
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        loadNext();
+      }
+    }, { rootMargin: "0px 0px 300px 0px" });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [limit, filtered, opportunityId]);
+
+  useEffect(() => {
+    if (opportunityId) return;
+    for (const { item, recommendation } of visible) {
       const key = `${surface}:${item.id}`;
       if (impressionKeys.current.has(key)) continue;
       impressionKeys.current.add(key);
@@ -200,47 +247,118 @@ export function FundingWorkspace() {
         },
       });
     }
-  }, [filtered, surface]);
-
-  const toggle = (key: string) => setOpenKeys((previous) => {
-    const next = new Set(previous);
-    if (next.has(key)) next.delete(key); else next.add(key);
-    return next;
-  });
+  }, [visible, surface, opportunityId]);
 
   const setWorkflowState = (opportunityId: string, state: MemberOpportunityStateName) => setMemberState.mutate({ opportunityId, state });
 
-  if (feed.isPending || memberStateQuery.isPending) return <OpportunityCardSkeletonList count={4} />;
+  if (feed.isPending) return <OpportunityCardSkeletonList count={4} />;
   if (feed.isError) return <ErrorState title="We couldn't load the funding feed" message="This is a connection problem. Your membership is unaffected — please retry." onRetry={() => feed.refetch()} />;
-  if (memberStateQuery.isError) return <ErrorState title="We couldn't load your funding workflow" message="Your opportunity data is still intact. Retry before changing saved/application states." onRetry={() => memberStateQuery.refetch()} />;
+  const changeView = (next: FundingRadarView) => { setSurface(next); setLimit(12); };
+  const clearFilters = () => { setFilter(""); setKind(""); setLimit(12); };
 
-  if (profileQuery.isError) return <ErrorState compact title="Couldn't load your funding profile" onRetry={() => profileQuery.refetch()} />;
-  if (identityQuery.isError) return <ErrorState compact title="Couldn't load your business identity" onRetry={() => identityQuery.refetch()} />;
-  if (profileQuery.isPending || identityQuery.isPending) return <OpportunityCardSkeletonList count={2} />;
-
-  const enrichmentPrompt = !identity ? <BusinessEnrichmentPanel initialBusinessName={profile?.business_name} /> : null;
-  if (!effectiveProfile) {
-    return <div className="space-y-6">{enrichmentPrompt}<div className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">Confirm your organisation or enter your business details before Cresciva assigns eligibility-based funding recommendations.</div><FundingSearch /></div>;
+  const selected = opportunityId ? evaluated.find(entry => entry.item.id === opportunityId) : undefined;
+  function moreOpportunities() {
+    const start = selected ? items.indexOf(selected.item) + 1 : 0;
+    const others = [...items.slice(start), ...items.slice(0, start)].filter(item =>
+      item.id !== opportunityId && item.discovery_source !== "ai_assisted" &&
+      memberStateByOpportunity.get(item.id)?.state !== "dismissed",
+    );
+    return <MoreOpportunities items={others.slice(0, 8)} />;
+  }
+  function renderOpportunity({ item, recommendation }: EvaluatedItem, fullPage: boolean) {
+    const memberState = memberStateByOpportunity.get(item.id);
+    return (
+      <OpportunityCard
+        key={item.id}
+        opportunity={item}
+        opportunityId={item.id}
+        imageUrl={item.details.thumbnail_url}
+        fullPage={fullPage}
+        detailHref={fullPage ? undefined : `/dashboard/funding/${encodeURIComponent(item.id)}`}
+        lastVerifiedAt={item.lastVerifiedAt}
+        verificationStatus={item.verificationStatus}
+        applicationStatus={recommendation.applicationStatus}
+        statusCheckedAt={item.statusCheckedAt}
+        applicationUrl={item.applicationUrl}
+        deadlineAt={item.deadlineAt}
+        deadlineStatus={item.deadlineStatus}
+        primaryApplyEligible={recommendation.primaryApplyEligible}
+        matchScore={effectiveProfile ? recommendation.matchScore : undefined}
+        confidenceScore={recommendation.confidenceScore}
+        matchReasons={effectiveProfile ? recommendation.reasons : []}
+        eligibilityStatus={recommendation.eligibilityStatus}
+        eligibilityBlockers={recommendation.blockers}
+        missingInformation={recommendation.missingInformation}
+        memberState={memberState?.state ?? null}
+        onMemberStateChange={(state) => setWorkflowState(item.id, state)}
+        memberStatePending={setMemberState.isPending || memberStateQuery.isError || memberStateQuery.isPending}
+      />
+    );
   }
 
   return (
-    <div className="space-y-8">
-      <FundingRadarTabs items={tabItems} active={surface} onChange={setSurface} />
-      <section id="funding-view" role="tabpanel" aria-labelledby={`funding-tab-${surface}`} className="space-y-4" tabIndex={0}>
-        <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-display text-xl font-semibold text-ink-strong">{surface === "open_for_you" ? "Open for you" : surface === "closing_soon" ? "Closing soon" : surface === "watchlist" ? "Watchlist" : surface === "tracker" ? "My tracker" : "Explore"}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{surfaceDescription(surface)}</p>
-            </div>
-            <Button variant="outline" onClick={() => setShowDeepSearch((value) => !value)} aria-expanded={showDeepSearch}><Telescope className="mr-2 h-4 w-4" aria-hidden="true" />{showDeepSearch ? "Hide opportunity search" : "Opportunity search"}</Button>
-          </div>
-          <div className="mt-4 w-full sm:max-w-sm"><label htmlFor="funding-feed-filter" className="sr-only">Filter this Funding Radar view</label><Input id="funding-feed-filter" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter by keyword, funder or tag…" className="h-11" /></div>
+    <>
+      {opportunityId && (
+        <div className="mx-auto max-w-3xl space-y-3">
+          <FundingBackLink />
+          <ErrorBoundary key={opportunityId}>
+          {opportunityId.startsWith("search-") ? <SearchOpportunityPage resultId={opportunityId}>{moreOpportunities()}</SearchOpportunityPage> : selected ? (
+            <>
+              {renderOpportunity(selected, true)}
+              {memberStateQuery.isError && <ErrorState compact title="Couldn’t load your tracker" onRetry={() => memberStateQuery.refetch()} />}
+              {setMemberState.isError && <p role="alert">Your application update could not be saved. Please try again.</p>}
+              <FundingIssueReport opportunityId={selected.item.id} />
+              {moreOpportunities()}
+            </>
+          ) : <EmptyState title="Opportunity unavailable" description="This listing may have been removed. Browse Funding Radar for current listings." />}
+          </ErrorBoundary>
         </div>
-
-        {showDeepSearch ? <div className="rounded-xl border border-border bg-surface-subtle p-6"><h2 className="mb-1 font-display text-lg font-semibold text-ink-strong">Opportunity search</h2><p className="mb-5 text-sm text-muted-foreground">Search the Cresciva feed and see any AI discoveries labelled separately.</p><FundingSearch /></div> : null}
-
-        <div aria-live="polite" className="sr-only">{filtered.length} {filtered.length === 1 ? "opportunity" : "opportunities"} shown.</div>
+      )}
+      {(visitedList || !opportunityId) && <div hidden={Boolean(opportunityId)} className="space-y-4" onClickCapture={(event) => {
+        const link = event.target instanceof Element ? event.target.closest("a") : null;
+        if (link?.pathname.startsWith("/dashboard/funding/")) returnPosition.current = { y: window.scrollY, link };
+      }}>
+      {!identity && (
+        <details className="group rounded-xl bg-secondary/60 px-4">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium"><Building2 size={17} aria-hidden="true" /> Add organisation details for better matches <ChevronDown size={16} className="ml-auto shrink-0 group-open:rotate-180" /></summary>
+          <BusinessEnrichmentPanel initialBusinessName={profile?.business_name} />
+          <FundingProfilePrompt profile={effectiveProfile ?? {}} />
+        </details>
+      )}
+      <div className="flex items-center gap-2">
+        <div className="relative min-w-0 flex-1">
+          <Search aria-hidden="true" size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" aria-label="Search opportunities" value={filter} onChange={(event) => { setFilter(event.target.value); setLimit(12); }} placeholder="Search opportunities" className="h-11 rounded-xl border-0 bg-secondary/70 pl-10" />
+        </div>
+        <Button
+          type="button"
+          variant="secondary"
+          size="icon"
+          title="Filters"
+          aria-label="Filters"
+          aria-description={kind || surface !== "all" ? "Filters applied" : undefined}
+          aria-expanded={filtersOpen}
+          aria-controls="radar-filters"
+          className="relative shrink-0 rounded-full aria-expanded:bg-navy aria-expanded:text-white [&_svg]:size-5"
+          onClick={() => setFiltersOpen(previous => !previous)}
+        >
+          <SlidersHorizontal aria-hidden="true" />
+          {(kind || surface !== "all") && <span aria-hidden="true" className="absolute right-1 top-1 size-2 rounded-full bg-primary" />}
+        </Button>
+      </div>
+      <div id="radar-filters" hidden={!filtersOpen} className="space-y-3 rounded-xl bg-card p-4">
+        <FundingRadarTabs items={tabItems} active={surface} onChange={changeView} />
+        <label className="block text-sm font-medium">Funding type
+          <select className="mt-1 block min-h-11 w-full rounded-lg bg-secondary px-3" value={kind} onChange={(event) => { setKind(event.target.value); setLimit(12); }}>
+            <option value="">All types</option>{kinds.map((type) => <option key={type}>{type}</option>)}
+          </select>
+        </label>
+        <details><summary className="cursor-pointer py-2 text-sm font-medium">Advanced opportunity search</summary><FundingSearch publishedIdFor={candidate => items.find(item => item.title === candidate.title && item.funder === candidate.funder && item.url === candidate.url)?.id} /></details>
+      </div>
+      <section id="funding-view" aria-label="Funding opportunities" className="space-y-3">
+        <h2 className="font-display text-lg font-semibold text-ink-strong">{surface === "all" ? "All opportunities" : surface === "open_for_you" ? "Open for you" : surface === "closing_soon" ? "Closing soon" : surface === "tracker" ? "My tracker" : surface === "watchlist" ? "Watchlist" : "Explore"}</h2>
+        {memberStateQuery.isError && <ErrorState compact title="Couldn’t load your tracker" onRetry={() => memberStateQuery.refetch()} />}
+        <div aria-live="polite" className="sr-only">{visible.length} of {filtered.length} {filtered.length === 1 ? "opportunity" : "opportunities"} shown.</div>
 
         {setMemberState.isError && <p role="alert" className="rounded-lg border border-destructive/40 bg-card p-3 text-sm text-destructive-strong">Your workflow update could not be saved. Select the action again to retry.</p>}
         {surfaceItems.length === 0 && surface === "tracker" ? (
@@ -248,56 +366,21 @@ export function FundingWorkspace() {
         ) : surfaceItems.length === 0 && surface === "open_for_you" ? (
           <EmptyState variant="search" title="No verified open matches right now" description="Check the Watchlist for upcoming calls or listings that need more eligibility details." action={exploreCount > 0 ? { label: `Explore ${exploreCount} ${exploreCount === 1 ? "opportunity" : "opportunities"}`, onClick: () => setSurface("explore") } : { label: "Review Watchlist", onClick: () => setSurface("watchlist") }} />
         ) : surfaceItems.length === 0 ? (
-          <EmptyState variant="search" title={surface === "closing_soon" ? "Nothing is closing soon for you right now" : surface === "watchlist" ? "Your Watchlist is clear" : "Nothing else to explore right now"} description={surface === "closing_soon" ? "This view only contains verified eligible opportunities whose confirmed deadline is within 14 days." : surface === "watchlist" ? "Upcoming, uncertain, stale, paused and eligibility-incomplete verified opportunities will appear here." : "New funding listings will appear here as sources are checked. You can also try Opportunity search."} />
+          <EmptyState variant="search" title={surface === "closing_soon" ? "Nothing is closing soon for you right now" : surface === "watchlist" ? "Your Watchlist is clear" : "No published opportunities in this view"} description={surface === "closing_soon" ? "This view only contains verified eligible opportunities whose confirmed deadline is within 14 days." : surface === "watchlist" ? "Upcoming, uncertain, stale, paused and eligibility-incomplete verified opportunities will appear here." : "New funding listings will appear here as sources are checked. "} />
         ) : filtered.length === 0 ? (
-          <EmptyState variant="search" title="No opportunities match that filter" description="Try another keyword or funder." action={{ label: "Clear filter", onClick: () => setFilter("") }} />
+          <EmptyState variant="search" title="No opportunities match that filter" description="Try another keyword or funder." action={{ label: "Clear filter", onClick: clearFilters }} />
         ) : (
-          <div className="grid gap-6">
-            {filtered.map(({ item, recommendation }) => {
-              const memberState = memberStateByOpportunity.get(item.id);
-              return (
-                <div key={item.id}>
-                  <OpportunityCard
-                    opportunity={item}
-                    opportunityId={item.id}
-                    imageUrl={item.details.thumbnail_url}
-                    open={openKeys.has(item.id)}
-                    onToggle={() => toggle(item.id)}
-                    lastVerifiedAt={item.lastVerifiedAt}
-                    verificationStatus={item.verificationStatus}
-                    applicationStatus={recommendation.applicationStatus}
-                    statusCheckedAt={item.statusCheckedAt}
-                    applicationUrl={item.applicationUrl}
-                    deadlineAt={item.deadlineAt}
-                    deadlineStatus={item.deadlineStatus}
-                    primaryApplyEligible={recommendation.primaryApplyEligible}
-                    matchScore={recommendation.matchScore}
-                    confidenceScore={recommendation.confidenceScore}
-                    matchReasons={recommendation.reasons}
-                    eligibilityStatus={recommendation.eligibilityStatus}
-                    eligibilityBlockers={recommendation.blockers}
-                    missingInformation={recommendation.missingInformation}
-                    memberState={memberState?.state ?? null}
-                    onMemberStateChange={(state) => setWorkflowState(item.id, state)}
-                    memberStatePending={setMemberState.isPending}
-                  />
-                  <FundingIssueReport opportunityId={item.id} />
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 gap-2">
+            {visible.map(entry => renderOpportunity(entry, false))}
           </div>
         )}
+        {visible.length < filtered.length && <div ref={endOfList} className="h-px" aria-hidden="true" />}
       </section>
 
-      <FundingProfilePrompt profile={effectiveProfile} />
+      {identity && effectiveProfile && <FundingProfilePrompt profile={effectiveProfile} />}
 
-      <details className="group rounded-xl border border-border bg-card px-5 py-2 shadow-soft">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-ink-strong"><Bell className="h-4 w-4 text-primary-dark" aria-hidden="true" />Funding alerts<ChevronDown className="ml-auto h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
-        <div className="mt-4"><FundingNotificationPreferences /></div>
-      </details>
-
-      {enrichmentPrompt}
-    </div>
+      </div>}
+    </>
   );
 }
 

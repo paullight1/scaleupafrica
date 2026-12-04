@@ -33,7 +33,7 @@ export function BusinessEnrichmentStart({
   };
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-soft">
+    <form onSubmit={submit} className="space-y-4 rounded-xl bg-card p-5 shadow-soft">
       <div>
         <h2 className="font-display text-lg font-semibold text-ink-strong">Tell Cresciva your organisation</h2>
         <p className="mt-1 text-sm text-muted-foreground">

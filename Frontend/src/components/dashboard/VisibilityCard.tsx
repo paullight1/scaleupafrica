@@ -14,7 +14,7 @@ export function VisibilityCard({ profile }: { profile: Profile }) {
   const visible = profile.status === "active";
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
+    <div className="rounded-2xl bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <Label htmlFor="visibility-switch" className="font-display text-lg font-semibold text-ink-strong">

@@ -13,7 +13,7 @@ vi.mock("@/components/funding/FundingNotificationPreferences", () => ({ FundingN
 vi.mock("@/components/dashboard/DataRightsCard", () => ({ DataRightsCard: () => <div>Data rights</div> }));
 vi.mock("@/components/dashboard/SignOutCard", () => ({ SignOutCard: () => <div>Sign out</div> }));
 
-function renderAccount(path = "/dashboard/account/membership") {
+function renderAccount(path = "/dashboard/account") {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
@@ -24,26 +24,30 @@ function renderAccount(path = "/dashboard/account/membership") {
 }
 
 describe("DashboardAccount", () => {
-  it("offers separate account sections and renders only the selected panel", () => {
+  it("opens the account menu without mounting any settings or billing panels", () => {
     renderAccount();
-
-    expect(screen.getByRole("navigation", { name: "Account sections" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /membership/i }).length).toBeGreaterThan(0);
-    expect(screen.getByText("Billing panel")).toBeInTheDocument();
-    expect(screen.queryByText("Security card")).not.toBeInTheDocument();
-    expect(screen.queryByText("General email preferences")).not.toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Account sections" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /my profile/i })).toHaveAttribute("href", "/dashboard/profile");
+    expect(screen.queryByText("Billing panel")).not.toBeInTheDocument();
   });
 
-  it("uses mobile account tabs that navigate directly between panels", () => {
+  it.each([
+    ["Membership", "Billing panel"],
+    ["Security", "MFA card"],
+    ["Notifications", "Granular funding alerts"],
+    ["Data & account", "Sign out"],
+  ])("opens %s from the menu and returns to it", (name, panel) => {
     renderAccount();
+    fireEvent.click(screen.getByRole("link", { name: new RegExp(name, "i") }));
+    expect(screen.getByText(panel)).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: "Account menu" }));
+    expect(screen.getByRole("heading", { name: "Account menu" })).toBeVisible();
+    expect(screen.queryByText(panel)).not.toBeInTheDocument();
+  });
 
-    const mobileTabs = screen.getByRole("navigation", { name: "Mobile account sections" });
-    expect(screen.queryByRole("combobox", { name: "Account section" })).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getAllByRole("link", { name: "Security" })[0]);
-
-    expect(screen.getByText("Security card")).toBeInTheDocument();
-    expect(screen.queryByText("Billing panel")).not.toBeInTheDocument();
-    expect(mobileTabs).toBeInTheDocument();
+  it("keeps existing direct membership links working", () => {
+    renderAccount("/dashboard/account/membership");
+    expect(screen.getByText("Billing panel")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Account menu" })).toHaveAttribute("href", "/dashboard/account");
   });
 });

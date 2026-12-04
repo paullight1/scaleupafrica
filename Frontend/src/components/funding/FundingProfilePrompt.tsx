@@ -23,7 +23,7 @@ export function FundingProfilePrompt({ profile }: { profile: FundingProfilePromp
   if (!missing.length) return null;
 
   return (
-    <aside className="rounded-xl border border-border bg-surface-subtle p-5">
+    <aside className="rounded-xl bg-surface-subtle p-5">
       <h2 className="font-display text-lg font-semibold text-ink-strong">Improve your funding matches</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Add only the missing details below. Cresciva reranks Funding Radar automatically after you save.

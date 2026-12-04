@@ -48,6 +48,12 @@ describe("AppHeader", () => {
     expect(screen.queryByRole("link", { name: "Sign in" })).not.toBeInTheDocument();
   });
 
+  it("links the dashboard bell to notification preferences", () => {
+    authState.user = { id: "u1", user_metadata: {} };
+    renderHeader("/dashboard/funding");
+    expect(screen.getByRole("link", { name: "Notifications" })).toHaveAttribute("href", "/dashboard/account/notifications");
+  });
+
   it("toggles aria-expanded on the mobile menu button", () => {
     renderHeader("/");
     const toggle = screen.getByRole("button", { name: "Open menu" });

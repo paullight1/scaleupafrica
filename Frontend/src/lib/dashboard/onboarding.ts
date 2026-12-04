@@ -56,7 +56,7 @@ export function onboardingState(profile: Profile | null | undefined): Onboarding
     },
     {
       key: "publish",
-      label: "Publish your business profile",
+      label: profile?.status === "hidden" ? "Create your business profile" : "Publish your business profile",
       why: "It's how partners, customers and funders find you.",
       done: !!profile,
       href: DASHBOARD_PROFILE_EDIT,
@@ -81,7 +81,7 @@ export function onboardingState(profile: Profile | null | undefined): Onboarding
     {
       key: "keywords",
       label: "Add keywords for matching",
-      why: "Keywords are what we match funding opportunities against.",
+      why: "Add at least three keywords that describe your work to improve your funding matches.",
       done: hasKeywords(profile),
       href: editProfileHref("matching"),
       cta: "Add keywords",
