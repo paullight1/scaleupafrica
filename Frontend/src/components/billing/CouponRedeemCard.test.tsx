@@ -17,7 +17,7 @@ function mount() {
 describe("coupon redemption", () => {
   beforeEach(() => { redeem.mockReset(); });
   it("grants access without checkout and refreshes membership after confirmation", async () => {
-    redeem.mockResolvedValue({ access_expires_at: "2026-11-11T12:00:00Z", already_redeemed: false });
+    redeem.mockResolvedValue({ access_expires_at: new Date(Date.now() + 7 * 86400000).toISOString(), already_redeemed: false });
     const invalidate = mount();
     fireEvent.change(screen.getByLabelText("Coupon code"), { target: { value: "  cres-test  " } });
     fireEvent.click(screen.getByRole("button", { name: "Redeem coupon" }));

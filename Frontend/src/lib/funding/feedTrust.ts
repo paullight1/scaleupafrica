@@ -48,7 +48,13 @@ export function resolveFeedApplicationStatus(
   storedStatus: unknown,
   checkedAt: string | null | undefined,
   now = new Date(),
+  deadlineAt?: string | null,
 ): FeedApplicationTrustStatus {
   if (verificationStatus !== "verified") return "unknown";
-  return effectiveFundingStatus(normalizeApplicationStatus(storedStatus), checkedAt, now);
+  const status = effectiveFundingStatus(normalizeApplicationStatus(storedStatus), checkedAt, now);
+  if (deadlineAt && (status === "open" || status === "closing_soon" || status === "rolling")) {
+    const cutoff = Date.parse(deadlineAt);
+    if (!Number.isFinite(cutoff) || cutoff <= now.getTime()) return "unknown";
+  }
+  return status;
 }

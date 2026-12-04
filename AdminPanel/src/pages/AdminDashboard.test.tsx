@@ -23,6 +23,8 @@ vi.mock("recharts", async (importOriginal) => {
 });
 
 const hookState = vi.hoisted(() => ({
+  reportsFail: false,
+  statsFail: false,
   stats: {
     total_users: 128,
     new_users_7d: 12,
@@ -114,8 +116,8 @@ vi.mock("@shared/hooks/useAuth", () => ({
 }));
 
 vi.mock("@/hooks/queries/adminDashboard", () => ({
-  useAdminStats: () => query(hookState.stats),
-  useAdminReportingSummary: () => query(hookState.reporting),
+  useAdminStats: () => ({ ...query(hookState.stats), isError: hookState.statsFail }),
+  useAdminReportingSummary: () => ({ ...query(hookState.reporting), isError: hookState.reportsFail }),
   useAdminContentPerformance: () => query(hookState.performance),
   useAdminTimeseries: (metric: string) =>
     query(metric === "signups" ? [{ day: "2026-08-24", count: 4 }] : []),
@@ -136,11 +138,38 @@ describe("AdminDashboard", () => {
     expect(within(summary).queryByText("Funding searches (30d)")).not.toBeInTheDocument();
   });
 
-  it("presents circular audience and publishing breakdowns", () => {
+  it("reports sessions and accounts independently of the publishing breakdown", () => {
     render(<MemoryRouter><AdminDashboard /></MemoryRouter>);
 
-    expect(screen.getByRole("img", { name: "Audience mix: 64 new and 156 returning sessions" })).toBeInTheDocument();
+    expect(screen.getByText("Unique sessions").nextElementSibling).toHaveTextContent("220");
+    expect(screen.getByText("New accounts").nextElementSibling).toHaveTextContent("64");
+    expect(screen.queryByText(/returning sessions/i)).not.toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Publishing mix: 24 blog posts and 18 resources" })).toBeInTheDocument();
+  });
+
+  it("keeps independent reports usable on a failed request", () => {
+    hookState.reportsFail = true;
+    try {
+      render(<MemoryRouter><AdminDashboard /></MemoryRouter>);
+      expect(screen.getByText("Couldn't load payment totals")).toBeInTheDocument();
+      expect(screen.getByText("Couldn't load audience counts")).toBeInTheDocument();
+      expect(screen.getByRole("img", { name: /Publishing mix/ })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /flagged profile/ })).toHaveAttribute("href", "/admin/profiles?status=flagged");
+    } finally {
+      hookState.reportsFail = false;
+    }
+  });
+
+  it("keeps the period reports visible when the summary request fails", () => {
+    hookState.statsFail = true;
+    try {
+      render(<MemoryRouter><AdminDashboard /></MemoryRouter>);
+      expect(screen.getByText("Couldn't load dashboard stats")).toBeInTheDocument();
+      expect(screen.getByText("Unique sessions")).toBeInTheDocument();
+      expect(screen.queryByRole("img", { name: /Publishing mix/ })).not.toBeInTheDocument();
+    } finally {
+      hookState.statsFail = false;
+    }
   });
 
   it("identifies each content result with a useful content type", () => {

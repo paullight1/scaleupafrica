@@ -27,20 +27,20 @@ export function MatchedOpportunities({ profile, feed }: MatchedOpportunitiesProp
 
   return (
     <section aria-labelledby="matched-heading" className="space-y-4">
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
           <h2 id="matched-heading" className="font-display text-xl font-semibold text-ink-strong">
             {heading}
           </h2>
           {hasMatches && (
             <p className="mt-1 text-sm text-muted-foreground">
-              Ranked from your country, sector, keywords and business description.
+              Based on your business profile.
             </p>
           )}
         </div>
         <Link
           to={DASHBOARD_FUNDING}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-navy-light dark:text-primary"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-navy hover:text-navy-light dark:text-primary"
         >
           All opportunities
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -54,6 +54,8 @@ export function MatchedOpportunities({ profile, feed }: MatchedOpportunitiesProp
           description="Create your profile and we'll match opportunities to your sector, country, keywords and business description."
           action={{ label: "Create your profile", to: DASHBOARD_PROFILE_EDIT }}
         />
+      ) : feed.length === 0 ? (
+        <p className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">No funding listings are available yet.</p>
       ) : (
         <div className="space-y-3">
           {hasMatches

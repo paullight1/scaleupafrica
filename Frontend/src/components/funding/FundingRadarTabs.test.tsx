@@ -46,6 +46,18 @@ describe("FundingRadarTabs", () => {
     expect(onChange).toHaveBeenCalledWith("watchlist");
   });
 
+  it("moves focus and selection from the keyboard", () => {
+    const onChange = vi.fn();
+    render(<FundingRadarTabs items={items} active="open_for_you" onChange={onChange} />);
+    const first = screen.getByRole("tab", { name: /Open for you/ });
+    fireEvent.keyDown(first, { key: "ArrowLeft" });
+    const last = screen.getByRole("tab", { name: /My tracker/ });
+    expect(last).toHaveFocus();
+    expect(onChange).toHaveBeenCalledWith("tracker");
+    fireEvent.keyDown(last, { key: "Home" });
+    expect(first).toHaveFocus();
+  });
+
   it("renders an honest zero count instead of padding Open with Explore", () => {
     render(<FundingRadarTabs items={[items[3], items[4]]} active="open_for_you" onChange={() => {}} />);
     expect(screen.getByRole("tab", { name: /Open for you 0/i })).toBeInTheDocument();

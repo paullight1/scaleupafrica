@@ -9,6 +9,7 @@ import type { BusinessIdentityCandidate } from "@/lib/api/types";
 
 const state = vi.hoisted(() => ({
   feed: [] as FeedItem[],
+  tracked: [] as Array<{ opportunityId: string; state: string; updatedAt: string }>,
   profile: null as FundingProfile | null,
   identity: null as BusinessIdentityCandidate | null,
 }));
@@ -23,7 +24,7 @@ vi.mock("@/hooks/queries/businessEnrichment", () => ({
   useConfirmedBusinessIdentity: () => ({ data: state.identity, isPending: false }),
 }));
 vi.mock("@/hooks/queries/memberOpportunityState", () => ({
-  useMemberOpportunityStates: () => ({ data: [], isPending: false, isError: false, refetch: vi.fn() }),
+  useMemberOpportunityStates: () => ({ data: state.tracked, isPending: false, isError: false, refetch: vi.fn() }),
   useSetMemberOpportunityState: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 vi.mock("@/components/funding/BusinessEnrichmentPanel", () => ({
@@ -100,6 +101,7 @@ describe("FundingWorkspace paid surfaces", () => {
   beforeEach(() => {
     analytics.trackEvent.mockReset();
     state.feed = [];
+    state.tracked = [];
     state.profile = { ...profile, operating_countries: [] };
     state.identity = {
       id: "business-1",
@@ -127,6 +129,21 @@ describe("FundingWorkspace paid surfaces", () => {
     expect(screen.queryByText("Opportunity ai")).toBeNull();
   });
 
+  it("retrieves saved and in-progress listings in the tracker without opening closed calls", () => {
+    state.feed = [item("saved"), item("closed", { applicationStatus: "closed" }), item("other"), item("dismissed")];
+    state.tracked = [
+      { opportunityId: "saved", state: "saved", updatedAt: "2026-08-22" },
+      { opportunityId: "closed", state: "applied", updatedAt: "2026-08-23" },
+      { opportunityId: "dismissed", state: "dismissed", updatedAt: "2026-08-24" },
+    ];
+    render(<FundingWorkspace />);
+    fireEvent.click(screen.getByRole("tab", { name: /My tracker 2/i }));
+    expect(screen.getByText("Opportunity closed").parentElement).toHaveTextContent("not-primary");
+    expect(screen.getByText("Opportunity saved")).toBeInTheDocument();
+    expect(screen.queryByText("Opportunity other")).not.toBeInTheDocument();
+    expect(screen.queryByText("Opportunity dismissed")).not.toBeInTheDocument();
+  });
+
   it("uses confirmed operating countries in hard geographic eligibility", () => {
     state.profile = { ...profile, operating_countries: ["Kenya"] };
     state.feed = [item("kenya", { countryFocus: ["Kenya"] })];
@@ -146,8 +163,8 @@ describe("FundingWorkspace paid surfaces", () => {
   it("renders the exact truthful zero state instead of padding primary recommendations", () => {
     state.feed = [item("closed", { applicationStatus: "closed", storedApplicationStatus: "closed" })];
     render(<FundingWorkspace />);
-    expect(screen.getByText("You’re not currently eligible for any verified open opportunities.")).toBeInTheDocument();
-    expect(screen.getByText(/We’ll keep checking verified sources/i)).toBeInTheDocument();
+    expect(screen.getByText("No verified open matches right now")).toBeInTheDocument();
+    expect(screen.getByText(/Check the Watchlist for upcoming calls/i)).toBeInTheDocument();
   });
 
   it("leads members from an empty primary view to imported grants without enabling Apply", () => {

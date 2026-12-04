@@ -23,7 +23,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
+        "flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-6",
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function PageHeader({
         {breadcrumb && <div className="mb-2">{breadcrumb}</div>}
         <h1
           className={cn(
-            "font-display text-3xl font-bold md:text-4xl",
+            "break-words font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl",
             onDark ? "text-white" : "text-ink-strong",
           )}
         >
@@ -40,7 +40,7 @@ export function PageHeader({
         {subtitle && (
           <p
             className={cn(
-              "mt-2 text-sm",
+              "mt-1.5 max-w-prose text-sm leading-relaxed",
               onDark ? "text-white/80" : "text-muted-foreground",
             )}
           >
@@ -49,7 +49,7 @@ export function PageHeader({
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 md:justify-end">{actions}</div>
+        <div className="flex min-w-0 flex-wrap items-center gap-2 md:justify-end">{actions}</div>
       )}
     </div>
   );

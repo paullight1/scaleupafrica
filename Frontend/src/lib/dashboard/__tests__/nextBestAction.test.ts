@@ -90,7 +90,7 @@ describe("nextBestActions priority", () => {
       feedNewCount: 3,
     });
     expect(out[0].key).toBe("review-new");
-    expect(out[0].title).toContain("3 new opportunities");
+    expect(out[0].why).toContain("3 new listings");
   });
 
   it("active member, no new, no saves → save-first first", () => {
@@ -144,6 +144,6 @@ describe("nextBestActions priority", () => {
       savedCount: 1,
       feedNewCount: 1,
     });
-    expect(out[0].title).toContain("1 new opportunity ");
+    expect(out[0].why).toContain("1 new listing in the past seven days");
   });
 });

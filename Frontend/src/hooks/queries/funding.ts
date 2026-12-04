@@ -2,11 +2,12 @@ import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@shared/integrations/supabase/client";
 import { useAuth } from "@shared/hooks/useAuth";
-import { normalizeKeywords, parseOpportunities, type Opportunity } from "@/lib/fundingSchema";
+import { normalizeKeywords, parseOpportunities, sanitizeExternalUrl, type Opportunity } from "@/lib/fundingSchema";
 import { readFundingCache, writeFundingCache, CACHE_TTL_MS, type FundingCacheEntry } from "@/lib/fundingCache";
 import { useApiFor } from "@/lib/api/flags";
 import { ApiError } from "@/lib/api/client";
 import { searchFunding, getLatestFunding, listCuratedFunding } from "@/lib/api/funding";
+import { readPublishedOpportunity } from "@/lib/funding/publishedOpportunity";
 import {
   resolveFeedApplicationStatus,
   resolveFeedVerificationStatus,
@@ -87,10 +88,11 @@ function authoritativeFeedItem(op:Opportunity,input:{
 }):FeedItem {
   const verificationStatus=resolveFeedVerificationStatus(input.verificationStatus,input.sourceUrl,input.lastVerifiedAt);
   const storedApplicationStatus=normalizeApplicationStatus(input.applicationStatus);
-  const applicationStatus=resolveFeedApplicationStatus(verificationStatus,storedApplicationStatus,input.statusCheckedAt) as FeedApplicationStatus;
+  const applicationStatus=resolveFeedApplicationStatus(verificationStatus,storedApplicationStatus,input.statusCheckedAt,undefined,input.deadlineAt) as FeedApplicationStatus;
   const deadlineStatus=normalizeDeadlineStatus(input.deadlineStatus);
   return {
     ...op,
+    url: sanitizeExternalUrl(input.sourceUrl) ?? op.url,
     discovery_source:"verified_feed",
     verification_status:verificationStatus,
     source_checked_at:input.lastVerifiedAt??undefined,
@@ -102,16 +104,16 @@ function authoritativeFeedItem(op:Opportunity,input:{
     deadline_timezone:input.deadlineTimezone??undefined,
     deadline_status:deadlineStatus,
     current_cycle_label:input.currentCycleLabel??undefined,
-    application_url:input.applicationUrl??undefined,
+    application_url:sanitizeExternalUrl(input.applicationUrl)??undefined,
     match_reasons:[],
     id:input.id,lastVerifiedAt:input.lastVerifiedAt,featured:input.featured,countryFocus:input.countryFocus,details:input.details,verificationStatus,sourceUrl:input.sourceUrl,sourceName:input.sourceName,
-    storedApplicationStatus,applicationStatus,statusCheckedAt:input.statusCheckedAt,statusEvidenceUrl:input.statusEvidenceUrl,opensAt:input.opensAt,deadlineAt:input.deadlineAt,deadlineTimezone:input.deadlineTimezone,deadlineStatus,currentCycleLabel:input.currentCycleLabel,applicationUrl:input.applicationUrl,
+    storedApplicationStatus,applicationStatus,statusCheckedAt:input.statusCheckedAt,statusEvidenceUrl:input.statusEvidenceUrl,opensAt:input.opensAt,deadlineAt:input.deadlineAt,deadlineTimezone:input.deadlineTimezone,deadlineStatus,currentCycleLabel:input.currentCycleLabel,applicationUrl:sanitizeExternalUrl(input.applicationUrl),
   };
 }
 
-export function useFundingFeed(){const{user}=useAuth();const viaApi=useApiFor("funding");return useQuery<FeedItem[]>({queryKey:["funding","feed"],enabled:!!user,staleTime:5*60_000,queryFn:async()=>{
-  if(viaApi){const rows=await listCuratedFunding();const out:FeedItem[]=[];for(const row of rows){const details=(row.details&&typeof row.details==="object"?row.details:{}) as Record<string,unknown>;const [op]=parseOpportunities([{...details,title:row.title,funder:row.funder,type:row.type??undefined,summary:row.summary??"",amount:row.amount??"",opens:row.opens??"",deadline:row.deadline??"",eligibility:row.eligibility??"",url:row.url??"",tags:Array.isArray(row.tags)?row.tags:[]}]);if(!op)continue;out.push(authoritativeFeedItem(op,{id:row.id,lastVerifiedAt:row.lastVerifiedAt??null,featured:!!row.featured,countryFocus:Array.isArray(row.countryFocus)?row.countryFocus:[],details,sourceUrl:row.sourceUrl??null,sourceName:row.sourceName??null,verificationStatus:row.verificationStatus,applicationStatus:row.applicationStatus,statusCheckedAt:row.statusCheckedAt,statusEvidenceUrl:row.statusEvidenceUrl,opensAt:row.opensAt,deadlineAt:row.deadlineAt,deadlineTimezone:row.deadlineTimezone,deadlineStatus:row.deadlineStatus,currentCycleLabel:row.currentCycleLabel,applicationUrl:row.applicationUrl}));}return out;}
-  const{data,error}=await untyped.from("funding_opportunities").select("id, title, funder, type, summary, amount, opens, deadline, eligibility, url, tags, country_focus, details, featured, last_verified_at, source_url, source_name, verification_status, application_status, status_checked_at, status_evidence_url, opens_at, deadline_at, deadline_timezone, deadline_status, current_cycle_label, application_url").eq("status","published").order("featured",{ascending:false}).order("last_verified_at",{ascending:false,nullsFirst:false});if(error)throw error;const out:FeedItem[]=[];for(const row of Array.isArray(data)?data:[]){const details=(row.details&&typeof row.details==="object"?row.details:{}) as Record<string,unknown>;const[op]=parseOpportunities([{...details,title:row.title,funder:row.funder,type:row.type??undefined,summary:row.summary??"",amount:row.amount??"",opens:row.opens??"",deadline:row.deadline??"",eligibility:row.eligibility??"",url:row.url??"",tags:Array.isArray(row.tags)?row.tags:[]}]);if(!op)continue;out.push(authoritativeFeedItem(op,{id:row.id,lastVerifiedAt:row.last_verified_at??null,featured:!!row.featured,countryFocus:Array.isArray(row.country_focus)?row.country_focus:[],details,sourceUrl:row.source_url??null,sourceName:row.source_name??null,verificationStatus:row.verification_status,applicationStatus:row.application_status,statusCheckedAt:row.status_checked_at??null,statusEvidenceUrl:row.status_evidence_url??null,opensAt:row.opens_at??null,deadlineAt:row.deadline_at??null,deadlineTimezone:row.deadline_timezone??null,deadlineStatus:row.deadline_status,currentCycleLabel:row.current_cycle_label??null,applicationUrl:row.application_url??null}));}return out;}})}
+export function useFundingFeed(){const{user}=useAuth();const viaApi=useApiFor("funding");return useQuery<FeedItem[]>({queryKey:["funding","feed",user?.id],enabled:!!user,staleTime:5*60_000,queryFn:async()=>{
+  if(viaApi){const rows=await listCuratedFunding();const out:FeedItem[]=[];for(const row of rows){const details=(row.details&&typeof row.details==="object"?row.details:{}) as Record<string,unknown>;const op=readPublishedOpportunity(row,details);if(!op)continue;out.push(authoritativeFeedItem(op,{id:row.id,lastVerifiedAt:row.lastVerifiedAt??null,featured:!!row.featured,countryFocus:Array.isArray(row.countryFocus)?row.countryFocus:[],details,sourceUrl:row.sourceUrl??null,sourceName:row.sourceName??null,verificationStatus:row.verificationStatus,applicationStatus:row.applicationStatus,statusCheckedAt:row.statusCheckedAt,statusEvidenceUrl:row.statusEvidenceUrl,opensAt:row.opensAt,deadlineAt:row.deadlineAt,deadlineTimezone:row.deadlineTimezone,deadlineStatus:row.deadlineStatus,currentCycleLabel:row.currentCycleLabel,applicationUrl:row.applicationUrl}));}return out;}
+  const{data,error}=await untyped.from("funding_opportunities").select("id, title, funder, type, summary, amount, opens, deadline, eligibility, url, tags, country_focus, details, featured, last_verified_at, source_url, source_name, verification_status, application_status, status_checked_at, status_evidence_url, opens_at, deadline_at, deadline_timezone, deadline_status, current_cycle_label, application_url").eq("status","published").order("featured",{ascending:false}).order("last_verified_at",{ascending:false,nullsFirst:false});if(error)throw error;const out:FeedItem[]=[];for(const row of Array.isArray(data)?data:[]){const details=(row.details&&typeof row.details==="object"?row.details:{}) as Record<string,unknown>;const op=readPublishedOpportunity(row,details);if(!op)continue;out.push(authoritativeFeedItem(op,{id:row.id,lastVerifiedAt:row.last_verified_at??null,featured:!!row.featured,countryFocus:Array.isArray(row.country_focus)?row.country_focus:[],details,sourceUrl:row.source_url??null,sourceName:row.source_name??null,verificationStatus:row.verification_status,applicationStatus:row.application_status,statusCheckedAt:row.status_checked_at??null,statusEvidenceUrl:row.status_evidence_url??null,opensAt:row.opens_at??null,deadlineAt:row.deadline_at??null,deadlineTimezone:row.deadline_timezone??null,deadlineStatus:row.deadline_status,currentCycleLabel:row.current_cycle_label??null,applicationUrl:row.application_url??null}));}return out;}})}
 
 export interface FundingProfile {
   business_name:string|null;

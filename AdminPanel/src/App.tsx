@@ -48,7 +48,7 @@ const App = () => (
           <ScrollToTop />
           <Routes>
             <Route path="/admin" element={<AdminGuard><AdminLayout /></AdminGuard>}>
-              <Route index element={<AdminGuard require="admin"><AdminDashboard /></AdminGuard>} />
+              <Route index element={<AdminGuard require="admin" editorLanding><AdminDashboard /></AdminGuard>} />
               <Route path="resources" element={<AdminResources />} />
               <Route path="resources/new" element={<AdminResourceEdit />} />
               <Route path="resources/:id" element={<AdminResourceEdit />} />

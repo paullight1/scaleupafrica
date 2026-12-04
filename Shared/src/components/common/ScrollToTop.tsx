@@ -18,20 +18,21 @@ export function ScrollToTop() {
     prevPathname.current = pathname;
 
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
-      let frames = 0;
-      let raf = 0;
-      const tryScroll = () => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ block: "start" });
-          return;
-        }
-        // Retry for a handful of frames while lazy content mounts.
-        if (frames++ < 20) raf = requestAnimationFrame(tryScroll);
+      let id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* A literal percent is also valid in an element ID. */ }
+      const scrollToTarget = () => {
+        const target = document.getElementById(id);
+        if (!target) return false;
+        target.scrollIntoView({ block: "start" });
+        return true;
       };
-      raf = requestAnimationFrame(tryScroll);
-      return () => cancelAnimationFrame(raf);
+      if (scrollToTarget()) return;
+
+      // Subscription checks and lazy panels can finish well after the first paint.
+      const observer = new MutationObserver(() => { if (scrollToTarget()) observer.disconnect(); });
+      observer.observe(document.body, { childList: true, subtree: true });
+      const timeout = window.setTimeout(() => observer.disconnect(), 15000);
+      return () => { observer.disconnect(); window.clearTimeout(timeout); };
     }
 
     if (!pathnameChanged) return;

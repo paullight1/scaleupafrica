@@ -34,7 +34,7 @@ export function CouponRedeemCard({ onRedeemed }: { onRedeemed?: () => void }) {
         <Button type="submit" disabled={!code.trim() || mutation.isPending}>{mutation.isPending ? "Redeeming…" : "Redeem coupon"}</Button>
       </form>
       {mutation.isError && <p id={`${inputId}-error`} role="alert" className="mt-3 text-sm text-destructive-strong">{mutation.error instanceof Error ? mutation.error.message : "Couldn't redeem your coupon. Please try again."}</p>}
-      {mutation.data && <p role="status" className="mt-3 text-sm text-success-strong">{receiptExpired ? "You already redeemed this coupon. Its free access ended on " : mutation.data.already_redeemed ? "You already redeemed this coupon. Your access was granted until " : "Your membership is active until "}{new Date(mutation.data.access_expires_at).toLocaleString()}. {!mutation.data.already_redeemed && "Your 7 free days have been added."}</p>}
+      {mutation.data && <p role="status" className="mt-3 text-sm text-success-strong">{receiptExpired ? "You already redeemed this coupon. Its free access ended on " : mutation.data.already_redeemed ? "You already redeemed this coupon. Your access was granted until " : "Your membership is active until "}{new Date(mutation.data.access_expires_at).toLocaleString()}. {!receiptExpired && !mutation.data.already_redeemed && "Your 7 free days have been added."}</p>}
       <p className="mt-3 text-xs text-muted-foreground">Each coupon can be redeemed once per account. If you already have paid access, we add the free days to it.</p>
     </section>
   );

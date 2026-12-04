@@ -1,37 +1,35 @@
+import { ErrorState } from "@shared/components/common/ErrorState";
+import { CardSkeleton } from "@shared/components/common/LoadingState";
 import { OpportunityRow } from "./OpportunityRow";
 import { useSavedMap } from "./useSavedMap";
 
-/**
- * Pillar A "Saved by you". Kept calm per plan 03 §4: empty is a one-line hint,
- * not a full EmptyState. Errors are surfaced by the parent page, not here.
- */
 export function SavedOpportunities() {
   const { query, toggle, pending } = useSavedMap();
-  const saved = query.data ?? [];
+  const saved = (query.data ?? []).flatMap((row) => row.funding_opportunities ? [row.funding_opportunities] : []);
 
   return (
-    <section aria-labelledby="saved-heading" className="space-y-4">
+    <section id="saved-opportunities" aria-labelledby="saved-heading" className="scroll-mt-20 space-y-4">
       <h2 id="saved-heading" className="font-display text-xl font-semibold text-ink-strong">
-        Saved by you
+        Dashboard bookmarks
       </h2>
 
-      {saved.length === 0 ? (
+      {query.isPending ? <CardSkeleton lines={2} /> : query.isError ? (
+        <ErrorState compact title="Couldn't load saved opportunities" onRetry={() => query.refetch()} />
+      ) : saved.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          Nothing saved yet. Tap the bookmark on any opportunity.
+          {query.data?.length ? "Your saved listings are currently unavailable." : "Bookmark an opportunity on your dashboard to find it here."}
         </p>
       ) : (
         <div className="space-y-3">
-          {saved
-            .filter((s) => s.funding_opportunities)
-            .map((s) => (
-              <OpportunityRow
-                key={s.id}
-                opportunity={s.funding_opportunities!}
-                saved
-                onToggleSave={() => toggle(s.opportunity_id)}
-                savePending={pending}
-              />
-            ))}
+          {saved.map((opportunity) => (
+            <OpportunityRow
+              key={opportunity.id}
+              opportunity={opportunity}
+              saved
+              onToggleSave={() => toggle(opportunity.id)}
+              savePending={pending}
+            />
+          ))}
         </div>
       )}
     </section>

@@ -38,8 +38,8 @@ describe("OpportunityCard", () => {
     expect(screen.getByRole("button", { name: /show less/i })).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("keeps the official source visible while the card is collapsed", () => {
-    render(<OpportunityCard opportunity={opA} open={false} onToggle={() => {}} />);
+  it("keeps the verified official source visible while the card is collapsed", () => {
+    render(<OpportunityCard opportunity={opA} open={false} onToggle={() => {}} verificationStatus="verified" />);
     expect(screen.getByRole("link", { name: /official source/i })).toHaveAttribute("href", "https://alpha.example/");
   });
 

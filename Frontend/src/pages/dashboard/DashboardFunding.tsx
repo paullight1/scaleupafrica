@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ShieldAlert } from "lucide-react";
+import { Bookmark, ShieldAlert } from "lucide-react";
 import { useAuth } from "@shared/hooks/useAuth";
 import { useSubscription } from "@/lib/subscription";
 import { PageHeader } from "@shared/components/common/PageHeader";
@@ -36,7 +36,8 @@ export function DashboardFunding() {
     <div className="space-y-8">
       <PageHeader
         title="Funding radar"
-        subtitle="Curated opportunities for African SMEs, refreshed weekly."
+        subtitle="Find funding for your business and track your applications."
+        actions={status === "active" && <a className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium text-ink-strong hover:bg-secondary" href="#saved-opportunities"><Bookmark className="h-4 w-4" aria-hidden="true" />Dashboard bookmarks</a>}
       />
 
       <div className="flex items-start gap-2 rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs text-foreground/80">
@@ -67,7 +68,7 @@ export function DashboardFunding() {
           ) : teaserQ.isError || !teaserQ.data ? (
             null
           ) : (
-            <FundingTeaserPanel teaser={teaserQ.data} heading="Open right now" />
+            <FundingTeaserPanel teaser={teaserQ.data} />
           )}
           <FundingPaywall userEmail={user?.email ?? undefined} />
         </>

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { PartyPopper, Eye, ExternalLink } from "lucide-react";
 import { PageHeader } from "@shared/components/common/PageHeader";
@@ -30,7 +30,7 @@ export function DashboardProfile() {
   }, []);
 
   const [params, setParams] = useSearchParams();
-  const justPublished = params.get("published") === "1";
+  const [justPublished] = useState(() => params.get("published") === "1");
 
   const { data: profile, isPending, isError, refetch } = useMyProfile();
 
@@ -92,7 +92,7 @@ export function DashboardProfile() {
     <div className="space-y-8">
       {header}
 
-      {justPublished && (
+      {justPublished && profile.status === "active" && (
         <div
           role="status"
           className="flex items-start gap-3 rounded-xl bg-navy p-5 text-white shadow-medium"
@@ -107,31 +107,33 @@ export function DashboardProfile() {
         </div>
       )}
 
-      {/* Status strip: the two facts that answer "is this working?" */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface-subtle p-5">
-        <div>
+
+      <div className="flex flex-wrap items-center justify-between gap-5 rounded-xl border border-border bg-card p-5 shadow-soft sm:p-6">
+        <div className="min-w-0 flex-1">
+          <h2 className="mb-2 break-words font-display text-xl font-semibold text-ink-strong">{profile.business_name}</h2>
           <p className="font-display text-2xl font-semibold text-ink-strong tabular-nums">
             {completeness.percent}%
             <span className="ml-2 text-sm font-normal text-muted-foreground">complete</span>
           </p>
+          <div aria-hidden="true" className="my-3 h-1.5 max-w-sm overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-primary" style={{ width: `${completeness.percent}%` }} /></div>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Eye className="h-4 w-4" aria-hidden="true" />
             {profile.view_count} {profile.view_count === 1 ? "view" : "views"} since you published
           </p>
         </div>
-        <Button asChild variant="outline">
+        {profile.status === "active" && <Button asChild variant="outline">
           <Link to={publicProfilePath(profile)}>
             View public page
             <ExternalLink className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </Link>
-        </Button>
+        </Button>}
       </div>
 
       <section aria-labelledby="sections-heading">
-        <h2 id="sections-heading" className="sr-only">
+        <h2 id="sections-heading" className="mb-3 font-display text-lg font-semibold text-ink-strong">
           Profile sections
         </h2>
-        <ul className="space-y-3">
+        <ul className="grid gap-3 sm:grid-cols-2 [&_a]:h-full">
           {PROFILE_SECTIONS.map((section) => (
             <ProfileSectionRow key={section} section={section} gaps={gapsBySection(section)} />
           ))}
@@ -139,7 +141,7 @@ export function DashboardProfile() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <ShareLinkCard profile={profile} />
+        {profile.status === "active" && <ShareLinkCard profile={profile} />}
         <VisibilityCard profile={profile} />
       </div>
     </div>

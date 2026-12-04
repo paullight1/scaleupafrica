@@ -36,7 +36,7 @@ describe("OpportunityCard member workflow", () => {
   it("emits saved, preparing, applied and dismissed member-local state changes", () => {
     const onChange = vi.fn();
     render(<OpportunityCard opportunity={opportunity} opportunityId="00000000-0000-4000-8000-000000000001" open={false} onToggle={() => {}} eligibilityStatus="eligible" memberState={null} onMemberStateChange={onChange} />);
-    fireEvent.click(screen.getByRole("button", { name: /^Save$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Save to tracker$/i }));
     fireEvent.click(screen.getByRole("button", { name: /I'm preparing/i }));
     fireEvent.click(screen.getByRole("button", { name: /^Applied$/i }));
     fireEvent.click(screen.getByRole("button", { name: /Not relevant/i }));

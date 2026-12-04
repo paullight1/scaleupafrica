@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { CalendarClock, ArrowRight } from "lucide-react";
+import { CalendarClock, ArrowRight, ExternalLink } from "lucide-react";
+import { sanitizeUrl } from "@/lib/url";
 import { cn } from "@shared/lib/utils";
-import { closingSoon, daysUntilDeadline } from "@/lib/dashboard/deadline";
+import { verifiedUpcomingDeadlines } from "@/lib/dashboard/deadline";
 import { DASHBOARD_FUNDING } from "@/lib/dashboard/routes";
 import type { FundingOpportunity } from "@/lib/dashboard/types";
 
@@ -21,15 +22,15 @@ export function ClosingSoonCard({
   feed: FundingOpportunity[];
   withinDays?: number;
 }) {
-  const urgent = closingSoon(feed, withinDays).slice(0, 3);
+  const urgent = verifiedUpcomingDeadlines(feed, withinDays).slice(0, 3);
   if (urgent.length === 0) return null;
 
   return (
     <section
       aria-labelledby="closing-soon-heading"
-      className="rounded-xl border border-primary/30 bg-primary/5 p-6"
+      className="rounded-xl border border-border bg-card shadow-soft"
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3.5 sm:px-6">
         <CalendarClock className="h-4 w-4 text-primary-dark" aria-hidden="true" />
         <h2
           id="closing-soon-heading"
@@ -39,18 +40,20 @@ export function ClosingSoonCard({
         </h2>
       </div>
 
-      <ul className="mt-4 space-y-3">
-        {urgent.map((o) => {
-          const days = daysUntilDeadline(o.deadline) ?? 0;
+      <ul className="divide-y divide-border px-4 sm:px-6">
+        {urgent.map(({ item: o, days }) => {
+          const source = sanitizeUrl(o.source_url);
           return (
-            <li key={o.id} className="flex items-center gap-3">
+            <li key={o.id} className="flex items-start justify-between gap-3 py-3.5">
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-ink-strong">{o.title}</p>
-                <p className="truncate text-sm text-muted-foreground">{o.funder}</p>
+                <p className="break-words font-semibold leading-snug text-ink-strong">
+                  {source ? <a href={source} target="_blank" rel="noopener noreferrer" className="hover:underline">{o.title} <ExternalLink className="inline h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" /></a> : o.title}
+                </p>
+                <p className="mt-1 break-words text-sm leading-relaxed text-muted-foreground">{o.funder}{o.deadline && <> · {o.deadline}</>}</p>
               </div>
               <span
                 className={cn(
-                  "whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold",
+                  "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold",
                   days <= 7
                     ? "bg-destructive/10 text-destructive-strong"
                     : "bg-card text-muted-foreground",
@@ -65,7 +68,7 @@ export function ClosingSoonCard({
 
       <Link
         to={DASHBOARD_FUNDING}
-        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-navy-light dark:text-primary"
+        className="flex min-h-11 items-center gap-1.5 rounded-b-xl border-t border-border bg-surface-subtle px-4 py-2 text-sm sm:px-6 font-semibold text-navy hover:text-navy-light dark:text-primary"
       >
         Open the funding radar
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

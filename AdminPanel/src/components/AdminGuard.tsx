@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import { ReactNode } from "react";
 import { useAuth } from "@shared/hooks/useAuth";
 import { useRole } from "@shared/hooks/useRole";
@@ -22,9 +23,11 @@ import { AdminAuthFrame, AdminSignIn } from "./AdminSignIn";
 const AdminGuard = ({
   children,
   require = "staff",
+  editorLanding = false,
 }: {
   children: ReactNode;
   require?: "staff" | "admin";
+  editorLanding?: boolean;
 }) => {
   const { user, loading: authLoading } = useAuth();
   const { isAdmin, isStaff, loading: roleLoading } = useRole();
@@ -65,6 +68,7 @@ const AdminGuard = ({
 
   const allowed = require === "admin" ? isAdmin : isStaff;
 
+  if (!allowed && editorLanding && isStaff) return <Navigate to="/admin/resources" replace />;
   if (!allowed) {
     return <AccessDenied email={user.email} />;
   }

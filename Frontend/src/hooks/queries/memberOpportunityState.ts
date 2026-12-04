@@ -47,7 +47,7 @@ export function buildMemberOpportunityMutation(
   return {
     opportunity_id: input.opportunityId,
     state: input.state,
-    note: input.note?.trim().slice(0, 2000) || null,
+    ...(input.note !== undefined ? { note: input.note?.trim().slice(0, 2000) || null } : {}),
     ...(input.state === "applied" ? { applied_at: now.toISOString() } : {}),
     updated_at: now.toISOString(),
   };

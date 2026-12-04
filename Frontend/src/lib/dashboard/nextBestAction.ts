@@ -25,7 +25,7 @@ export interface NextBestActionInput {
    */
   subscriptionActive: boolean | "unknown";
   completeness: CompletenessResult;
-  savedCount: number;
+  savedCount: number | null;
   feedNewCount: number;
 }
 
@@ -57,8 +57,8 @@ export function nextBestActions(input: NextBestActionInput): Action[] {
     if (profile.status === "hidden") {
       actions.push({
         key: "unhide-profile",
-        title: "Your profile is hidden from the directory — make it visible",
-        why: "Hidden profiles don't appear to funders or partners.",
+        title: "Manage profile visibility",
+        why: "Your profile is hidden from the directory.",
         href: DASHBOARD_PROFILE,
       });
     }
@@ -69,8 +69,8 @@ export function nextBestActions(input: NextBestActionInput): Action[] {
   if (subscriptionActive === false) {
     actions.push({
       key: "unlock-radar",
-      title: "Unlock the full funding radar",
-      why: "Members get every opportunity in full, plus AI deep search.",
+      title: "See membership options",
+      why: "Membership includes funding details and application links.",
       href: DASHBOARD_ACCOUNT_BILLING,
     });
   }
@@ -79,8 +79,8 @@ export function nextBestActions(input: NextBestActionInput): Action[] {
   if (feedNewCount > 0) {
     actions.push({
       key: "review-new",
-      title: `${feedNewCount} new ${feedNewCount === 1 ? "opportunity" : "opportunities"} this week — review and save the ones that fit`,
-      why: "Fresh opportunities are added to the curated feed regularly.",
+      title: "Open Funding Radar",
+      why: `Funding Radar added ${feedNewCount} new ${feedNewCount === 1 ? "listing" : "listings"} in the past seven days.`,
       href: DASHBOARD_FUNDING,
     });
   }
@@ -89,17 +89,21 @@ export function nextBestActions(input: NextBestActionInput): Action[] {
   if (savedCount === 0) {
     actions.push({
       key: "save-first",
-      title: "Save your first opportunity so you never lose the link",
-      why: "Bookmark any opportunity to keep it one tap away.",
+      title: "Explore funding",
+      why: "Save opportunities you want to revisit.",
       href: DASHBOARD_FUNDING,
     });
   }
 
   // 7. Fallback — share loop
+  if (profile?.status === "flagged") {
+    actions.push({ key: "review-profile", title: "View profile status", why: "Your directory profile is under review.", href: DASHBOARD_PROFILE });
+    return actions;
+  }
   actions.push({
     key: "share-profile",
-    title: "Share your profile link on WhatsApp",
-    why: "The fastest way to get seen is to send your link to your network.",
+    title: "Share your profile",
+    why: "Share your directory listing with customers and partners.",
     href: DASHBOARD_PROFILE,
   });
 

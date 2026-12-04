@@ -12,8 +12,6 @@ export interface DashboardNavItem {
   icon: LucideIcon;
   /** Match the route exactly (index route). */
   end?: boolean;
-  /** Carries the "new this week" dot. */
-  badge?: boolean;
 }
 
 /**
@@ -26,12 +24,11 @@ export interface DashboardNavItem {
  *
  * The old "Activity" tab is gone: it re-derived Home's data, and its only unique
  * content (onboarding, profile views) now sits where it is actionable — on Home
- * and on Profile respectively. The new-this-week dot moved from Home to Funding,
- * where the opportunities it counts actually live.
+ * and on Profile respectively.
  */
 export const DASHBOARD_NAV: DashboardNavItem[] = [
   { to: DASHBOARD_HOME, label: "Home", icon: Home, end: true },
-  { to: DASHBOARD_FUNDING, label: "Funding", icon: Compass, badge: true },
+  { to: DASHBOARD_FUNDING, label: "Funding", icon: Compass },
   { to: DASHBOARD_PROFILE, label: "My profile", icon: Store },
   { to: DASHBOARD_ACCOUNT, label: "Account", icon: Settings },
 ];

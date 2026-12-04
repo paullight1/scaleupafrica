@@ -36,7 +36,7 @@ const untypedDb = supabase as unknown as { from: (table: string) => UntypedQuery
 export const qk = {
   myProfile: (uid: string) => ["profile", "me", uid] as const,
   mySubscription: (uid: string) => ["subscription", "me", uid] as const,
-  fundingFeed: () => ["funding", "feed"] as const,
+  fundingFeed: (uid: string) => ["funding", "dashboard-feed", uid] as const,
   fundingTeaser: () => ["funding", "teaser"] as const,
   savedOpps: (uid: string) => ["funding", "saved", uid] as const,
   myPreferences: (uid: string) => ["preferences", "me", uid] as const,
@@ -49,6 +49,7 @@ export function useMyProfile(): UseQueryResult<Profile | null> {
   return useQuery({
     queryKey: qk.myProfile(uid),
     enabled: !!user,
+    retry: 1,
     staleTime: 60_000,
     queryFn: async (): Promise<Profile | null> => {
       if (viaApi) return (await getMyProfile()) as unknown as Profile | null;
@@ -104,10 +105,12 @@ export function useMySubscription(): UseQueryResult<Subscription | null> {
   });
 }
 
-export function useFundingFeed(): UseQueryResult<FundingOpportunity[]> {
+export function useFundingFeed(enabled: boolean): UseQueryResult<FundingOpportunity[]> {
+  const { user } = useAuth();
   const viaApi = useApiFor("funding");
   return useQuery({
-    queryKey: qk.fundingFeed(),
+    queryKey: qk.fundingFeed(user?.id ?? ""),
+    enabled: enabled && !!user,
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<FundingOpportunity[]> => {
       if (viaApi) {
@@ -117,6 +120,10 @@ export function useFundingFeed(): UseQueryResult<FundingOpportunity[]> {
           summary: r.summary, amount: r.amount, opens: r.opens, deadline: r.deadline,
           eligibility: r.eligibility, url: r.url, tags: r.tags, country_focus: r.countryFocus,
           featured: r.featured, last_verified_at: r.lastVerifiedAt, details: r.details, status: "published",
+          source_url: r.sourceUrl, source_name: r.sourceName, verification_status: r.verificationStatus,
+          application_status: r.applicationStatus, status_checked_at: r.statusCheckedAt,
+          application_url: r.applicationUrl, deadline_at: r.deadlineAt, deadline_status: r.deadlineStatus,
+          deadline_timezone: r.deadlineTimezone,
         })) as unknown as FundingOpportunity[];
       }
       const { data, error } = await supabase.from("funding_opportunities").select("*").eq("status", "published").order("featured", { ascending: false }).order("created_at", { ascending: false }).limit(100);

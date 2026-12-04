@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Lock, Compass } from "lucide-react";
 import { Button } from "@shared/components/ui/button";
 import { Badge } from "@shared/components/ui/badge";
-import { deadlineLabel } from "@/lib/dashboard/deadline";
 import { DASHBOARD_ACCOUNT_BILLING } from "@/lib/dashboard/routes";
 import type { FundingTeaser } from "@/lib/dashboard/types";
 
@@ -20,7 +19,7 @@ import type { FundingTeaser } from "@/lib/dashboard/types";
  */
 export function FundingTeaserPanel({
   teaser,
-  heading = "This week's funding",
+  heading = "Funding preview",
 }: {
   teaser: FundingTeaser;
   heading?: string;
@@ -45,31 +44,26 @@ export function FundingTeaserPanel({
         // prepared" is the truth rather than an RLS artefact.
         <div className="px-6 py-8 text-center">
           <p className="text-sm text-muted-foreground">
-            The first curated batch is being verified. Members are emailed as soon as it lands.
+            There are no published opportunities to preview yet.
           </p>
         </div>
       ) : (
         <ul className="divide-y divide-border">
           {items.map((o) => {
-            const closes = deadlineLabel(o.deadline);
             return (
-              <li key={o.id} className="flex items-center gap-3 px-6 py-4">
+              <li key={o.id} className="flex items-start gap-3 px-4 py-4 sm:px-6">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display text-base font-semibold text-ink-strong">
+                  <p className="break-words font-display text-base font-semibold text-ink-strong">
                     {o.title}
                   </p>
-                  <p className="mt-0.5 truncate text-sm text-muted-foreground">{o.funder}</p>
+                  <p className="mt-1 break-words text-sm text-muted-foreground">{o.funder}</p>
+                  {o.deadline && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Listed deadline: {o.deadline}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {o.type && (
                     <Badge variant="secondary" className="hidden capitalize sm:inline-flex">
                       {o.type}
                     </Badge>
-                  )}
-                  {closes && (
-                    <span className="whitespace-nowrap text-xs font-medium text-muted-foreground">
-                      {closes}
-                    </span>
                   )}
                   <Lock className="h-4 w-4 text-muted-foreground" aria-label="Members only" />
                 </div>

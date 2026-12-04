@@ -179,7 +179,7 @@ export function OpportunityCard({
 
   return (
     <article className="rounded-xl border border-border bg-card p-6 shadow-soft transition-colors hover:border-primary/40">
-      <div className="mb-3 flex items-start justify-between gap-4">
+      <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             {typeof matchScore === "number" && <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary-dark">{matchScore}% match</span>}
@@ -199,10 +199,10 @@ export function OpportunityCard({
             {o.type && <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">{o.type}</span>}
             {o.travel_component && <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary-dark"><Plane className="h-3 w-3" aria-hidden="true" /> Travel</span>}
           </div>
-          <h3 className="mb-1 font-display text-xl font-bold text-ink-strong">{o.title}</h3>
-          <p className="text-sm text-muted-foreground">by {o.funder}</p>
+          <h3 className="mb-1 break-words font-display text-xl font-bold text-ink-strong">{o.title}</h3>
+          <p className="break-words text-sm text-muted-foreground">by {o.funder}</p>
         </div>
-        {o.amount && <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark">{o.amount}</span>}
+        {o.amount && <span className="max-w-full break-words rounded-xl bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark sm:max-w-[40%] sm:shrink-0">{o.amount}</span>}
       </div>
 
       {matchReasons.length > 0 && (
@@ -260,14 +260,14 @@ export function OpportunityCard({
         )}
         {o.url && (
           <Button asChild variant={canApplyNow ? "outline" : "default"} size="sm">
-            <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" onClick={trackSourceClick}>{resolvedVerification === "unverified" ? "View source listing" : "Official source"} <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
+            <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" onClick={trackSourceClick}>{resolvedVerification === "verified" ? "Official source" : "View source listing"} <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" /></a>
           </Button>
         )}
       </div>
 
       {onMemberStateChange && opportunityId ? (
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-          <Button type="button" variant={memberState === "saved" ? "secondary" : "ghost"} size="sm" disabled={memberStatePending} onClick={() => onMemberStateChange("saved")}><Bookmark className="mr-1.5 h-4 w-4" />Save</Button>
+          <Button type="button" variant={memberState === "saved" ? "secondary" : "ghost"} aria-pressed={memberState === "saved"} size="sm" disabled={memberStatePending} onClick={() => onMemberStateChange("saved")}><Bookmark className="mr-1.5 h-4 w-4" />{memberState === "saved" ? "Saved to tracker" : "Save to tracker"}</Button>
           <Button type="button" variant={memberState === "preparing" ? "secondary" : "ghost"} size="sm" disabled={memberStatePending} onClick={() => onMemberStateChange("preparing")}><ClipboardCheck className="mr-1.5 h-4 w-4" />I'm preparing</Button>
           <Button type="button" variant={memberState === "applied" ? "secondary" : "ghost"} size="sm" disabled={memberStatePending} onClick={() => onMemberStateChange("applied")}>Applied</Button>
           {memberState === "applied" || memberState === "won" || memberState === "rejected" ? (

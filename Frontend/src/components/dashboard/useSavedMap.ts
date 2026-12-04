@@ -42,7 +42,7 @@ export function useSavedMap() {
   return {
     savedMap,
     toggle,
-    pending: save.isPending || unsave.isPending,
+    pending: saved.isPending || saved.isError || save.isPending || unsave.isPending,
     query: saved,
   };
 }

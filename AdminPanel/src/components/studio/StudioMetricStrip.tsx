@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { cn } from "@shared/lib/utils";
 
 export type StudioTone = "orange" | "cobalt" | "lime" | "navy";
@@ -18,63 +19,35 @@ export interface StudioMetricItem {
   icon: LucideIcon;
   tone?: StudioTone;
   onClick?: () => void;
+  to?: string;
   actionLabel?: string;
 }
 
-export function StudioMetricStrip({
-  items,
-  className,
-}: {
+export function StudioMetricStrip({ items, label = "Page summary", className }: {
   items: StudioMetricItem[];
+  label?: string;
   className?: string;
 }) {
   return (
-    <section
-      aria-label="Page summary"
-      className={cn("studio-metric-grid grid gap-3 sm:grid-cols-2 xl:grid-cols-4", className)}
-    >
-      {items.map(({ label, value, hint, icon: Icon, tone = "cobalt", onClick, actionLabel }) => (
+    <section aria-label={label} className={cn("studio-metric-grid grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4", className)}>
+      {items.map(({ label, value, hint, icon: Icon, tone = "cobalt", to, onClick, actionLabel }) => (
         <article
           key={label}
           className={cn(
-            "group relative min-h-36 overflow-hidden rounded-xl border p-5 shadow-soft",
+            "relative isolate flex min-w-0 flex-col overflow-hidden rounded-xl border p-3.5 shadow-soft sm:p-5",
+            (to || onClick) && "transition-shadow hover:shadow-medium focus-within:ring-2 focus-within:ring-ring",
             STUDIO_TONES[tone].card,
           )}
         >
-          <Icon
-            className={cn(
-              "pointer-events-none absolute -bottom-6 -right-4 h-28 w-28 stroke-[1.25] opacity-[0.11]",
-              STUDIO_TONES[tone].icon,
-            )}
-            aria-hidden="true"
-          />
-          {onClick ? (
-            <button
-              type="button"
-              aria-label={actionLabel ?? label}
-              className="relative z-10 flex h-full w-full flex-col items-start text-left outline-none after:absolute after:-inset-5 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-offset-2"
-              onClick={onClick}
-            >
-              <MetricContent label={label} value={value} hint={hint} />
-            </button>
-          ) : (
-            <div className="relative z-10 flex h-full flex-col items-start">
-              <MetricContent label={label} value={value} hint={hint} />
-            </div>
-          )}
+          <Icon className={cn("pointer-events-none absolute -bottom-3 -right-3 -z-10 h-16 w-16 stroke-[1.25] opacity-[0.14] sm:h-24 sm:w-24", STUDIO_TONES[tone].icon)} aria-hidden="true" />
+          <span className="text-sm font-medium leading-snug text-navy">{label}</span>
+          <span className="mt-1.5 break-words font-display text-2xl font-semibold leading-tight tracking-tight text-navy tabular-nums sm:text-3xl">{value}</span>
+          {hint && <span className="mt-auto pt-2 text-xs leading-snug text-navy-light">{hint}</span>}
+          {to && <Link to={to} className="absolute inset-0 rounded-xl" aria-label={actionLabel ?? label} />}
+          {onClick && !to && <button type="button" onClick={onClick} className="absolute inset-0 rounded-xl" aria-label={actionLabel ?? label} />}
         </article>
       ))}
     </section>
-  );
-}
-
-function MetricContent({ label, value, hint }: Pick<StudioMetricItem, "label" | "value" | "hint">) {
-  return (
-    <>
-      <span className="text-sm font-medium text-ink/70">{label}</span>
-      <span className="mt-2 font-display text-3xl font-bold tracking-tight text-ink-strong">{value}</span>
-      {hint ? <span className="mt-auto pt-3 text-xs font-medium text-ink/60">{hint}</span> : null}
-    </>
   );
 }
 

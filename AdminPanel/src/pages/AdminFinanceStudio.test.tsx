@@ -2,9 +2,11 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import AdminFunding from "./AdminFunding";
 import AdminPayments from "./AdminPayments";
+
+afterEach(() => vi.useRealTimers());
 
 const mutate = vi.fn();
 const reportRefetch = vi.fn();
@@ -146,6 +148,8 @@ describe("dashboard-style finance management", () => {
   });
 
   it("opens amount tracking and switches from monthly to lifetime reporting", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-20T12:00:00Z"));
     render(<AdminPayments />);
 
     expect(screen.queryByText("Healthy payments")).not.toBeInTheDocument();

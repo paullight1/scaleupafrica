@@ -17,6 +17,7 @@ vi.mock("@/hooks/queries/blog", () => ({
   useLatestPosts: () => ({ data: [], isPending: false, isError: false, refetch: vi.fn() }),
 }));
 vi.mock("@/hooks/queries/directory", () => ({
+  useOwnProfile: () => ({ data: null, isPending: false }),
   useDirectorySearch: () => ({ data: { pages: [{ rows: [] }] }, isLoading: false }),
 }));
 vi.mock("@/components/NewsletterSignup", () => ({ default: () => <div /> }));

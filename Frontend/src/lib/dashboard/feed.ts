@@ -6,7 +6,7 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 export function isNewThisWeek(o: { created_at: string }, now: number = Date.now()): boolean {
   const t = new Date(o.created_at).getTime();
   if (Number.isNaN(t)) return false;
-  return now - t < WEEK_MS;
+  return t <= now && now - t < WEEK_MS;
 }
 
 /** Count feed items created within the last 7 days. */

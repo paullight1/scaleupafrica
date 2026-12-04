@@ -1,3 +1,4 @@
+import { resolveFeedApplicationStatus, resolveFeedVerificationStatus } from "@/lib/funding/feedTrust";
 import type { FundingOpportunity } from "./types";
 
 /**
@@ -22,6 +23,15 @@ export function parseDeadline(raw: string | null | undefined): Date | null {
   // "Rolling", "Ongoing", "Varies" etc. are valid curator entries and are not
   // dates. Reject anything without a digit before handing it to Date.
   if (!/\d/.test(value)) return null;
+
+  // A date without a time is a calendar date in the reader's view. Parsing
+  // YYYY-MM-DD as UTC would move it to the previous day west of Greenwich.
+  const isoDay = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (isoDay) {
+    const [year, month, day] = isoDay.slice(1).map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+  }
 
   const t = Date.parse(value);
   if (Number.isNaN(t)) return null;
@@ -88,4 +98,22 @@ export function closingSoon<T extends Pick<FundingOpportunity, "deadline">>(
     .filter((x): x is { item: T; days: number } => x.days !== null && x.days >= 0 && x.days <= withinDays)
     .sort((a, b) => a.days - b.days)
     .map((x) => x.item);
+}
+
+/** Only current verified calls with an unambiguous, confirmed date belong in the deadline list. */
+export function verifiedUpcomingDeadlines(feed: FundingOpportunity[], withinDays: number, now = new Date()) {
+  return feed.flatMap((item) => {
+    if (item.deadline_status !== "confirmed") return [];
+    const verification = resolveFeedVerificationStatus(item.verification_status, item.source_url, item.last_verified_at, now);
+    const status = resolveFeedApplicationStatus(verification, item.application_status, item.status_checked_at, now, item.deadline_at);
+    if (status !== "open" && status !== "closing_soon") return [];
+    const raw = item.deadline_at || item.deadline?.trim();
+    if (!raw) return [];
+    // Unstructured editorial text can name several rounds or countries. Keep
+    // that wording on the listing without deriving one countdown from it.
+    if (!item.deadline_at && !/^(?:\d{4}-\d{2}-\d{2}|\d{1,2} [a-z]+ \d{4}|[a-z]+ \d{1,2},? \d{4})$/i.test(raw)) return [];
+    const days = daysUntilDeadline(raw, now.getTime());
+    if (days === null || days < 0 || days > withinDays) return [];
+    return [{ item, days, date: parseDeadline(raw)!.getTime() }];
+  }).sort((a, b) => a.date - b.date);
 }

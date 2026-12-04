@@ -1,176 +1,107 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bookmark, Eye, Store, type LucideIcon } from "lucide-react";
 import { isSubscriptionActive } from "@/lib/subscription";
 import { useAuth } from "@shared/hooks/useAuth";
 import { Button } from "@shared/components/ui/button";
 import { ErrorState } from "@shared/components/common/ErrorState";
 import { CardSkeleton } from "@shared/components/common/LoadingState";
-import {
-  useFundingFeed,
-  useFundingTeaser,
-  useMyProfile,
-  useMySubscription,
-  useSavedOpportunities,
-} from "@/hooks/queries/dashboard";
+import { useFundingFeed, useFundingTeaser, useMyProfile, useMySubscription, useSavedOpportunities } from "@/hooks/queries/dashboard";
 import { computeCompleteness } from "@/lib/dashboard/profileCompleteness";
 import { onboardingState } from "@/lib/dashboard/onboarding";
 import { nextBestActions } from "@/lib/dashboard/nextBestAction";
+import { countNewThisWeek } from "@/lib/dashboard/feed";
 import { OnboardingCard } from "@/components/dashboard/OnboardingCard";
 import { ClosingSoonCard } from "@/components/dashboard/ClosingSoonCard";
 import { MatchedOpportunities } from "@/components/dashboard/MatchedOpportunities";
 import { FundingTeaserPanel } from "@/components/dashboard/FundingTeaserPanel";
 import { FundingPaywall } from "@/components/funding/FundingPaywall";
+import { WorkspaceIllustration } from "@/components/dashboard/WorkspaceIllustration";
 import { DASHBOARD_FUNDING, DASHBOARD_PROFILE } from "@/lib/dashboard/routes";
 
-function greetingName(
-  profile: { founder_name: string | null; business_name: string } | null,
-  email: string | null | undefined,
-): string {
+function SummaryLink({ label, value, icon: Icon, to }: { label: string; value: string; icon: LucideIcon; to: string }) {
   return (
-    profile?.founder_name?.trim() ||
-    profile?.business_name?.trim() ||
-    email?.split("@")[0] ||
-    "there"
+    <Link to={to} className="group flex min-w-0 flex-col gap-1 px-3 py-3.5 first:rounded-bl-xl last:rounded-br-xl hover:bg-surface-subtle focus-visible:z-10 sm:px-6">
+      <span className="flex items-center gap-2 font-display text-xl font-semibold tabular-nums text-ink-strong sm:text-2xl">
+        <Icon className="hidden h-4 w-4 text-muted-foreground sm:block" aria-hidden="true" />{value}
+      </span>
+      <span className="text-xs font-medium leading-snug text-muted-foreground group-hover:underline sm:text-sm">{label}</span>
+    </Link>
   );
 }
 
-/**
- * Home — "what should I do right now?".
- *
- * Two shapes, one route. While the user still has activation steps left the
- * page is led by the single next step; once those are done it becomes a digest —
- * deadlines, matches, and a quiet line of numbers at the bottom.
- *
- * Two structural changes from the previous version worth knowing about:
- *
- * 1. NO PAGE-WIDE PENDING GATE. The old code blocked the whole page on
- *    `profile || subscription || feed`, so the greeting and the checklist — both
- *    of which need only the fast profile read — waited on the slowest call on
- *    the page. Each block now resolves independently.
- *
- * 2. The four-card stat row is gone from the top. Counts nobody acts on had the
- *    most valuable space on the page; they survive as one summary line.
- */
 export function DashboardHome() {
-  useEffect(() => {
-    document.title = "Home — Cresciva";
-  }, []);
+  useEffect(() => { document.title = "Home — Cresciva"; }, []);
 
   const { user } = useAuth();
   const profileQ = useMyProfile();
   const subQ = useMySubscription();
   const savedQ = useSavedOpportunities();
-  const feedQ = useFundingFeed();
+  const active = !subQ.isPending && !subQ.isError && isSubscriptionActive(subQ.data ?? null);
+  const membershipKnown = !subQ.isError && !subQ.isPending;
+  const feedQ = useFundingFeed(active);
+  const teaserQ = useFundingTeaser(membershipKnown && !active);
 
+  const profileKnown = !profileQ.isPending && !profileQ.isError;
   const profile = profileQ.data ?? null;
-  const subscription = subQ.data ?? null;
-  const active = isSubscriptionActive(subscription);
-
-  // TRUST-1: a failed subscription read is "unknown", never "inactive". A paying
-  // member on a flaky connection must never be pushed at the upgrade path.
-  const membership: "loading" | "error" | "active" | "inactive" = subQ.isPending
-    ? "loading"
-    : subQ.isError
-      ? "error"
-      : active
-        ? "active"
-        : "inactive";
-
-  const teaserQ = useFundingTeaser(membership === "inactive");
-
   const feed = feedQ.data ?? [];
-  const savedCount = savedQ.data?.length ?? 0;
+  const savedCount = savedQ.isError ? null : savedQ.data?.length ?? null;
   const onboarding = onboardingState(profile);
   const completeness = computeCompleteness(profile);
-
-  const actions = nextBestActions({
-    profile,
-    completeness,
-    subscriptionActive: membership === "error" ? "unknown" : active,
-    savedCount,
-    feedNewCount: 0,
-  });
-  // While onboarding owns the top of the page a second competing "do this next"
-  // is just noise — the hero action belongs to the digest shape only.
-  const hero = onboarding.complete ? actions[0] : null;
+  const name = profile?.founder_name?.trim() || profile?.business_name?.trim() || user?.email?.split("@")[0] || "there";
+  const hero = profileKnown && onboarding.complete ? nextBestActions({
+    profile, completeness, subscriptionActive: membershipKnown ? active : "unknown",
+    savedCount, feedNewCount: active ? countNewThisWeek(feed) : 0,
+  })[0] : null;
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-ink-strong md:text-3xl">
-          {onboarding.complete ? "Welcome back" : "Welcome"}, {greetingName(profile, user?.email)}.
-        </h1>
-        {hero && (
-          <div className="mt-4">
-            <Button asChild size="lg">
-              <Link to={hero.href}>{hero.title}</Link>
-            </Button>
-            <p className="mt-2 text-sm text-muted-foreground">{hero.why}</p>
+    <div className="space-y-6 sm:space-y-8">
+      <section aria-labelledby="member-greeting" className="rounded-xl border border-border bg-card shadow-soft">
+        <div className="relative isolate grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-x-2 overflow-hidden rounded-t-xl bg-navy p-5 sm:grid-cols-[minmax(0,1fr)_30%] sm:px-8 sm:py-7">
+          <div className="min-w-0">
+            {profile?.business_name && <p className="mb-2 break-words text-sm font-medium text-white/75">{profile.business_name}</p>}
+            <h1 id="member-greeting" className="break-words font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl xl:text-4xl">
+              {profileKnown && onboarding.complete ? "Welcome back" : "Welcome"}, {name}.
+            </h1>
           </div>
-        )}
-      </div>
+          <WorkspaceIllustration className="pointer-events-none row-span-1 w-full self-center sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:max-w-64 sm:justify-self-end" />
+          {hero ? (
+            <div className="col-span-2 mt-3 min-w-0 sm:col-span-1">
+              <p className="max-w-prose text-sm leading-relaxed text-white/80">{hero.why}</p>
+              <Button asChild className="mt-4 h-auto min-h-11 max-w-full whitespace-normal text-left">
+                <Link to={hero.href}>{hero.title}<ArrowRight aria-hidden="true" /></Link>
+              </Button>
+            </div>
+          ) : profileKnown && !onboarding.complete ? (
+            <p className="col-span-2 mt-2 text-sm leading-relaxed text-white/80 sm:col-span-1">
+              {onboarding.doneCount} of {onboarding.total} profile setup steps complete.
+            </p>
+          ) : null}
+        </div>
+        <div className="grid grid-cols-3 divide-x divide-border" aria-label="Your business summary">
+          <SummaryLink label="Profile views" value={profileKnown ? (profile?.view_count ?? 0).toLocaleString() : "—"} icon={Eye} to={DASHBOARD_PROFILE} />
+          <SummaryLink label="Profile complete" value={profileKnown ? `${completeness.percent}%` : "—"} icon={Store} to={DASHBOARD_PROFILE} />
+          <SummaryLink label="Bookmarks" value={savedCount?.toLocaleString() ?? "—"} icon={Bookmark} to={active ? `${DASHBOARD_FUNDING}#saved-opportunities` : DASHBOARD_FUNDING} />
+        </div>
+      </section>
 
-      {/* Activation — shown only until genuinely finished, then gone for good. */}
-      {profileQ.isPending ? (
-        <CardSkeleton lines={4} />
-      ) : (
-        !onboarding.complete && <OnboardingCard state={onboarding} />
-      )}
+      {profileQ.isPending ? <CardSkeleton lines={3} /> : profileQ.isError ? (
+        <ErrorState compact title="Couldn't load your business profile" onRetry={() => profileQ.refetch()} />
+      ) : !onboarding.complete && <OnboardingCard state={onboarding} />}
 
-      {/* Funding. Resolves independently of everything above. */}
-      {membership === "loading" ? (
-        <CardSkeleton lines={4} />
-      ) : membership === "error" ? (
-        <ErrorState
-          title="We couldn't confirm your membership"
-          message="This is a connection problem — your subscription is unaffected. Please retry."
-          onRetry={() => subQ.refetch()}
-        />
-      ) : membership === "inactive" ? (
-        teaserQ.isPending ? (
-          <CardSkeleton lines={4} />
-        ) : teaserQ.isError || !teaserQ.data ? (
+      {subQ.isPending ? <CardSkeleton lines={4} /> : subQ.isError ? (
+        <ErrorState compact title="We couldn't confirm your membership" message="Try again to load your membership details." onRetry={() => subQ.refetch()} />
+      ) : !active ? (
+        teaserQ.isPending ? <CardSkeleton lines={4} /> : teaserQ.isError || !teaserQ.data ? (
           <FundingPaywall userEmail={user?.email ?? undefined} />
-        ) : (
-          <FundingTeaserPanel teaser={teaserQ.data} />
-        )
-      ) : feedQ.isPending ? (
-        <CardSkeleton lines={4} />
-      ) : feedQ.isError ? (
-        <ErrorState title="Couldn't load opportunities" onRetry={() => feedQ.refetch()} />
+        ) : <FundingTeaserPanel teaser={teaserQ.data} />
+      ) : feedQ.isPending ? <CardSkeleton lines={4} /> : feedQ.isError ? (
+        <ErrorState compact title="Couldn't load opportunities" onRetry={() => feedQ.refetch()} />
       ) : (
         <>
           <ClosingSoonCard feed={feed} />
-          <MatchedOpportunities profile={profile} feed={feed} />
+          {profileKnown && <MatchedOpportunities profile={profile} feed={feed} />}
         </>
-      )}
-
-      {/* The numbers, demoted to one quiet line. Each links to the page where it
-          can actually be acted on. */}
-      {!profileQ.isPending && (
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-6 text-sm text-muted-foreground">
-          <Link to={DASHBOARD_PROFILE} className="font-medium text-foreground hover:underline">
-            {profile?.view_count ?? 0} profile {profile?.view_count === 1 ? "view" : "views"}
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link to={DASHBOARD_FUNDING} className="font-medium text-foreground hover:underline">
-            {savedQ.isError ? "—" : savedCount} saved
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link to={DASHBOARD_PROFILE} className="font-medium text-foreground hover:underline">
-            {completeness.percent}% complete
-          </Link>
-          {onboarding.complete && (
-            <Link
-              to={DASHBOARD_FUNDING}
-              className="ml-auto inline-flex items-center gap-1 font-semibold text-navy hover:text-navy-light dark:text-primary"
-            >
-              Funding radar
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
-        </p>
       )}
     </div>
   );

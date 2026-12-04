@@ -5,9 +5,12 @@ import {
   deadlineLabel,
   isClosingSoon,
   closingSoon,
+  verifiedUpcomingDeadlines,
 } from "../deadline";
 
 // Fixed "now" so these never depend on the day they run.
+import type { FundingOpportunity } from "../types";
+
 const NOW = new Date("2026-03-01T12:00:00Z").getTime();
 
 describe("parseDeadline", () => {
@@ -92,5 +95,26 @@ describe("closingSoon", () => {
     expect(ids).not.toContain("rolling");
     expect(ids).not.toContain("none");
     expect(ids).not.toContain("past");
+  });
+});
+
+
+describe("verifiedUpcomingDeadlines", () => {
+  const verified = {
+    id: "current", source_url: "https://funder.example/call", verification_status: "verified",
+    last_verified_at: new Date(NOW).toISOString(), status_checked_at: new Date(NOW).toISOString(),
+    application_status: "open", deadline_status: "confirmed", deadline: "2 March 2026", deadline_at: null,
+  } as FundingOpportunity;
+  it("preserves the official deadline wording and excludes uncertain or elapsed calls", () => {
+    const result = verifiedUpcomingDeadlines([
+      verified,
+      { ...verified, id: "expired-today", deadline_at: "2026-03-01T09:00:00Z" },
+      { ...verified, id: "closed", application_status: "closed" },
+      { ...verified, id: "unverified", verification_status: "unverified" },
+      { ...verified, id: "stale", status_checked_at: "2026-02-20T12:00:00Z" },
+      { ...verified, id: "unconfirmed-date", deadline_status: "unknown" },
+      { ...verified, id: "ambiguous", deadline: "03/04/2026" },
+    ], 21, new Date(NOW));
+    expect(result.map(({ item, days }) => [item.id, item.deadline, days])).toEqual([["current", "2 March 2026", 1]]);
   });
 });

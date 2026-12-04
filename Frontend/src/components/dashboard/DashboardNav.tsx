@@ -1,55 +1,29 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { cn } from "@shared/lib/utils";
 import { DASHBOARD_NAV } from "./navItems";
 
-/**
- * Left section-nav for the dashboard (md+). Sits beneath the global AppHeader
- * (from SiteLayout). Mobile destinations live in AppHeader's side drawer.
- */
-export function DashboardNav({ newCount = 0 }: { newCount?: number }) {
+export function DashboardNav() {
+  const { pathname } = useLocation();
   return (
-    <aside className="hidden md:block">
-      <nav aria-label="Dashboard sections" className="sticky top-24 space-y-1">
-        {DASHBOARD_NAV.map((item) => {
-          const Icon = item.icon;
-          const showDot = !!item.badge && newCount > 0;
-          return (
+    <aside className="min-w-0 lg:sticky lg:top-24">
+      <nav aria-label="Dashboard sections" className="rounded-xl border border-border bg-card p-1 shadow-soft lg:p-2">
+        <p className="hidden px-3 pb-2 pt-3 text-xs font-semibold text-muted-foreground lg:block">My dashboard</p>
+        <div className="grid grid-cols-4 gap-0.5 lg:grid-cols-1 lg:gap-1">
+          {DASHBOARD_NAV.map(({ to, end, icon: Icon, label }) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                cn(
-                  "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  isActive
-                    ? "bg-primary/10 text-ink-strong font-semibold"
-                    : "text-foreground hover:bg-secondary",
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "h-5 w-0.5 rounded-full",
-                      isActive ? "bg-primary" : "bg-transparent",
-                    )}
-                  />
-                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span className="flex-1">{item.label}</span>
-                  {showDot && (
-                    <span
-                      className="h-2 w-2 rounded-full bg-primary"
-                      aria-label={`${newCount} new this week`}
-                    />
-                  )}
-                </>
+              key={to}
+              to={end && pathname === to + "/" ? pathname : to}
+              end={end}
+              className={({ isActive }) => cn(
+                "flex min-h-11 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-lg px-1 py-1.5 text-xs font-medium transition-colors min-[480px]:flex-row min-[540px]:gap-2 min-[540px]:text-sm lg:justify-start lg:px-3",
+                isActive ? "bg-navy text-white" : "text-foreground hover:bg-secondary",
               )}
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {label}
             </NavLink>
-          );
-        })}
+          ))}
+        </div>
       </nav>
     </aside>
   );

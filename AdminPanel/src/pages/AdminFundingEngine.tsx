@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Activity, AlertTriangle, CheckCircle2, CircleHelp, Clock3, Database, ExternalLink, Link2, Play, Plus, RefreshCw, Server, Sparkles, X } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, CircleHelp, Clock3, Database, ExternalLink, Link2, Play, Plus, RefreshCw, Server, Cpu, X } from "lucide-react";
 import { SEO } from "@shared/components/common/SEO";
 import { PageHeader } from "@shared/components/common/PageHeader";
 import { ErrorState } from "@shared/components/common/ErrorState";
@@ -303,7 +303,7 @@ export default function AdminFundingEngine() {
     <div className="grid gap-4 sm:grid-cols-3">
       <StatusCard icon={Server} label="Engine API" value={runtime} healthy />
       <StatusCard icon={Database} label="Engine database" value={databaseHealthy ? "Connected" : "Needs attention"} healthy={databaseHealthy} />
-      <StatusCard icon={Sparkles} label="AI enrichment" value={aiHealthy ? "Configured" : "Needs attention"} healthy={aiHealthy} />
+      <StatusCard icon={Cpu} label="AI enrichment" value={aiHealthy ? "Configured" : "Needs attention"} healthy={aiHealthy} />
     </div>
 
     <section className="rounded-xl border border-border bg-card p-5 shadow-soft">

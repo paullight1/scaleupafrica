@@ -1,6 +1,9 @@
 import { classifyFundingSurface, type FundingSurface, type PrimaryFundingGateInput } from "@/lib/funding/primaryFundingGate";
 
+export type FundingRadarView = FundingSurface | "tracker";
+
 export interface FundingRadarTabItem {
+  tracked?: boolean;
   id: string;
   gate: PrimaryFundingGateInput;
 }

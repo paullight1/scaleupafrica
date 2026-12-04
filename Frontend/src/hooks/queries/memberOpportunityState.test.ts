@@ -48,6 +48,13 @@ describe("member opportunity workflow mutation contract", () => {
     });
   });
 
+  it("keeps notes on a state change and clears them when explicitly requested", () => {
+    const transition = { opportunityId, state: "preparing" } as const;
+    expect(buildMemberOpportunityMutation(transition)).not.toHaveProperty("note");
+    expect(buildMemberOpportunityMutation({ ...transition, note: "" })).toHaveProperty("note", null);
+    expect(buildMemberOpportunityMutation({ ...transition, note: "  Check terms  " })).toHaveProperty("note", "Check terms");
+  });
+
   it("dismissed remains a member-state mutation and cannot contain canonical funding fields", () => {
     const result = payload("dismissed");
     expect(result.state).toBe("dismissed");

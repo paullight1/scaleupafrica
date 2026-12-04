@@ -10,7 +10,7 @@ import { FundingIssueReport } from "@/components/funding/FundingIssueReport";
 import { FundingSearch } from "@/components/funding/FundingSearch";
 import { BusinessEnrichmentPanel } from "@/components/funding/BusinessEnrichmentPanel";
 import { FundingRadarTabs } from "@/components/funding/FundingRadarTabs";
-import type { FundingRadarTabItem } from "@/components/funding/fundingRadarTabs.utils";
+import type { FundingRadarTabItem, FundingRadarView } from "@/components/funding/fundingRadarTabs.utils";
 import { FundingProfilePrompt } from "@/components/funding/FundingProfilePrompt";
 import { FundingNotificationPreferences } from "@/components/funding/FundingNotificationPreferences";
 import { useFundingFeed, useFundingProfile, type FeedItem } from "@/hooks/queries/funding";
@@ -31,7 +31,7 @@ import {
   type FundingSurface,
   type PrimaryFundingGateInput,
 } from "@/lib/funding/primaryFundingGate";
-import { Bell, Telescope } from "lucide-react";
+import { Bell, ChevronDown, Telescope } from "lucide-react";
 
 function matches(item: FeedItem, q: string): boolean {
   if (!q) return true;
@@ -87,12 +87,13 @@ function toRecommendationInput(item: FeedItem) {
   };
 }
 
-function surfaceDescription(surface: FundingSurface): string {
+function surfaceDescription(surface: FundingRadarView): string {
   switch (surface) {
-    case "open_for_you": return "Verified, current opportunities where your known eligibility passes the primary gate.";
-    case "closing_soon": return "Your verified eligible opportunities with source-confirmed deadlines within 14 days.";
-    case "watchlist": return "Verified opportunities worth watching because they are upcoming, paused, stale, unknown, or need more eligibility details.";
-    case "explore": return "Browse funding listings from public sources and other discoveries. Check each source for current availability and eligibility.";
+    case "tracker": return "Listings you saved and applications you are following.";
+    case "open_for_you": return "Verified open calls that match your eligibility details.";
+    case "closing_soon": return "Verified calls that match your profile and close within 14 days.";
+    case "watchlist": return "Calls awaiting an intake update or more information about your eligibility.";
+    case "explore": return "Browse other listings and check the funder’s terms.";
   }
 }
 
@@ -112,7 +113,7 @@ export function FundingWorkspace() {
   const [filter, setFilter] = useState("");
   const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
   const [showDeepSearch, setShowDeepSearch] = useState(false);
-  const [surface, setSurface] = useState<FundingSurface>("open_for_you");
+  const [surface, setSurface] = useState<FundingRadarView>("open_for_you");
 
   const items = useMemo(() => feed.data ?? [], [feed.data]);
   const profile = profileQuery.data ?? null;
@@ -158,13 +159,25 @@ export function FundingWorkspace() {
     });
   }, [effectiveProfile, items]);
 
-  const tabItems = useMemo<FundingRadarTabItem[]>(() => evaluated.map(({ item, gate }) => ({ id: item.id, gate })), [evaluated]);
   const memberStateByOpportunity = useMemo(() => {
     const map = new Map<string, MemberOpportunityState>();
     for (const row of memberStateQuery.data ?? []) map.set(row.opportunityId, row);
     return map;
   }, [memberStateQuery.data]);
-  const surfaceItems = useMemo(() => evaluated.filter((entry) => entry.surfaces.includes(surface)).sort(sortSurface), [evaluated, surface]);
+  const trackedIds = useMemo(() => new Set(
+    (memberStateQuery.data ?? []).filter((row) => row.state !== "dismissed").map((row) => row.opportunityId),
+  ), [memberStateQuery.data]);
+  const tabItems = useMemo<FundingRadarTabItem[]>(() => evaluated.map(({ item, gate }) => ({
+    id: item.id, gate, tracked: trackedIds.has(item.id),
+  })), [evaluated, trackedIds]);
+  const surfaceItems = useMemo(() => {
+    if (surface === "tracker") {
+      return evaluated.filter(({ item }) => trackedIds.has(item.id)).sort((a, b) =>
+        (memberStateByOpportunity.get(b.item.id)?.updatedAt ?? "").localeCompare(memberStateByOpportunity.get(a.item.id)?.updatedAt ?? ""),
+      );
+    }
+    return evaluated.filter((entry) => entry.surfaces.includes(surface)).sort(sortSurface);
+  }, [evaluated, surface, trackedIds, memberStateByOpportunity]);
   const exploreCount = evaluated.filter((entry) => entry.surfaces.includes("explore")).length;
   const filtered = useMemo(() => surfaceItems.filter(({ item }) => matches(item, filter)), [surfaceItems, filter]);
 
@@ -201,78 +214,88 @@ export function FundingWorkspace() {
   if (feed.isError) return <ErrorState title="We couldn't load the funding feed" message="This is a connection problem. Your membership is unaffected — please retry." onRetry={() => feed.refetch()} />;
   if (memberStateQuery.isError) return <ErrorState title="We couldn't load your funding workflow" message="Your opportunity data is still intact. Retry before changing saved/application states." onRetry={() => memberStateQuery.refetch()} />;
 
-  const enrichmentPrompt = !identityQuery.isPending && !identity ? <BusinessEnrichmentPanel initialBusinessName={profile?.business_name} /> : null;
+  if (profileQuery.isError) return <ErrorState compact title="Couldn't load your funding profile" onRetry={() => profileQuery.refetch()} />;
+  if (identityQuery.isError) return <ErrorState compact title="Couldn't load your business identity" onRetry={() => identityQuery.refetch()} />;
+  if (profileQuery.isPending || identityQuery.isPending) return <OpportunityCardSkeletonList count={2} />;
+
+  const enrichmentPrompt = !identity ? <BusinessEnrichmentPanel initialBusinessName={profile?.business_name} /> : null;
   if (!effectiveProfile) {
     return <div className="space-y-6">{enrichmentPrompt}<div className="rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">Confirm your organisation or enter your business details before Cresciva assigns eligibility-based funding recommendations.</div><FundingSearch /></div>;
   }
 
   return (
     <div className="space-y-8">
-      {enrichmentPrompt}
       <FundingRadarTabs items={tabItems} active={surface} onChange={setSurface} />
+      <section id="funding-view" role="tabpanel" aria-labelledby={`funding-tab-${surface}`} className="space-y-4" tabIndex={0}>
+        <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-ink-strong">{surface === "open_for_you" ? "Open for you" : surface === "closing_soon" ? "Closing soon" : surface === "watchlist" ? "Watchlist" : surface === "tracker" ? "My tracker" : "Explore"}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{surfaceDescription(surface)}</p>
+            </div>
+            <Button variant="outline" onClick={() => setShowDeepSearch((value) => !value)} aria-expanded={showDeepSearch}><Telescope className="mr-2 h-4 w-4" aria-hidden="true" />{showDeepSearch ? "Hide opportunity search" : "Opportunity search"}</Button>
+          </div>
+          <div className="mt-4 w-full sm:max-w-sm"><label htmlFor="funding-feed-filter" className="sr-only">Filter this Funding Radar view</label><Input id="funding-feed-filter" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter by keyword, funder or tag…" className="h-11" /></div>
+        </div>
+
+        {showDeepSearch ? <div className="rounded-xl border border-border bg-surface-subtle p-6"><h2 className="mb-1 font-display text-lg font-semibold text-ink-strong">Opportunity search</h2><p className="mb-5 text-sm text-muted-foreground">Search the Cresciva feed and see any AI discoveries labelled separately.</p><FundingSearch /></div> : null}
+
+        <div aria-live="polite" className="sr-only">{filtered.length} {filtered.length === 1 ? "opportunity" : "opportunities"} shown.</div>
+
+        {setMemberState.isError && <p role="alert" className="rounded-lg border border-destructive/40 bg-card p-3 text-sm text-destructive-strong">Your workflow update could not be saved. Select the action again to retry.</p>}
+        {surfaceItems.length === 0 && surface === "tracker" ? (
+          <EmptyState illustration="empty-funding" title="Your tracker is empty" description="Save a listing or mark an application as preparing to find it here." />
+        ) : surfaceItems.length === 0 && surface === "open_for_you" ? (
+          <EmptyState variant="search" title="No verified open matches right now" description="Check the Watchlist for upcoming calls or listings that need more eligibility details." action={exploreCount > 0 ? { label: `Explore ${exploreCount} ${exploreCount === 1 ? "opportunity" : "opportunities"}`, onClick: () => setSurface("explore") } : { label: "Review Watchlist", onClick: () => setSurface("watchlist") }} />
+        ) : surfaceItems.length === 0 ? (
+          <EmptyState variant="search" title={surface === "closing_soon" ? "Nothing is closing soon for you right now" : surface === "watchlist" ? "Your Watchlist is clear" : "Nothing else to explore right now"} description={surface === "closing_soon" ? "This view only contains verified eligible opportunities whose confirmed deadline is within 14 days." : surface === "watchlist" ? "Upcoming, uncertain, stale, paused and eligibility-incomplete verified opportunities will appear here." : "New funding listings will appear here as sources are checked. You can also try Opportunity search."} />
+        ) : filtered.length === 0 ? (
+          <EmptyState variant="search" title="No opportunities match that filter" description="Try another keyword or funder." action={{ label: "Clear filter", onClick: () => setFilter("") }} />
+        ) : (
+          <div className="grid gap-6">
+            {filtered.map(({ item, recommendation }) => {
+              const memberState = memberStateByOpportunity.get(item.id);
+              return (
+                <div key={item.id}>
+                  <OpportunityCard
+                    opportunity={item}
+                    opportunityId={item.id}
+                    open={openKeys.has(item.id)}
+                    onToggle={() => toggle(item.id)}
+                    lastVerifiedAt={item.lastVerifiedAt}
+                    verificationStatus={item.verificationStatus}
+                    applicationStatus={recommendation.applicationStatus}
+                    statusCheckedAt={item.statusCheckedAt}
+                    applicationUrl={item.applicationUrl}
+                    deadlineAt={item.deadlineAt}
+                    deadlineStatus={item.deadlineStatus}
+                    primaryApplyEligible={recommendation.primaryApplyEligible}
+                    matchScore={recommendation.matchScore}
+                    confidenceScore={recommendation.confidenceScore}
+                    matchReasons={recommendation.reasons}
+                    eligibilityStatus={recommendation.eligibilityStatus}
+                    eligibilityBlockers={recommendation.blockers}
+                    missingInformation={recommendation.missingInformation}
+                    memberState={memberState?.state ?? null}
+                    onMemberStateChange={(state) => setWorkflowState(item.id, state)}
+                    memberStatePending={setMemberState.isPending}
+                  />
+                  <FundingIssueReport opportunityId={item.id} />
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       <FundingProfilePrompt profile={effectiveProfile} />
 
-      <details className="rounded-xl border border-border bg-card p-5 shadow-soft">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-ink-strong"><Bell className="h-4 w-4 text-primary-dark" aria-hidden="true" />Funding alerts</summary>
+      <details className="group rounded-xl border border-border bg-card px-5 py-2 shadow-soft">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-ink-strong"><Bell className="h-4 w-4 text-primary-dark" aria-hidden="true" />Funding alerts<ChevronDown className="ml-auto h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
         <div className="mt-4"><FundingNotificationPreferences /></div>
       </details>
 
-      <div className="rounded-xl border border-border bg-card p-5 shadow-soft">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-ink-strong">{surface === "open_for_you" ? "Open for you" : surface === "closing_soon" ? "Closing soon" : surface === "watchlist" ? "Watchlist" : "Explore"}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{surfaceDescription(surface)}</p>
-          </div>
-          <Button variant="outline" onClick={() => setShowDeepSearch((value) => !value)} aria-expanded={showDeepSearch}><Telescope className="mr-2 h-4 w-4" aria-hidden="true" />{showDeepSearch ? "Hide opportunity search" : "Opportunity search"}</Button>
-        </div>
-        <div className="mt-4 w-full sm:max-w-sm"><label htmlFor="funding-feed-filter" className="sr-only">Filter this Funding Radar view</label><Input id="funding-feed-filter" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter by keyword, funder or tag…" className="h-11" /></div>
-      </div>
-
-      {showDeepSearch ? <div className="rounded-xl border border-border bg-surface-subtle p-6"><h2 className="mb-1 font-display text-lg font-semibold text-ink-strong">Opportunity search</h2><p className="mb-5 text-sm text-muted-foreground">Search verified Cresciva records first, then separately labelled AI discoveries. AI results cannot enter the primary paid Apply experience until authoritative verification succeeds.</p><FundingSearch /></div> : null}
-
-      <div aria-live="polite" className="sr-only">{filtered.length} opportunities shown.</div>
-
-      {surfaceItems.length === 0 && surface === "open_for_you" ? (
-        <EmptyState variant="search" title="You’re not currently eligible for any verified open opportunities." description="We’ll keep checking verified sources. Review Watchlist for upcoming programs or missing profile details." action={exploreCount > 0 ? { label: `Explore ${exploreCount} ${exploreCount === 1 ? "opportunity" : "opportunities"}`, onClick: () => setSurface("explore") } : { label: "Review Watchlist", onClick: () => setSurface("watchlist") }} />
-      ) : surfaceItems.length === 0 ? (
-        <EmptyState variant="search" title={surface === "closing_soon" ? "Nothing is closing soon for you right now" : surface === "watchlist" ? "Your Watchlist is clear" : "Nothing else to explore right now"} description={surface === "closing_soon" ? "This view only contains verified eligible opportunities whose confirmed deadline is within 14 days." : surface === "watchlist" ? "Upcoming, uncertain, stale, paused and eligibility-incomplete verified opportunities will appear here." : "New funding listings will appear here as sources are checked. You can also try Opportunity search."} />
-      ) : filtered.length === 0 ? (
-        <EmptyState variant="search" title="No opportunities match that filter" description="Clear the filter to see the full view." />
-      ) : (
-        <div className="grid gap-6">
-          {filtered.map(({ item, recommendation }) => {
-            const memberState = memberStateByOpportunity.get(item.id);
-            return (
-              <div key={item.id}>
-                <OpportunityCard
-                  opportunity={item}
-                  opportunityId={item.id}
-                  open={openKeys.has(item.id)}
-                  onToggle={() => toggle(item.id)}
-                  lastVerifiedAt={item.lastVerifiedAt}
-                  verificationStatus={item.verificationStatus}
-                  applicationStatus={recommendation.applicationStatus}
-                  statusCheckedAt={item.statusCheckedAt}
-                  applicationUrl={item.applicationUrl}
-                  deadlineAt={item.deadlineAt}
-                  deadlineStatus={item.deadlineStatus}
-                  primaryApplyEligible={recommendation.primaryApplyEligible}
-                  matchScore={recommendation.matchScore}
-                  confidenceScore={recommendation.confidenceScore}
-                  matchReasons={recommendation.reasons}
-                  eligibilityStatus={recommendation.eligibilityStatus}
-                  eligibilityBlockers={recommendation.blockers}
-                  missingInformation={recommendation.missingInformation}
-                  memberState={memberState?.state ?? null}
-                  onMemberStateChange={(state) => setWorkflowState(item.id, state)}
-                  memberStatePending={setMemberState.isPending}
-                />
-                <FundingIssueReport opportunityId={item.id} />
-              </div>
-            );
-          })}
-        </div>
-      )}
+      {enrichmentPrompt}
     </div>
   );
 }
